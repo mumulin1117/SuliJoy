@@ -376,7 +376,7 @@ final class SuliJoyShellelasticWaistController: SuliJoyTropicCanvasController, U
     }
 
     private func sailBackToWelcome() {
-        (UIApplication.shared.delegate as? AppDelegate)?.startupCoordinator?.showLoginAfterLogout()
+        (UIApplication.shared.delegate as? AppDelegate)?.startupCoordinator?.sailToLagoonEntry()
     }
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {

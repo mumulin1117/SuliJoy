@@ -133,7 +133,7 @@ final class SuliJoyLagoonHarborService {
     private func absorbPearlHarborRenewal(_ shorelineUpdate: VerificationResult<Transaction>) async {
         guard let shorelineTransaction = try? checkVerified(shorelineUpdate) else { return }
         // 业务网页订单由独立验单协调器处理，避免原生钱包提前结束交易。
-        if (UIApplication.shared.delegate as? AppDelegate)?.startupCoordinator?.ownsBusinessPurchase(shorelineTransaction) == true { return }
+        if (UIApplication.shared.delegate as? AppDelegate)?.startupCoordinator?.alreadyOwnsIslandMail(shorelineTransaction) == true { return }
         guard let shorelinePack = SuliJoyPearlAmountPack.localPacks.first(where: { $0.storeProductID == shorelineTransaction.productID }) else { return }
         let transactionID = String(shorelineTransaction.id)
         if SuliJoyShellPearlStore.shared.filterDrop(transactionID) {

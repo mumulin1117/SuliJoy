@@ -1,6 +1,6 @@
-nonisolated enum SuliJoyLoadingCharacterShader {
+nonisolated enum ReefMotionMetric {
     // 由系统在后台编译，与模型的材质参数及 Swift 顶点布局对应。
-    static let source = """
+    static let islandShelf = """
     #include <metal_stdlib>
     using namespace metal;
 
