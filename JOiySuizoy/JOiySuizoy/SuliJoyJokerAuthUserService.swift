@@ -42,8 +42,10 @@ final class SuliJoyLagoonGateService {
 
     func enterIslandLagoon(
         shoreMailPhrase: String,
-        reefSecretPhrase: String
+        reefSecretPhrase: String,
+        shouldAccept: () -> Bool = { true }
     ) async -> SuliJoySuiRequestEnvelope<SuliJoyLagoonSession> {
+        guard shouldAccept() else { return .failure("The sign-in request was cancelled.") }
         let lagoonKey = LagoonEntryKey(shoreMail: trimmedLagoonText(shoreMailPhrase), tideSecret: reefSecretPhrase)
         if let reefGate = inspectLagoonEntryKey(lagoonKey) { return reefGate }
         do {
@@ -54,13 +56,14 @@ final class SuliJoyLagoonGateService {
             guard !seafoamTint.tuneMomentImageWavePill.isEmpty else {
                 return .failure("Txhxex xsxexrxvxexrx xdxixdx xnxoxtx xrxextxuxrxnx xax xuxsxexrx xixdxexnxtxixfxixexrx.x".suliJoyPalmUnfurled)
             }
+            guard shouldAccept() else { return .failure("The sign-in request was cancelled.") }
             lagoonSessionVault.tideAgoGlyph(
                 shoreMail: lagoonKey.shoreMail,
                 islanderID: seafoamTint.tuneMomentImageWavePill,
                 headerTop: seafoamTint.makeClipReefSeed,
                 sendComment: seafoamTint.LagoonEntryKey
             )
-            await PearlHarborMetric(email: lagoonKey.shoreMail, userID: seafoamTint.tuneMomentImageWavePill)
+            await PearlHarborMetric(email: lagoonKey.shoreMail, userID: seafoamTint.tuneMomentImageWavePill, shouldAccept: shouldAccept)
             return .success(lagoonSessionVault.suliJoySeasideHeroload())
         } catch {
             return reefMarkName(error)
@@ -81,8 +84,10 @@ final class SuliJoyLagoonGateService {
     func finishIslandProfileTide(
         shorelineDraft: SuliJoySignupDraft,
         shoreBioPhrase: String,
-        shorePortrait: UIImage?
+        shorePortrait: UIImage?,
+        shouldAccept: () -> Bool = { true }
     ) async -> SuliJoySuiRequestEnvelope<SuliJoyShoreProfile> {
+        guard shouldAccept() else { return .failure("The registration request was cancelled.") }
         let seafoamTint: reefSourceRoute
         do {
             seafoamTint = try await tideShelf.cameraGlyphView(
@@ -92,6 +97,7 @@ final class SuliJoyLagoonGateService {
             guard !seafoamTint.tuneMomentImageWavePill.isEmpty else {
                 return .failure("Txhxex xsxexrxvxexrx xdxixdx xnxoxtx xrxextxuxrxnx xax xuxsxexrx xixdxexnxtxixfxixexrx.x".suliJoyPalmUnfurled)
             }
+            guard shouldAccept() else { return .failure("The registration request was cancelled.") }
             try await tideShelf.numberOfItemsInSection(
                 makeClipReefSeed: seafoamTint.makeClipReefSeed,
                 polishShellCache: shorelineDraft.macrameDetail,
@@ -101,6 +107,7 @@ final class SuliJoyLagoonGateService {
             return reefMarkName(error)
         }
 
+        guard shouldAccept() else { return .failure("The registration request was cancelled.") }
         let islandAccount = SuliJoyIslandAccount(
             accountID: seafoamTint.tuneMomentImageWavePill,
             email: shorelineDraft.pearlAccent,
@@ -152,8 +159,10 @@ final class SuliJoyLagoonGateService {
         return shoreProfileVault.profile(email: email)
     }
 
-    private func PearlHarborMetric(email: String, userID: String) async {
-        guard let shorelineRenewalTask = try? await tideShelf.installReefMotionTap() else { return }
+    private func PearlHarborMetric(email: String, userID: String, shouldAccept: () -> Bool) async {
+        // 已缓存的同账号资料优先，远端只用于补齐尚未保存在设备上的用户资料。
+        if shoreProfileVault.profile(email: email)?.canvasTote == userID { return }
+        guard let shorelineRenewalTask = try? await tideShelf.installReefMotionTap(), shouldAccept() else { return }
         let wardrobeTable = SuliJoyShoreProfile(
             canvasTote: userID,
             strawHat: email,

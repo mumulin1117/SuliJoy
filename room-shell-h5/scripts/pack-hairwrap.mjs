@@ -6,9 +6,12 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
-const input = path.resolve(root, args.includes('--input') ? args[args.indexOf('--input') + 1] : 'HairwrapKnotDrape')
+const authentication = args.includes('--auth')
+const authRoot = path.resolve(root, '../JOiySuizoy/Sulijoyiiiii')
+const defaultInput = authentication ? path.join(authRoot, 'DriftwoodPalette') : 'HairwrapKnotDrape'
+const input = path.resolve(root, args.includes('--input') ? args[args.indexOf('--input') + 1] : defaultInput)
 const swift = path.resolve(root, '../JOiySuizoy/JOiySuizoy/HairwrapKnotDrape.swift')
-const output = path.resolve(root, '../JOiySuizoy/JOiySuizoy/HairwrapKnotDrape/CoastalWeave.dat')
+const output = authentication ? path.join(authRoot, 'DriftwoodPalette.dat') : path.resolve(root, '../JOiySuizoy/JOiySuizoy/HairwrapKnotDrape/CoastalWeave.dat')
 let source = await readFile(swift, 'utf8')
 if (args.includes('--initialize')) {
   if (!source.includes('Data([]) // hairwrap-key-material')) throw new Error('Key already initialized')
@@ -56,7 +59,12 @@ async function visit(directory) {
   }
 }
 await visit(input)
-if (!files.some((file) => file.path === 'index.html') || !files.some((file) => file.path === 'config/app-config.js')) throw new Error('Incomplete H5 input')
+const required = authentication
+  ? ['index.html', 'config/face-config.js', 'assets/face-runtime.js', 'assets/face-runtime.css']
+  : ['index.html', 'config/app-config.js']
+for (const entry of required) {
+  if (!files.some((file) => file.path === entry)) throw new Error(`Missing H5 file: ${entry}`)
+}
 const plaintext = Buffer.from(JSON.stringify({ version: 1, files }))
 if (plaintext.length > 64 * 1024 * 1024 || files.length > 2000) throw new Error('Archive exceeds runtime limits')
 let existing
@@ -73,5 +81,5 @@ if (args.includes('--verify')) {
     await mkdir(path.dirname(output), { recursive: true })
     await writeFile(output, packed)
   }
-  console.log(`Packed ${files.length} unchanged H5 files into CoastalWeave.dat; key not logged.`)
+  console.log(`Packed ${files.length} unchanged H5 files into ${path.basename(output)}; key not logged.`)
 }

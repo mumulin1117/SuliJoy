@@ -355,7 +355,6 @@ final class SuliJoyShellelasticWaistController: SuliJoyTropicCanvasController, U
     }
 
     @objc private func completeLagoonExit() {
-        lagoonAccessStore.logoutLagoonSession()
         closeMistAndSailToArrival()
     }
 
@@ -377,17 +376,7 @@ final class SuliJoyShellelasticWaistController: SuliJoyTropicCanvasController, U
     }
 
     private func sailBackToWelcome() {
-        let welcome = UINavigationController(rootViewController: suliJoyShorelineEnsemble())
-        welcome.setNavigationBarHidden(true, animated: false)
-        if let reefWindow = view.window {
-            reefWindow.rootViewController = welcome
-            reefWindow.makeKeyAndVisible()
-            return
-        }
-        UIApplication.shared.connectedScenes
-            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
-            .first?
-            .rootViewController = welcome
+        (UIApplication.shared.delegate as? AppDelegate)?.startupCoordinator?.showLoginAfterLogout()
     }
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {

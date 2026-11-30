@@ -1,0 +1,121 @@
+SuliJoy 独立 HTML 页面
+
+一、交付文件
+
+sulijoystart.html：Welcome，约 3.3 MB，包含设计图中的海边人像。
+sulijoyCommunity.html：社区规则，约 21 KB。
+
+两份 HTML 完全独立，没有互相跳转入口，也没有返回按钮。
+CSS、JavaScript、图片、标题矢量字形和网页图标全部内嵌。
+每个页面只需上传对应的一个 HTML，无须上传其他资源或运行构建。
+preview 文件夹中的截图和验证报告、sulijoy-verify.mjs 均不需要部署。
+
+二、独立预览与部署
+
+直接使用浏览器打开对应 HTML 即可，包括断网状态。
+普通浏览器点击按钮会显示预览反馈，短暂等待后恢复可点击。
+浏览器预览不代表已经登录，也不会写入协议同意或账号数据。
+
+如需本机 HTTP 预览，在项目根目录运行：
+python3 -m http.server 18765 --bind 127.0.0.1 --directory JOiySuizoy/Sulijoyiiiii/Newest
+
+分别打开：
+http://127.0.0.1:18765/sulijoystart.html
+http://127.0.0.1:18765/sulijoyCommunity.html
+
+部署时，将两份 HTML 上传到自己的静态托管位置，配置正确的
+Content-Type: text/html; charset=utf-8，并建议启用 HTTPS 和传输压缩。
+本次没有发布网站，也没有修改 Xcode 工程或现有原生文件。
+
+三、Welcome 消息约定
+
+消息名与大小写必须精确匹配：sulijoyWelcome
+
+window.webkit.messageHandlers.sulijoyWelcome.postMessage({
+  action: "Sure",
+  source: "sulijoyWelcome"
+});
+
+后续接入时：复用项目的 WebView 容器、WKUserContentController 和协调器。
+宿主应校验当前页面类型、可信页面地址、主 frame、消息名及载荷。
+有效消息必须直接打开 DriftwoodPalette.dat 解包目录中的登录注册首页 index.html，
+不进入旧 A 面欢迎页或旧认证流程。宿主还应对重复导航做一次性保护。
+当前项目实际 WebView 仅注册 roomBridge；本次没有改动它。
+接B参考目录中的认证接入资料可作结构参考，不能照搬其他 App 名称。
+本次只实现指定的 HTML 消息端，原生跳转须在接入阶段联调。
+
+四、社区规则消息约定
+
+消息名与大小写必须精确匹配：sulijoyCommunityRules
+
+window.webkit.messageHandlers.sulijoyCommunityRules.postMessage({
+  action: "Sure",
+  source: "sulijoyCommunity"
+});
+
+HTML 不预先记录同意状态。需要持久化时，由宿主在校验有效消息后
+沿用既有存储工具处理，不修改当前账号资料或其他用户的注册记录。
+
+五、等待反馈和失败恢复
+
+原生桥存在时，按钮点击后禁用并显示等待动画，只发送一次消息。
+发送成功不按超时自动解锁，防止宿主加载较慢时产生重复跳转。
+若 postMessage 同步抛错，页面显示错误并立即允许重试。
+若宿主后续导航失败，可以对当前文档执行：
+window.dispatchEvent(new Event("sulijoy:navigation-failed"));
+
+独立浏览器没有原生桥时，会显示预览反馈，并发出可选的本地事件：
+sulijoy:preview
+事件 detail 包含 handler 和 payload，便于后续网页集成。
+页面没有自动跳转地址，不会回退到旧欢迎页或旧登录页面。
+
+六、WebView 容器配合事项
+
+HTML 使用 viewport-fit=cover、动态视口高度与 env(safe-area-inset-*)。
+容器应铺满整个窗口，背景使用 #fff2ee，避免额外叠加安全区内边距。
+建议容器使用 contentInsetAdjustmentBehavior = .never，避免重复避让。
+
+Welcome 容器：仅对该页面关闭 scrollView.bounces、外层滚动和缩放。
+社区规则容器：关闭外层回弹及缩放，保留正文 DOM 的触摸滚动。
+不要粗暴关闭整个 WebView 的用户交互或所有 panGestureRecognizer，
+否则会破坏规则正文阅读或按钮点击。
+
+HTML 已限制双击放大、缩放手势、长按选择、拖拽及上下文菜单。
+原生 UIScrollView 回弹、系统级缩放设置和系统手势仍由宿主管理。
+这些页面的限制只能作用于各自文档及容器，不能向新登录注册表单
+或普通 B 页面全局注入，也不能复用关闭交互后的容器配置而不恢复。
+
+本次页面没有输入框，不涉及键盘抬升。后续认证容器继续保留其现有
+键盘通知、内容边距和滚动处理，不套用 Welcome 的禁止滚动设置。
+
+七、设计与验证
+
+按提供的两张设计图实现渐变背景、圆角海边人像、粗体标题、五条规则
+和渐变按钮；规则末项补充了举报、拉黑及审核处理的简要说明。
+不在网页中模拟系统状态栏与 Home Indicator，避免在 App 中重复。
+横屏使用左右布局；短屏保持按钮可见，仅规则正文允许内部滚动。
+
+已在 Chromium 中验证两份页面的 18 个尺寸组合：
+320×568、375×667、375×812、390×844、430×932、
+667×375、812×375、932×430、1440×900。
+其中刘海屏与 Home Indicator 安全区通过对应 CSS 值模拟。
+参考竖屏 375×812 可完整展示五条规则，SE 短屏和横屏使用内部滚动。
+
+已验证精确消息载荷、连续点击只发送一次、桥异常恢复、真实触摸点击、
+真实触摸内部滚动、固定底部按钮、离线加载和零外部资源请求。
+没有控制台 JavaScript 或 CSP 错误。
+
+黑盒复验步骤：
+1. 断网后分别打开两份 HTML，确认图片、正文和按钮完整显示。
+2. 在短屏社区规则正文上滑，确认规则可读到最后一项，按钮位置不变。
+3. 在 Welcome 上下滑动、双击或长按，确认页面固定且按钮仍可点击。
+4. 旋转为横屏，确认标题正文可读、按钮处于安全区域内。
+5. 接入宿主后连续点击，确认 Welcome 仅进入一次新登录注册首页。
+6. 验证社区消息的 handler、action、source 与上述约定完全一致。
+
+白盒复验：
+使用独立临时 Chrome 配置启用 127.0.0.1:9337 远程调试，运行：
+node JOiySuizoy/Sulijoyiiiii/Newest/sulijoy-verify.mjs
+
+当前验证限于浏览器及模拟安全区。实际 iOS 真机、WKWebView 原生回弹、
+系统级缩放、原生生命周期与新登录首页路由仍需接入后验证。

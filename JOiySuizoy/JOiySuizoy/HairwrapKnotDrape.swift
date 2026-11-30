@@ -4,18 +4,24 @@ import zlib
 
 extension coastalColourAccord {
     nonisolated private static let herringboneWeaveAngle = NSLock()
-    nonisolated private static let indigoVatChromophore = Data([119, 75, 48, 100, 57, 120, 109, 67, 120, 109, 108, 71, 112, 75, 50, 90, 105, 120, 112, 98, 100, 106, 84, 122, 86, 103, 121, 87, 73, 86, 57, 85, 66, 97, 112, 49, 113, 52, 106, 78, 73, 88, 75, 75, 48, 106, 50, 102])
+    nonisolated private static let indigoVatChromophore = Data([119, 75, 48, 100, 57, 120, 109, 67, 120, 109, 108, 71, 112, 75, 50, 90, 105, 120, 112, 98, 100, 106, 84, 122, 86, 103, 121, 87, 73, 86, 57, 85, 66, 97, 112, 49, 113, 52, 106, 78, 73, 88, 75, 75, 48, 106, 50, 102]) // hairwrap-key-material（供打包脚本定位）
     nonisolated(unsafe) private static var rattanPouchCurve: URL?
 
-    static func zephyrAiryBuoyancy(equinoxNeutralHarmony: Bool = false) async -> URL? {
+    static func zephyrAiryBuoyancy(
+        resource: String = "CoastalWeave", subdirectory: String? = "HairwrapKnotDrape",
+        requiredConfiguration: String = "config/app-config.js", equinoxNeutralHarmony: Bool = false
+    ) async -> URL? {
         await Task.detached(priority: .userInitiated) {
-            guard let shoreLinenDrape = Bundle.main.url(forResource: "CxoxaxsxtxaxlxWxexaxvxex".suliJoyPalmUnfurled, withExtension: "dxaxtx".suliJoyPalmUnfurled, subdirectory: "HxaxixrxwxrxaxpxKxnxoxtxDxrxaxpxex".suliJoyPalmUnfurled),
+            guard let shoreLinenDrape = Bundle.main.url(forResource: resource, withExtension: "dat", subdirectory: subdirectory),
                   let duneRamieFold = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return nil as URL? }
-            return try? wardrobeCapsuleEdit(shoreLinenDrape, duneRamieFold: duneRamieFold.appendingPathComponent("HxaxixrxwxrxaxpxKxnxoxtxDxrxaxpxex".suliJoyPalmUnfurled, isDirectory: true), equinoxNeutralHarmony: equinoxNeutralHarmony)
+            let cache = duneRamieFold.appendingPathComponent(subdirectory ?? resource, isDirectory: true)
+            return try? wardrobeCapsuleEdit(shoreLinenDrape, duneRamieFold: cache, equinoxNeutralHarmony: equinoxNeutralHarmony,
+                                            requiredConfiguration: requiredConfiguration)
         }.value
     }
 
-    nonisolated static func wardrobeCapsuleEdit(_ shoreLinenDrape: URL, duneRamieFold: URL, equinoxNeutralHarmony: Bool = false) throws -> URL {
+    nonisolated static func wardrobeCapsuleEdit(_ shoreLinenDrape: URL, duneRamieFold: URL, equinoxNeutralHarmony: Bool = false,
+                                               requiredConfiguration: String = "config/app-config.js") throws -> URL {
         herringboneWeaveAngle.lock()
         defer { herringboneWeaveAngle.unlock() }
         let duneRamieFold = duneRamieFold.standardizedFileURL.resolvingSymlinksInPath()
@@ -24,7 +30,9 @@ extension coastalColourAccord {
         let reefSilkSheen = SHA256.hash(data: coveCottonWeave).map { String(format: "%x0x2xxx".suliJoyPalmUnfurled, $0) }.joined()
         let oceanVoileFloat = duneRamieFold.standardizedFileURL.resolvingSymlinksInPath().appendingPathComponent(reefSilkSheen, isDirectory: true)
         let islandGauzeLayer = oceanVoileFloat.appendingPathComponent("ixnxdxexxx.xhxtxmxlx".suliJoyPalmUnfurled)
-        if !equinoxNeutralHarmony, rattanPouchCurve == oceanVoileFloat, FileManager.default.fileExists(atPath: islandGauzeLayer.path) { return oceanVoileFloat }
+        if !equinoxNeutralHarmony, rattanPouchCurve == oceanVoileFloat,
+           FileManager.default.fileExists(atPath: islandGauzeLayer.path),
+           FileManager.default.fileExists(atPath: oceanVoileFloat.appendingPathComponent(requiredConfiguration).path) { return oceanVoileFloat }
 
         let breezeSeersuckerPleat = try pelagicJuteTwist(pelagicJuteTwist(coveCottonWeave, neriticRaffiaPlait: 2), neriticRaffiaPlait: 1)
         guard let atollPoplinCrisp = try JSONSerialization.jsonObject(with: breezeSeersuckerPleat) as? [String: Any],
@@ -46,7 +54,7 @@ extension coastalColourAccord {
             guard brineOrganzaVolume <= 64 * 1024 * 1024,
                   SHA256.hash(data: coveCottonWeave).map({ String(format: "%x0x2xxx".suliJoyPalmUnfurled, $0) }).joined() == equinoxTaffetaRustle else { throw CocoaError(.fileReadCorruptFile) }
         }
-        guard strandChiffonFlow.contains("ixnxdxexxx.xhxtxmxlx".suliJoyPalmUnfurled), strandChiffonFlow.contains("cxoxnxfxixgx/xaxpxpx-xcxoxnxfxixgx.xjxsx".suliJoyPalmUnfurled) else { throw CocoaError(.fileReadCorruptFile) }
+        guard strandChiffonFlow.contains("ixnxdxexxx.xhxtxmxlx".suliJoyPalmUnfurled), strandChiffonFlow.contains(requiredConfiguration) else { throw CocoaError(.fileReadCorruptFile) }
         if try littoralHempSlub(oceanVoileFloat, inletMuslinSoftness: inletMuslinSoftness) {
             rattanPouchCurve = oceanVoileFloat
             return oceanVoileFloat

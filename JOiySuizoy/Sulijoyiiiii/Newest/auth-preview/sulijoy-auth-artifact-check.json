@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "changed": [
+    "New_login_dist/index.html",
+    "New_login_dist/assets/face-runtime.css",
+    "New_login_dist/assets/common/registration-logo.png"
+  ],
+  "added": [
+    "New_login_dist/assets/common/sulijoy-coastal-background.png"
+  ],
+  "businessLogicUnchanged": true,
+  "runtimeJavaScriptUnchanged": true,
+  "configurationUnchanged": true,
+  "nativeAssetsIdentical": true
+}

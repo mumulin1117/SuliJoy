@@ -1,0 +1,54 @@
+SuliJoy 登录产物视觉及协议更新
+
+预览版产物位于 JOiySuizoy/Sulijoyiiiii/WebPreview/DriftwoodPalette。
+App 版网页源目录为 JOiySuizoy/Sulijoyiiiii/DriftwoodPalette。App 从 DriftwoodPalette.dat 解包加载。
+接B参考中的模板副本和原生 Swift 文件均未修改。
+
+产物变更：
+1. index.html
+   将紫粉深色主题改为奶油色背景、深色正文、暖橙/明黄/浅绿渐变按钮。
+   替换 AppName 与 Logo 辅助说明，将隐私政策和服务条款改为 SuliJoy 文案。
+   短视口使用紧凑页脚，避免横屏或键盘压缩后正文失去显示空间。
+2. assets/common/registration-logo.png
+   逐字节复用原生 AppIcon.appiconset/JoiySui.png。
+3. assets/common/sulijoy-coastal-background.png
+   新增背景，逐字节复用原生 launchSuliJoy@3x.png。
+4. assets/face-runtime.css
+   仅修改活体组件操作按钮的背景和文字颜色。
+
+协议来源与处理：
+以 SuliJoyIslanddeckView.swift 中的 SuliJoyPolicyCopy 为基础，保留海边穿搭
+社区定位、用户内容归属、年龄及合法身份要求、举报拉黑、内容审查、违规
+处理、AI 穿搭提示和账号退出等条款。
+原生旧协议的“仅本地模拟、没有后台”不适用于此认证产物，没有照搬。
+隐私政策同时说明当前认证服务与 AWS 活体组件涉及的数据处理。
+认证说明页原有“立即删除”和“保留自拍”的矛盾文案已统一，不承诺未经
+核实的具体保留期限。实际服务商的数据处理和保留设置需与运营配置一致。
+
+未修改：
+所有认证与导航控制流、openUrl 消息桥、接口字段、接口路径、服务域名、
+face-runtime.js、相机/会话创建逻辑、查询重试逻辑和本地用户数据处理。
+归一化已批准的显示文案和协议对象后，业务 JavaScript 与修改前完全一致。
+
+验证结果：
+30 组页面尺寸通过：首页、登录、昵称、隐私政策、服务条款，覆盖小屏、
+SE、刘海屏、Pro Max、横屏和键盘压缩视口。
+确认协议全文可滚动、底部按钮可见、注册登录入口和返回可用、表单仍可
+输入与选择文字、密码显隐正常。测试没有向真实服务提交任何账号数据。
+补查通过 file:// 本地入口、Logo/背景资源和活体组件按钮的实际样式。
+安全区与键盘高度采用浏览器模拟；实际 iPhone、WKWebView 相机和 AWS
+认证仍需在接入环境验证。
+
+交付注意：
+这次直接调整现有 dist，仓库没有配套认证前端源码，不能在本地重新构建。
+后续若从外部源码重新构建，需要同步本次品牌资源、主题和协议文案，
+否则会被原模板覆盖。部署或打包时保留整个 DriftwoodPalette 的相对目录，
+不能只复制其中的 index.html。
+
+auth-preview 中的 PNG、JSON、TXT 和同级 Newest 下的 sulijoy-auth-verify.mjs 是检查
+材料，不需要随认证产物发布。
+
+从项目根目录启动预览版验证服务：
+python3 -m http.server 18766 --bind 127.0.0.1 --directory JOiySuizoy/Sulijoyiiiii/WebPreview/DriftwoodPalette
+使用独立临时 Chrome 配置启用 127.0.0.1:9338 远程调试，再运行：
+node JOiySuizoy/Sulijoyiiiii/Newest/sulijoy-auth-verify.mjs

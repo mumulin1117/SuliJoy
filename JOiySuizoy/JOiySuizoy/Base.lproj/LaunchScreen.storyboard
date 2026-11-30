@@ -28,13 +28,13 @@
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="1" green="0.95" blue="0.93" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstAttribute="bottom" secondItem="Oe4-gN-vRK" secondAttribute="bottom" id="F4A-LL-xz7"/>
-                            <constraint firstItem="Oe4-gN-vRK" firstAttribute="trailing" secondItem="6Tk-OE-BBY" secondAttribute="trailing" id="GTJ-Dh-v7d"/>
+                            <constraint firstItem="Oe4-gN-vRK" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="GTJ-Dh-v7d"/>
                             <constraint firstItem="Oe4-gN-vRK" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="Uem-h2-Mvq"/>
                             <constraint firstItem="r8N-lM-GzC" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" constant="-30" id="duL-Eh-PAL"/>
-                            <constraint firstItem="Oe4-gN-vRK" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="wfU-D5-vbg"/>
+                            <constraint firstItem="Oe4-gN-vRK" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="wfU-D5-vbg"/>
                             <constraint firstItem="r8N-lM-GzC" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="xkV-9b-Sq0"/>
                         </constraints>
                     </view>
@@ -47,8 +47,5 @@
     <resources>
         <image name="launchSuliJoy" width="375" height="812"/>
         <image name="laungchApeacjk" width="110" height="110"/>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
     </resources>
 </document>

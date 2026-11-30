@@ -2,27 +2,30 @@ import UIKit
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
-
     var window: UIWindow?
+    private(set) var startupCoordinator: SuliJoyStartupCoordinator?
 
-    
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let coordinator = SuliJoyStartupCoordinator(window: window)
+        self.window = window
+        startupCoordinator = coordinator
+        coordinator.start()
+        window.makeKeyAndVisible()
         SuliJoyLagoonHarborService.shared.beginPearlHarborRenewalWatch()
-
-        let wardrobeTable: UIViewController
-        let islandShared = SuliJoyLagoonGateService.shared.restoreSession()
-        if islandShared.flaggedLagoonVisitorslo, islandShared.currentTideConsenl != nil {
-            wardrobeTable = SuliJoyAgentKeyBarController()
-        } else {
-            let isLagoonConsentMarked = UINavigationController(rootViewController: suliJoyShorelineEnsemble())
-            isLagoonConsentMarked.setNavigationBarHidden(true, animated: false)
-            wardrobeTable = isLagoonConsentMarked
-        }
-
-        let SuliJoyHarborFlow = UIWindow(frame: UIScreen.main.bounds)
-        SuliJoyHarborFlow.rootViewController = wardrobeTable
-        SuliJoyHarborFlow.makeKeyAndVisible()
-        self.window = SuliJoyHarborFlow
         return true
+    }
+
+    func applicationDidBecomeActive(_ application: UIApplication) {
+        startupCoordinator?.didBecomeActive()
+    }
+
+    func applicationDidEnterBackground(_ application: UIApplication) {
+        startupCoordinator?.didEnterBackground()
+    }
+
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        let token = deviceToken.map { String(format: "%02x", $0) }.joined()
+        UserDefaults.standard.set(token, forKey: SuliJoyStartupIdentity.pushKey)
     }
 }

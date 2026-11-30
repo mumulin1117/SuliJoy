@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		93A5DE8EEBE987EAFC2FDF20 /* libPods-JOiySuizoy.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 717AFBE19EFC7735300F1DE4 /* libPods-JOiySuizoy.a */; };
+		BD4139578500000000000001 /* DriftwoodPalette.dat in Resources */ = {isa = PBXBuildFile; fileRef = BD4139578500000000000002 /* DriftwoodPalette.dat */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -15,6 +16,7 @@
 		7114DC3526543436E400B537 /* Pods-JOiySuizoy.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JOiySuizoy.release.xcconfig"; path = "Target Support Files/Pods-JOiySuizoy/Pods-JOiySuizoy.release.xcconfig"; sourceTree = "<group>"; };
 		717AFBE19EFC7735300F1DE4 /* libPods-JOiySuizoy.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-JOiySuizoy.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		97DF084CAA537F4F902C33BE /* Pods-JOiySuizoy.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-JOiySuizoy.debug.xcconfig"; path = "Target Support Files/Pods-JOiySuizoy/Pods-JOiySuizoy.debug.xcconfig"; sourceTree = "<group>"; };
+		BD4139578500000000000002 /* DriftwoodPalette.dat */ = {isa = PBXFileReference; lastKnownFileType = file; path = DriftwoodPalette.dat; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -37,6 +39,11 @@
 			path = JOiySuizoy;
 			sourceTree = "<group>";
 		};
+		BD4139578500000000000004 /* Native */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Native;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,6 +62,7 @@
 			isa = PBXGroup;
 			children = (
 				04AFDAD9300486BD002F01FC /* JOiySuizoy */,
+				BD4139578500000000000003 /* Sulijoyiiiii */,
 				04AFDAD8300486BD002F01FC /* Products */,
 				8272C88AA8885F1F656FCDBD /* Pods */,
 				53951C1F88298D228109E9BB /* Frameworks */,
@@ -86,6 +94,15 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		BD4139578500000000000003 /* Sulijoyiiiii */ = {
+			isa = PBXGroup;
+			children = (
+				BD4139578500000000000004 /* Native */,
+				BD4139578500000000000002 /* DriftwoodPalette.dat */,
+			);
+			path = Sulijoyiiiii;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -106,6 +123,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				04AFDAD9300486BD002F01FC /* JOiySuizoy */,
+				BD4139578500000000000004 /* Native */,
 			);
 			name = JOiySuizoy;
 			productName = JOiySuizoy;
@@ -151,6 +169,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BD4139578500000000000001 /* DriftwoodPalette.dat in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -239,13 +258,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = JOiySuizoy/JOiySuizoy.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 989CM2LH2W;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = JOiySuizoy/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SuliJoy;
-				INFOPLIST_KEY_NSCameraUsageDescription = "SuliJoy uses the camera only when you choose to take photos or record videos for SuliJoy style posts.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "SuliJoy uses the camera when you choose to verify your age, take a profile photo, or record style content.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "SuliJoy uses the microphone for voice rooms and when you record voice notes or videos for style posts.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "SuliJoy uses your photo library only when you choose photos or videos for SuliJoy style posts.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -258,10 +279,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sharecomsj.joiysuizoy;
+				MARKETING_VERSION = 2.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zww.app.cn.com;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = zww_dev;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -285,13 +307,15 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = JOiySuizoy/JOiySuizoy.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 989CM2LH2W;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = JOiySuizoy/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SuliJoy;
-				INFOPLIST_KEY_NSCameraUsageDescription = "SuliJoy uses the camera only when you choose to take photos or record videos for SuliJoy style posts.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "SuliJoy uses the camera when you choose to verify your age, take a profile photo, or record style content.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "SuliJoy uses the microphone for voice rooms and when you record voice notes or videos for style posts.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "SuliJoy uses your photo library only when you choose photos or videos for SuliJoy style posts.";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -304,10 +328,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.sharecomsj.joiysuizoy;
+				MARKETING_VERSION = 2.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zww.app.cn.com;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = zww_dev;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
