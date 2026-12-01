@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-// 连接专用的临时测试浏览器，不读取用户日常浏览器的标签页。
 const directory = fileURLToPath(new URL('.', import.meta.url));
 const welcomeFile = 'sulijoystart.html';
 const pages = [welcomeFile, 'sulijoyCommunity.html'];
@@ -119,7 +118,6 @@ for (const file of pages) {
   }
 }
 
-// 模拟真实宿主接收，验证消息名、载荷、防重入和失败后的显式恢复。
 const mock = await send('Page.addScriptToEvaluateOnNewDocument', { source: `
   window.sulijoyTestMessages = [];
   window.webkit = { messageHandlers: {
@@ -146,7 +144,6 @@ for (const file of pages) {
 }
 await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: mock.identifier });
 
-// 断网下以文件方式加载，验证单文件交付、浏览器预览及不写入账号数据。
 await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
 for (const file of pages) {
   await load(file, 375, 812, [44, 0, 34, 0]);
@@ -172,7 +169,6 @@ for (const file of pages) {
   assert.equal(await evaluate(`document.getElementById('sulijoy-continue').disabled`), true, '手势限制破坏了真实触摸点击');
 }
 
-// 用真实触摸手势验证内部滚动，不让正文带动外层与底部按钮。
 await load('sulijoyCommunity.html', 320, 568);
 const positions = await evaluate(`(() => {
   const rules = document.getElementById('sulijoy-rules-body');
@@ -204,5 +200,5 @@ await writeFile(`${directory}preview/sulijoy-verification.json`, JSON.stringify(
   externalRequests, errors,
   limitations: '安全区域使用对应机型的 CSS 注入值模拟；iOS 真机、WKWebView 容器和新登录首页路由需要接入后验证。',
 }, null, 2));
-console.log(`通过：${checks.length} 个页面尺寸组合、两组消息桥、真实触摸点击、内部滚动、离线单文件、异常恢复；无外部请求或控制台错误。`);
+
 socket.close();

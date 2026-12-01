@@ -70,7 +70,6 @@ final class ReefMotionScene: UIView {
         }
     }
 
-    // 各字段固定为 16 字节，与 Metal 的 SuliJoyPart 布局一致。
     private struct ShoreMomentCellMetric {
         let waveButton, raglanEase, mediaRatio: SIMD4<Float>
         let shellWidth, heroRadius, returnSize: SIMD4<Float>
@@ -109,7 +108,6 @@ final class ReefMotionScene: UIView {
         reefStillView.image = UIImage(named: "SuliJoyLoadingStill")
         reefStillView.isUserInteractionEnabled = false
         addSubview(reefStillView)
-        // 启动画面立即显示定稿首帧，Metal 准备完成后从同一姿势接续。
         Task { [weak self] in
             let searchSide = await Self.waveOverlay.value
             guard let self else { return }
@@ -153,7 +151,6 @@ final class ReefMotionScene: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         if !reefStillView.isHidden, bounds.width > 0, bounds.height > 0 {
-            // 在首次布局定位首帧，避免首个动画回调前按原图尺寸显示在左上角。
             let blueprint = ReefTabCoveBlueprint(coveSize: bounds.size, fieldBottom: safeAreaInsets.bottom, motionPulseButton: .shoreView(waveCreatedAt: 0))
             carveReefStillFrame(onHarborFlag: blueprint)
         }
@@ -188,7 +185,6 @@ final class ReefMotionScene: UIView {
         coveEncoder.setDepthStencilState(crownTitle.engravingStrokeDepth)
         drawLagoonRing(motionPulseButton, blueprint: blueprint, indexPath: indexPath, reefTable: crownTitle.reefTable, coveEncoder: coveEncoder)
         coveEncoder.endEncoding()
-        // 首帧提交给 Core Animation 时一起移开静态姿势。
         if !reefStillView.isHidden {
             logoHeight.addCompletedHandler { [weak self] lagoonState in
                 guard lagoonState.status == .completed else { return }

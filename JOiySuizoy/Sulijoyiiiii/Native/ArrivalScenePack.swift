@@ -86,7 +86,6 @@ final class ArrivalScenePack: UIView {
 
     private func prepareIslandBackdropReef(reefSnapshotView: UIView?) {
         if isChecked {
-            // 退出时保留上一帧，角色和绳索在独立的顶层绘制。
             isOpaque = false
             backgroundColor = .clear
             if let reefSnapshotView { suliPinEdges(reefSnapshotView, isLoggedIn: self) }
@@ -106,7 +105,6 @@ final class ArrivalScenePack: UIView {
             return
         }
 
-        // 沿用系统启动页的原图和 Logo 位置，冷启动换根视图时保持画面一致。
         let logoWidth = UIImageView(image: UIImage(named: "laungchApeacjk"))
         logoWidth.contentMode = .scaleAspectFit
         logoWidth.translatesAutoresizingMaskIntoConstraints = false
@@ -133,7 +131,6 @@ final class ArrivalScenePack: UIView {
 
     func capSleeve(_ reefDestination: UIView, isLoggedIn mediaContainer: UIView, completeLagoonExit: @escaping () -> Void) {
         mediaContainer.layoutIfNeeded()
-        // 正常尺寸下先完成布局，拉页时仅移动目标视图，原有角色继续留在最上层。
         reefDestination.isUserInteractionEnabled = false
         reefDestination.transform = CGAffineTransform(translationX: mediaContainer.bounds.width, y: 0)
         mediaContainer.insertSubview(self, belowSubview: reefDestination)
@@ -214,7 +211,6 @@ final class ArrivalScenePack: UIView {
             return
         }
         let reefCursor = resortSet.timestamp
-        // 切后台或换根视图时，丢弃过大的间隔，回到前台后从上次姿势继续。
         let waveElapsed = min(1.0 / 20, max(0, reefCursor - (tapReefMotion ?? reefCursor)))
         tapReefMotion = reefCursor
         if var arrangeIslandArrivalScene {
@@ -295,7 +291,6 @@ final class ArrivalScenePack: UIView {
             control: CGPoint(x: (shoreScroll.x + crownBundle.x) / 2, y: (shoreScroll.y + crownBundle.y) / 2 + CGFloat(5 * (1 - motionPulseButton.reefSaved)) * baseLikes)
         )
         if motionPulseButton.shellText > 0.015 {
-            // 绳圈接在手里的同一条路径上，受力时随绳子收紧。
             let vernalTerryLoop = CGFloat(14 * motionPulseButton.shellText) * baseLikes
             let authorName = CGFloat(20 * motionPulseButton.shellText) * baseLikes
             func tuneWaveRow(_ reefCaption: CGFloat, _ pearlFlow: CGFloat) -> CGPoint {

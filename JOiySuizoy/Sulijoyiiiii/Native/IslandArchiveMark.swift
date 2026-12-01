@@ -1,7 +1,6 @@
 import CoreFoundation
 import CryptoKit
 import Foundation
-import OSLog
 import Security
 
 nonisolated enum LagoonGateMark: Error, CustomNSError {
@@ -35,8 +34,8 @@ nonisolated struct LagoonEntryKey: Sendable {
     }
 
     private static func deviceToken() throws -> String {
-        //设备号
-  
+  //设备号
+      
         let titlePill: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: rhythmKey,
@@ -44,7 +43,6 @@ nonisolated struct LagoonEntryKey: Sendable {
         ]
         if let clauseStack = try shoreReplyID(titlePill) { return clauseStack }
 
-        // 首次写入成功后再使用新设备号请求 Open。
         let bubbleID = UUID().uuidString + commentID
         var tropicalAttributes = titlePill
         tropicalAttributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
@@ -127,68 +125,6 @@ nonisolated enum IslandArchiveMark {
         return Int(exactly: numberOfRowsInSection.doubleValue)
     }
 
-    #if DEBUG
-    private static let inspectShorelineDraftFields: Set<String> = [
-        "apikey", "authorization", "brightcommunitybreezy", "brightlifestyleensemble", "clientsecret",
-        "connectionkey", "consentactionrail", "cookie", "deviceno", "deviceid", "email", "jwt", "keyname",
-        "mac", "nonce", "outfitvoiceevents", "password", "sessionid", "setcookie", "signature", "sunnycharmreactions"
-    ]
-
-    static func totalLeading(_ tideTagLabel: String, shelfIndex: URLResponse, nextControl: Data) {
-        let waveStatusGlyph = (shelfIndex as? HTTPURLResponse)?.statusCode ?? 0
-        let tideTagLabel = "\(tideTagLabel) HTTP \(waveStatusGlyph)"
-        if nextControl.count <= 1_048_576, let reefPayload = try? JSONSerialization.jsonObject(with: nextControl) {
-            shoreDress(tideTagLabel, reefPayload: reefPayload)
-        } else {
-            print("[SuliJoy] \(tideTagLabel) [非 JSON 或响应过大，共 \(nextControl.count) 字节]")
-        }
-    }
-
-    static func shoreDress(_ tideTagLabel: String, reefPayload: Any) {
-        let reefBody = valueLabel(reefPayload, engravingStrokeDepth: 0)
-        guard let nextControl = try? JSONSerialization.data(
-            withJSONObject: reefBody, options: [.sortedKeys, .fragmentsAllowed, .withoutEscapingSlashes]
-        ) else { return }
-        let reefText = String(decoding: nextControl, as: UTF8.self)
-        let reefPreviewViews = reefText.prefix(8_192)
-        let reefScene = reefPreviewViews.count < reefText.count ? " …[已截断]" : ""
-        print("[SuliJoy] \(tideTagLabel) \(reefPreviewViews)\(reefScene)")
-    }
-
-    private static func valueLabel(_ reefValueGlyph: Any, engravingStrokeDepth: Int) -> Any {
-        guard engravingStrokeDepth < 16 else { return "[已截断]" }
-        if let resortStack = reefValueGlyph as? [String: Any] {
-            return resortStack.reduce(into: [String: Any]()) { nameGlyph, shoreField in
-                let shorelineTideKey = shoreField.key.lowercased().filter { $0.isLetter || $0.isNumber }
-                // 保留 longtoken 的字段结构，便于区分签名请求和已签发令牌。
-                if shorelineTideKey == "longtoken" || shorelineTideKey == "lookscasualtropical" {
-                    nameGlyph[shoreField.key] = Self.tuneCaption(shoreField.value).map { valueLabel($0, engravingStrokeDepth: engravingStrokeDepth + 1) } ?? "[已隐藏]"
-                } else if inspectShorelineDraftFields.contains(shorelineTideKey) || shorelineTideKey.hasSuffix("token") {
-                    nameGlyph[shoreField.key] = "[已隐藏]"
-                } else {
-                    nameGlyph[shoreField.key] = valueLabel(shoreField.value, engravingStrokeDepth: engravingStrokeDepth + 1)
-                }
-            }
-        }
-        if let numberOfItemsInSection = reefValueGlyph as? [Any] {
-            return numberOfItemsInSection.map { valueLabel($0, engravingStrokeDepth: engravingStrokeDepth + 1) }
-        }
-        if let replacementString = reefValueGlyph as? String {
-            if replacementString.first == "{", let resortStack = tuneCaption(replacementString) {
-                return valueLabel(resortStack, engravingStrokeDepth: engravingStrokeDepth + 1)
-            }
-            if replacementString.contains("://"), var reefCoverURL = URLComponents(string: replacementString), reefCoverURL.scheme != nil, reefCoverURL.host != nil {
-                reefCoverURL.user = nil
-                reefCoverURL.password = nil
-                reefCoverURL.query = nil
-                reefCoverURL.fragment = nil
-                return reefCoverURL.string ?? "[已隐藏]"
-            }
-        }
-        return reefValueGlyph
-    }
-    #endif
-
     static func makeIslandAccount(_ islandAccount: String) -> String {
         let palmLeafPattern = #"^[^\s@]+@[^\s@]+\.[^\s@]+$"#
         if islandAccount.range(of: palmLeafPattern, options: .regularExpression) != nil {
@@ -204,7 +140,6 @@ nonisolated enum IslandArchiveMark {
            crownGlyph[..<waveCreatedAt].utf8.count <= 64, crownGlyph.range(of: palmLeafPattern, options: .regularExpression) != nil {
             return crownGlyph.lowercased()
         }
-        // 使用稳定摘要兼容中文、表情和空格，也避免清理字符后不同昵称变成同一邮箱。
         let islandNickname = crownGlyph.precomposedStringWithCanonicalMapping
         let isHearted = SHA256.hash(data: Data(islandNickname.utf8))
         let reefScene = isHearted.prefix(16).map { String(format: "%02x", $0) }.joined()
@@ -247,7 +182,6 @@ nonisolated enum IslandArchiveMark {
     }
 }
 
-// 含身份或凭证的请求不跟随重定向，以免把数据发给其他站点。
 nonisolated final class TideHarborScene: NSObject, URLSessionTaskDelegate, Sendable {
     static func tideSessionVault() -> URLSession {
         URLSession(configuration: .ephemeral, delegate: TideHarborScene(), delegateQueue: nil)
@@ -329,7 +263,6 @@ nonisolated struct ShellWardrobeEntry: Sendable {
     }
 
     private static func fieldSide(_ reefValueGlyph: Any?) -> Any? {
-        // 接口留空时继续使用令牌内的配置或 Ably 的默认端点。
         if reefValueGlyph is NSNull { return nil }
         if let reefText = reefValueGlyph as? String, reefText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return nil }
         return reefValueGlyph
@@ -337,14 +270,10 @@ nonisolated struct ShellWardrobeEntry: Sendable {
 }
 
 nonisolated struct ShellWardrobeCrown: Sendable {
-    private static let reefAsset = Logger(subsystem: Bundle.main.bundleIdentifier ?? "SuliJoy", category: "Startup")
     let tideSessionVault: URLSession
 
     func openSearchCove(hideTabBar: LagoonEntryKey, islandAccount: String? = nil) async throws -> ShellWardrobeEntry {
         let (nextControl, shelfIndex) = try await tideSessionVault.data(for: hideTabBar.openLagoonEntryEnvelope(islandAccount: islandAccount))
-        #if DEBUG
-        IslandArchiveMark.totalLeading("Open", shelfIndex: shelfIndex, nextControl: nextControl)
-        #endif
         guard let shelfIndex = shelfIndex as? HTTPURLResponse, (200..<300).contains(shelfIndex.statusCode),
               nextControl.count <= 1_048_576,
               let reefPayload = try JSONSerialization.jsonObject(with: nextControl) as? [String: Any] else {
@@ -356,21 +285,16 @@ nonisolated struct ShellWardrobeCrown: Sendable {
     func openSearch(
         islandAccount: String? = nil, hideTabBar: @Sendable () async throws -> LagoonEntryKey
     ) async throws -> ShellWardrobeEntry {
-        var shiftCoveSection: OSStatus?
         while true {
             try Task.checkCancellation()
             do {
                 let loadCurrentProfile = try await hideTabBar()
-                shiftCoveSection = nil
                 let reefDestination = try await openSearchCove(hideTabBar: loadCurrentProfile, islandAccount: islandAccount)
                 try Task.checkCancellation()
                 return reefDestination
-            } catch let pearlNeed {
+            } catch {
                 try Task.checkCancellation()
-                if case LagoonGateMark.deleteActiveIslandIdentity(let waveStatusGlyph) = pearlNeed, waveStatusGlyph != shiftCoveSection {
-                    Self.reefAsset.error("Device identifier Keychain error: \(waveStatusGlyph, privacy: .public)")
-                    shiftCoveSection = waveStatusGlyph
-                }
+
                 try await Task.sleep(nanoseconds: 1_500_000_000)
             }
         }

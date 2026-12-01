@@ -160,7 +160,6 @@
       <p class="sulijoy-community-intro">A friendly space starts with all of us.</p>
     </header>
     <section class="sulijoy-rules-card" aria-label="Our community rules">
-      <!-- 仅正文拥有滚动容器，标题和底部确认按钮不参与滚动。 -->
       <div class="sulijoy-rules-scroll" id="sulijoy-rules-body" tabindex="0" role="region" aria-label="Community rules. Scroll to read all five rules.">
         <ol class="sulijoy-rules-list">
           <li class="sulijoy-rule"><span class="sulijoy-rule-icon" aria-hidden="true">😁</span><div><h2>Be kind</h2><p>Treat everyone with respect. No hate speech, bullying, harassment, or discrimination.</p></div></li>
@@ -221,7 +220,6 @@
         button.setAttribute("aria-busy", "true");
         const handler = window.webkit?.messageHandlers?.[handlerName];
 
-        // 原生成功收件后保持锁定，由宿主切换页面，避免连续点击造成重复跳转。
         if (typeof handler?.postMessage === "function") {
           try {
             handler.postMessage(payload);
@@ -232,13 +230,11 @@
           return;
         }
 
-        // 独立浏览器预览提供真实点击反馈，不伪造登录、同意记录或旧页面跳转。
         showStatus(isWelcome ? "You’re ready. See you by the sea!" : "Thank you for keeping SuliJoy kind and safe.");
         window.dispatchEvent(new CustomEvent("sulijoy:preview", { detail: { handler: handlerName, payload } }));
         previewTimer = setTimeout(resetButton, 900);
       });
 
-      // 只有宿主明确通知本次导航失败时才解锁，不按超时自动重发原生消息。
       window.addEventListener("sulijoy:navigation-failed", () => {
         if (!pending) return;
         resetButton();
@@ -248,7 +244,6 @@
         if (event.persisted) resetButton();
       });
 
-      // 所有限制仅存在于这两份独立文档，不向登录表单或其他网页注入脚本。
       for (const eventName of ["contextmenu", "selectstart", "dragstart", "dblclick", "gesturestart", "gesturechange", "gestureend"]) {
         document.addEventListener(eventName, event => event.preventDefault(), { passive: false });
       }
@@ -286,7 +281,6 @@
           if (["+", "-", "=", "0"].includes(event.key)) event.preventDefault();
           return;
         }
-        // 保留按钮的 Enter/空格激活，以及规则正文的键盘阅读。
         if (event.target === button) return;
         if (isWelcome && ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) event.preventDefault();
       });

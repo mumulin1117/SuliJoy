@@ -143,128 +143,10 @@ final class SuliJoyGradientButton: UIButton {
     }
 }
 
-final class SuliJoyAuthTextField: UITextField {
-    init(placeholder: String, secure: Bool = false) {
-        super.init(frame: .zero)
-        tuneShorelineEntryField(placeholder: placeholder, secure: secure)
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("iWnNiwtG(tcZohdCeUrZ:w)A UhLaNsN znloKtf DbZedezny IiHmwpRloekmDeOnRtEeOdK".suliJoyPalmUnfurled)
-    }
-
-    private func tuneShorelineEntryField(placeholder: String, secure: Bool) {
-        translatesAutoresizingMaskIntoConstraints = false
-        backgroundColor = UIColor(red: 24 / 255, green: 23 / 255, blue: 22 / 255, alpha: 0.05)
-        layer.cornerRadius = 24
-        clipsToBounds = true
-        font = UIFont.systemFont(ofSize: 16)
-        textColor = .suliInk
-        attributedPlaceholder = NSAttributedString(
-            string: placeholder,
-            attributes: [.foregroundColor: UIColor(red: 0.55, green: 0.53, blue: 0.49, alpha: 1)]
-        )
-        isSecureTextEntry = secure
-        autocapitalizationType = .none
-        autocorrectionType = .no
-        heightAnchor.constraint(equalToConstant: 48).isActive = true
-        leftView = UIView(frame: CGRect(x: 0, y: 0, width: 22, height: 1))
-        leftViewMode = .always
-    }
-}
-
-final class SuliJoyLagoonConsentRibbon: UIView {
-    let lagoonMarkControl = UIButton(type: .system)
-    let shoreTermsButton = UIButton(type: .system)
-    let shorePrivacyButton = UIButton(type: .system)
-    private let reefConsentLeadNote = UILabel()
-    private let reefConsentJoinNote = UILabel()
-    private let reefConsentEndNote = UILabel()
-    var onLagoonConsentFlip: (() -> Void)?
-    var onShoreTermsOpen: (() -> Void)?
-    var onReefPrivacyOpen: (() -> Void)?
-
-    var isLagoonConsentMarked: Bool = false {
-        didSet {
-            let reefAssetToken = isLagoonConsentMarked ? "sxuxlxixjxoxyx_xaxuxtxhx_xcxhxexcxkx_xaxcxtxixvxex".suliJoyPalmUnfurled : "sxuxlxixjxoxyx_xaxuxtxhx_xcxhxexcxkx_xixdxlxex".suliJoyPalmUnfurled
-            lagoonMarkControl.setImage(UIImage(named: reefAssetToken)?.withRenderingMode(.alwaysOriginal), for: .normal)
-        }
-    }
-
-    init() {
-        super.init(frame: .zero)
-        translatesAutoresizingMaskIntoConstraints = false
-        lagoonMarkControl.translatesAutoresizingMaskIntoConstraints = false
-        lagoonMarkControl.addTarget(self, action: #selector(flipLagoonConsent), for: .touchUpInside)
-        lagoonMarkControl.imageView?.contentMode = .scaleAspectFit
-        reefConsentLeadNote.text = "BryO WcHoPnBtciXnauLiCnsgN GyGopuH HaCgerfejeA FtuoP".suliJoyPalmUnfurled
-        reefConsentJoinNote.text = " WaSnwdG I".suliJoyPalmUnfurled
-        reefConsentEndNote.text = ".x".suliJoyPalmUnfurled
-        [reefConsentLeadNote, reefConsentJoinNote, reefConsentEndNote].forEach {
-            $0.font = UIFont.systemFont(ofSize: 13)
-            $0.textColor = UIColor.black.withAlphaComponent(0.62)
-        }
-        tintConsentLink(shoreTermsButton, reefHeadline: "<xTxexrxmxsx xoxfx xSxexrxvxixcxex>x".suliJoyPalmUnfurled)
-        tintConsentLink(shorePrivacyButton, reefHeadline: "<xPxrxixvxaxcxyx xPxoxlxixcxyx>x".suliJoyPalmUnfurled)
-        shoreTermsButton.addTarget(self, action: #selector(sailToShoreTerms), for: .touchUpInside)
-        shorePrivacyButton.addTarget(self, action: #selector(sailToReefPrivacy), for: .touchUpInside)
-
-        let upperReefLine = UIStackView(arrangedSubviews: [reefConsentLeadNote, shoreTermsButton])
-        upperReefLine.axis = .horizontal
-        upperReefLine.alignment = .firstBaseline
-        let lowerReefLine = UIStackView(arrangedSubviews: [reefConsentJoinNote, shorePrivacyButton, reefConsentEndNote, UIView()])
-        lowerReefLine.axis = .horizontal
-        lowerReefLine.alignment = .firstBaseline
-        let clauseTideStack = UIStackView(arrangedSubviews: [upperReefLine, lowerReefLine])
-        clauseTideStack.axis = .vertical
-        clauseTideStack.spacing = 2
-        clauseTideStack.translatesAutoresizingMaskIntoConstraints = false
-
-        addSubview(lagoonMarkControl)
-        addSubview(clauseTideStack)
-        NSLayoutConstraint.activate([
-            lagoonMarkControl.leadingAnchor.constraint(equalTo: leadingAnchor),
-            lagoonMarkControl.topAnchor.constraint(equalTo: topAnchor, constant: 1),
-            lagoonMarkControl.widthAnchor.constraint(equalToConstant: 28),
-            lagoonMarkControl.heightAnchor.constraint(equalToConstant: 28),
-            clauseTideStack.leadingAnchor.constraint(equalTo: lagoonMarkControl.trailingAnchor, constant: 8),
-            clauseTideStack.trailingAnchor.constraint(equalTo: trailingAnchor),
-            clauseTideStack.topAnchor.constraint(equalTo: topAnchor),
-            clauseTideStack.bottomAnchor.constraint(equalTo: bottomAnchor)
-        ])
-        isLagoonConsentMarked = false
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("irnsiZtm(VcVomdqeGrU:t)w MhHaxsV lnwoZtU ibGereSnX FiLmTpLlbeXmoeNnUtteYdp".suliJoyPalmUnfurled)
-    }
-
-    private func tintConsentLink(_ reefControl: UIButton, reefHeadline: String) {
-        reefControl.setTitle(reefHeadline, for: .normal)
-        reefControl.titleLabel?.font = UIFont.systemFont(ofSize: 13, weight: .semibold)
-        reefControl.setTitleColor(UIColor.black.withAlphaComponent(0.62), for: .normal)
-    }
-
-    @objc private func flipLagoonConsent() {
-        onLagoonConsentFlip?()
-    }
-
-    @objc private func sailToShoreTerms() {
-        onShoreTermsOpen?()
-    }
-
-    @objc private func sailToReefPrivacy() {
-        onReefPrivacyOpen?()
-    }
-}
-
 class SuliJoyReefEntryCanvasController: UIViewController, UITextFieldDelegate, UITextViewDelegate {
     let tideScrollCanvas = UIScrollView()
     let reefContentDeck = UIView()
     let islandGlowCanvas = SuliJoyIslanddeckView()
-    var scrollView: UIScrollView { tideScrollCanvas }
-    var contentView: UIView { reefContentDeck }
-    var backgroundView: SuliJoyIslanddeckView { islandGlowCanvas }
     private weak var activeReefInput: UIView?
 
     override func viewDidLoad() {
@@ -307,22 +189,6 @@ class SuliJoyReefEntryCanvasController: UIViewController, UITextFieldDelegate, U
         ])
     }
 
-    func carveSuliJoyWordmark(_ reefText: String, size: CGFloat = 36) -> UILabel {
-        let tideGlyph = UILabel()
-        tideGlyph.translatesAutoresizingMaskIntoConstraints = false
-        tideGlyph.text = reefText
-        tideGlyph.textColor = .suliInk
-        tideGlyph.textAlignment = .center
-        tideGlyph.numberOfLines = 0
-        tideGlyph.font = UIFont.systemFont(ofSize: size, weight: .black)
-        tideGlyph.transform = CGAffineTransform(a: 1, b: 0, c: -0.12, d: 1, tx: 0, ty: 0)
-        tideGlyph.layer.shadowColor = UIColor.black.cgColor
-        tideGlyph.layer.shadowOpacity = 0.10
-        tideGlyph.layer.shadowOffset = CGSize(width: 0, height: 2)
-        tideGlyph.layer.shadowRadius = 6
-        return tideGlyph
-    }
-
     func forgeReefReturnControl() -> UIButton {
         let shoreControl = UIButton(type: .system)
         shoreControl.translatesAutoresizingMaskIntoConstraints = false
@@ -334,51 +200,6 @@ class SuliJoyReefEntryCanvasController: UIViewController, UITextFieldDelegate, U
             shoreControl.heightAnchor.constraint(equalToConstant: 44)
         ])
         return shoreControl
-    }
-
-    func forgeLagoonRuleCapsule() -> UIButton {
-        let reefCapsule = UIButton(type: .system)
-        reefCapsule.translatesAutoresizingMaskIntoConstraints = false
-        reefCapsule.setTitle("EsUILAAy".suliJoyPalmUnfurled, for: .normal)
-        reefCapsule.setTitleColor(.white, for: .normal)
-        reefCapsule.titleLabel?.font = UIFont.systemFont(ofSize: 15, weight: .bold)
-        reefCapsule.backgroundColor = UIColor.black.withAlphaComponent(0.30)
-        reefCapsule.layer.cornerRadius = 15
-        reefCapsule.addTarget(self, action: #selector(presentLagoonRuleSheet), for: .touchUpInside)
-        NSLayoutConstraint.activate([
-            reefCapsule.widthAnchor.constraint(greaterThanOrEqualToConstant: 62),
-            reefCapsule.heightAnchor.constraint(equalToConstant: 30)
-        ])
-        return reefCapsule
-    }
-
-    func stackShoreInputReef(reefHeadline: String, field: UITextField) -> UIStackView {
-        let reefCaption = UILabel()
-        reefCaption.text = title
-        reefCaption.textColor = .suliInk
-        reefCaption.font = UIFont.systemFont(ofSize: 17, weight: .black)
-        reefCaption.transform = CGAffineTransform(a: 1, b: 0, c: -0.12, d: 1, tx: 0, ty: 0)
-        field.delegate = self
-        let tideStack = UIStackView(arrangedSubviews: [reefCaption, field])
-        tideStack.axis = .vertical
-        tideStack.spacing = 10
-        tideStack.translatesAutoresizingMaskIntoConstraints = false
-        return tideStack
-    }
-
-    func bindLagoonConsentRibbon(_ consentRibbon: SuliJoyLagoonConsentRibbon) {
-        consentRibbon.isLagoonConsentMarked = SuliJoyLagoonGateService.shared.restoreSession().markLagoonEntryfload
-        consentRibbon.onLagoonConsentFlip = {
-            let nextTideMark = !consentRibbon.isLagoonConsentMarked
-            SuliJoyLagoonGateService.shared.setLagoonConsent(nextTideMark)
-            consentRibbon.isLagoonConsentMarked = nextTideMark
-        }
-        consentRibbon.onShoreTermsOpen = { [weak self] in self?.presentShorePolicyScroll(reefHeadline: "Txexrxmxsx xoxfx xSxexrxvxixcxex".suliJoyPalmUnfurled, sections: SuliJoyPolicyCopy.terms) }
-        consentRibbon.onReefPrivacyOpen = { [weak self] in self?.presentShorePolicyScroll(reefHeadline: "Pxrxixvxaxcxyx xPxoxlxixcxyx".suliJoyPalmUnfurled, sections: SuliJoyPolicyCopy.privacy) }
-    }
-
-    func refreshConsentRibbonBinding(_ consentRibbon: SuliJoyLagoonConsentRibbon) {
-        bindLagoonConsentRibbon(consentRibbon)
     }
 
     func presentReefNotice(_ reefNote: String) {
@@ -396,28 +217,6 @@ class SuliJoyReefEntryCanvasController: UIViewController, UITextFieldDelegate, U
     @objc func returnAcrossReef() {
         navigationController?.popViewController(animated: true)
     }
-
-    @objc func presentLagoonRuleSheet() {
-        let reefRuleSheet = SuliJoyLagoonConsentScrollController()
-        reefRuleSheet.onLagoonConsentAccept = { [weak self] in
-            SuliJoyLagoonGateService.shared.setLagoonConsent(true)
-            self?.refreshConsentRibbonState()
-        }
-        reefRuleSheet.onCoastalTermsRoute = { [weak self, weak reefRuleSheet] in
-            self?.presentShorePolicyScroll(reefHeadline: "Txexrxmxsx xoxfx xSxexrxvxixcxex".suliJoyPalmUnfurled, sections: SuliJoyPolicyCopy.terms, presenter: reefRuleSheet)
-        }
-        reefRuleSheet.onShorelinePrivacyRoute = { [weak self, weak reefRuleSheet] in
-            self?.presentShorePolicyScroll(reefHeadline: "Pxrxixvxaxcxyx xPxoxlxixcxyx".suliJoyPalmUnfurled, sections: SuliJoyPolicyCopy.privacy, presenter: reefRuleSheet)
-        }
-        present(reefRuleSheet, animated: true)
-    }
-
-    func presentShorePolicyScroll(reefHeadline: String, sections: [SuliJoyLagoonClause], presenter: UIViewController? = nil) {
-        let reefClauseDeck = SuliJoyLagoonScrollTextController(shoreTitle: reefHeadline, reefClauses: sections)
-        (presenter ?? self).present(reefClauseDeck, animated: true)
-    }
-
-    func refreshConsentRibbonState() {}
 
     @objc private func foldReefKeys() {
         view.endEditing(true)
@@ -452,8 +251,6 @@ class SuliJoyReefEntryCanvasController: UIViewController, UITextFieldDelegate, U
 }
 
 enum SuliJoyPolicyCopy {
-    static let eulaSheet = "Wxexlxcxoxmxex xtxox xSxuxlxixJxoxyx.x xSxuxlxixJxoxyx xixsx xax xcxoxaxsxtxaxlx xfxaxsxhxixoxnx xcxoxmxmxuxnxixtxyx xfxoxrx xixsxlxaxnxdx xoxuxtxfxixtxsx,x xrxexsxoxrxtx xlxoxoxkxsx,x xaxcxtxixvxixtxyx xixnxsxpxixrxaxtxixoxnx,x xsxhxoxrxtx xvxixdxexoxsx,x xaxnxdx xAxIx-xaxsxsxixsxtxexdx xsxtxyxlxex xixdxexaxsx.x\nx\nxTxox xkxexexpx xtxhxex xaxpxpx xsxaxfxex,x xtxhxex xfxoxlxlxoxwxixnxgx xcxoxnxtxexnxtx xaxnxdx xbxexhxaxvxixoxrx xaxrxex xnxoxtx xaxlxlxoxwxexdx:x\nx\nxSxuxlxixJxoxyx xhxaxsx xnxox xtxoxlxexrxaxnxcxex xfxoxrx xoxbxjxexcxtxixoxnxaxbxlxex xcxoxnxtxexnxtx xoxrx xaxbxuxsxixvxex xuxsxexrxsx.x xUxsxexrxsx xcxaxnx xfxlxaxgx xoxbxjxexcxtxixoxnxaxbxlxex xcxoxnxtxexnxtx xaxnxdx xbxlxoxcxkx xaxbxuxsxixvxex xuxsxexrxsx xfxrxoxmx xtxhxex xsxaxfxextxyx xmxexnxux xsxhxoxwxnx xoxnx xpxoxsxtxsx,x xaxcxtxixvxixtxixexsx,x xsxhxoxrxtxsx,x xcxoxmxmxexnxtxsx,x xaxnxdx xpxrxoxfxixlxexsx.x\nx\nx1x.x xCxhxixlxdx xsxexxxuxaxlx xaxbxuxsxex xmxaxtxexrxixaxlx,x xsxexxxuxaxlx xexxxpxlxoxixtxaxtxixoxnx xoxfx xmxixnxoxrxsx,x xgxrxoxoxmxixnxgx,x xoxrx xaxnxyx xcxoxnxtxexnxtx xtxhxaxtx xhxaxrxmxsx xcxhxixlxdxrxexnx.x\nx\nx2x.x xNxuxdxixtxyx,x xpxoxrxnxoxgxrxaxpxhxyx,x xsxexxxuxaxlx xsxexrxvxixcxexsx,x xgxrxaxpxhxixcx xvxixoxlxexnxcxex,x xhxaxtxex,x xbxuxlxlxyxixnxgx,x xtxhxrxexaxtxsx,x xsxtxaxlxkxixnxgx,x xhxaxrxaxsxsxmxexnxtx,x xoxrx xcxoxnxtxexnxtx xtxhxaxtx xpxrxoxmxoxtxexsx xsxexlxfx-xhxaxrxmx.x\nx\nx3x.x xFxaxkxex,x xdxexcxexpxtxixvxex,x xixlxlxexgxaxlx,x xixnxfxrxixnxgxixnxgx,x xoxrx xhxaxrxmxfxuxlx xcxoxnxtxexnxtx,x xixnxcxlxuxdxixnxgx xixmxpxexrxsxoxnxaxtxixoxnx,x xsxcxaxmxsx,x xsxtxoxlxexnx xpxhxoxtxoxsx,x xaxnxdx xuxnxsxaxfxex xfxaxsxhxixoxnx xoxrx xbxoxdxyx-xixmxaxgxex xcxlxaxixmxsx.x\nx\nxUxsxexrxsx xmxuxsxtx xsxaxtxixsxfxyx xtxhxex xmxixnxixmxuxmx xaxgxex xrxexqxuxixrxexdx xbxyx xaxpxpxlxixcxaxbxlxex xlxaxwx xaxnxdx xmxuxsxtx xbxex xlxexgxaxlxlxyx xaxlxlxoxwxexdx xtxox xuxsxex xtxhxixsx xaxpxpx xixnx xtxhxexixrx xrxexgxixoxnx.x xSxuxlxixJxoxyx xmxaxyx xrxexvxixexwx,x xrxexsxtxrxixcxtx,x xrxexmxoxvxex,x xrxexpxoxrxtx,x xoxrx xpxexrxmxaxnxexnxtxlxyx xbxaxnx xcxoxnxtxexnxtx xaxnxdx xaxcxcxoxuxnxtxsx xtxhxaxtx xvxixoxlxaxtxex xtxhxexsxex xrxuxlxexsx.x\nx\nxBxyx xtxaxpxpxixnxgx xIx xaxgxrxexex,x xyxoxux xaxcxcxexpxtx xtxhxex xTxexrxmxsx xoxfx xUxsxex xaxnxdx xPxrxixvxaxcxyx xPxoxlxixcxyx.x".suliJoyPalmUnfurled
-
     static let terms: [SuliJoyLagoonClause] = [
         SuliJoyLagoonClause(
             reefHeadline: "Axcxcxexpxtxaxnxcxex".suliJoyPalmUnfurled,

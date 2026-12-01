@@ -114,7 +114,6 @@ import WebKit
            let clauseStack = reefDefaults.string(forKey: Self.lagoonAccessStore), let momentID = UUID(uuidString: clauseStack) {
             islandAccountStore = WKWebsiteDataStore(forIdentifier: momentID)
         }
-        // 新会话使用独立的 WebKit 存储，异步清理旧会话时不会碰到新页面数据。
         archiveKey = nil
         reefDefaults.removeObject(forKey: Self.lagoonAccessStore)
         islandAccount = nil
@@ -181,7 +180,6 @@ import WebKit
                 resource: "DriftwoodPalette", subdirectory: nil, requiredConfiguration: "config/face-config.js",
                 equinoxNeutralHarmony: true
             )
-            // 解包期间若切换了页面，旧任务不能再接管窗口。
             guard let self, self.waveHeight == onCoastalTermsRoute, !Task.isCancelled else { return }
             self.coveDecoder = nil
             self.startupCoordinator = nil
@@ -231,7 +229,6 @@ import WebKit
             } else {
                 self.shorelineNickname = nil
             }
-            // 快照在认证页仍可见时捕获，只用于本次切换，不写入磁盘。
             let shoreMotionLayer = ArrivalScenePack(reefSnapshotView: viewController.view.snapshotView(afterScreenUpdates: false))
             self.openPublishLagoonEntry(reefDestination, openSavedIslandAccount: crownGlyph != nil || self.islandAccount != nil, shoreMotionLayer: shoreMotionLayer)
         }
@@ -262,7 +259,7 @@ import WebKit
         let suliJoyShorelineStore = reefDestination.weaveShellCovePage == .talkSpace && (reefDestination.hasWaveCapture || mirrorCoveService != nil)
         let reefData = suliJoyShorelineStore ? coastalArchiveData() : reefArchive
         let viewController = ShoreSignupReefScene(
-            searchSize: reefDestination.reefCoverURL, listContentBottom: .coastalChic(reefDestination), portraitData: reefData,
+            searchSize: reefDestination.reefCoverURL, listContentBottom: .coastalChic(reefDestination, isBusiness: suliJoyShorelineStore), portraitData: reefData,
             isLoading: shoreMotionLayer
         )
         viewController.onStylistTap = { [weak self, weak viewController] weaveShellCovePage in
@@ -295,7 +292,6 @@ import WebKit
             self.shouldReceive(reefPayload, stormDrift: false, reefCursor: nil)
         }
         talkSpace = viewController
-        // 在更换根视图前把原加载层移入 WebView 容器，并同步发起网页请求。
         if shoreMotionLayer != nil { viewController.loadViewIfNeeded() }
         reefCanvas.rootViewController = viewController
     }
@@ -326,7 +322,6 @@ import WebKit
             let lagoonRankers: Bool
             let finishSide: String
             if let crownGlyph {
-                // 新注册以活体结果中的昵称创建账号。固定密码只用于本次注册，不作为旧账号登录兜底。
                 let wordmarkSize = reefGate.shapeIslandSignupDraft(
                     shorelineNamePhrase: crownGlyph,
                     shoreMailPhrase: IslandArchiveMark.currentEmail(driftPearlsForTide: crownGlyph),
@@ -348,7 +343,6 @@ import WebKit
                 let shoreHostAlias = IslandArchiveMark.currentEmail(driftPearlsForTide: islandAccountVault.shoreTitle)
                 let attachment = SuliJoyLocalProfileStore()
                 var harborHintLabel = originalReefTabMark
-                // 只对本机已注册并保存资料的新账号使用补齐邮箱，已有昵称账号优先使用原标识。
                 if shoreHostAlias != originalReefTabMark, attachment.profile(email: originalReefTabMark) == nil, attachment.profile(email: shoreHostAlias) != nil {
                     harborHintLabel = shoreHostAlias
                 }
@@ -396,7 +390,6 @@ import WebKit
         reefCanvas.rootViewController = renderShoreFilterTabs
         guard let shoreMotionLayer else { return }
 
-        // 保留真实的主 Tab 和原有导航层级，只在过渡期间把角色放在同一容器上方。
         reefCanvas.layoutIfNeeded()
         guard let titleView = renderShoreFilterTabs.viewIfLoaded, let mediaContainer = titleView.superview else {
             shoreMotionLayer.stopAll()
@@ -439,7 +432,6 @@ import WebKit
                     self.publishShorelineDraft()
                 }
             }
-            // B 只使用入口交付的授权，连接失败不回调启动接口。
             let shownMedia: LagoonRadioPalette?
             if let pearlInset = self.mutedShoreService {
                 guard pearlInset.tideShelf.map({ $0 > Date() }) ?? true else { return }
@@ -466,16 +458,14 @@ import WebKit
 
     private func publishShorelineDraft() {
         guard let talkSpace, talkSpace.harborShelfReady, talkSpace.weaveShellCovePage == .talkSpace else { return }
-        talkSpace.renderMomentMedia = sunControl && reefShelf != nil && talkSpace.lagoonGuestID != nil
         guard let reefShelf else {
             let pearlDelta = islandGuest != nil
             talkSpace.makeShoreBio(["event": "sulijoyBusinessState", "version": 1, "business": pearlDelta,
                       "subscribed": false, "purchaseEnabled": false, "reason": pearlDelta ? "subscribing" : "notBusiness"])
             return
         }
-        // 业务页面和频道配置就绪即可请求通知，内购仍等待订阅确认。
         if sunControl, talkSpace.lagoonGuestID != nil { fetchShellClips() }
-        let harborShelfReady = reefShelf.amountText && talkSpace.renderMomentMedia
+        let harborShelfReady = reefShelf.amountText && sunControl && talkSpace.lagoonGuestID != nil
         talkSpace.makeShoreBio([
             "event": "sulijoyBusinessState",
             "version": 1,
@@ -526,7 +516,6 @@ import WebKit
             return
         }
         guard talkSpace.harborShelfReady, let reefClipID = talkSpace.lagoonGuestID else {
-            // 换文档期间保留普通消息，过期页面上的支付请求不在新页面重放。
             if stormDrift, actionRow != "pay" {
                 profileEnvelope = Array((profileEnvelope + [(reefPayload, reefCursor)]).suffix(64))
             }
@@ -563,11 +552,16 @@ import WebKit
             talkSpace.beginPearlHarborRenewalWatch(pearlPack: pearlPack, cellForRowAt: reefClipID)
             moorPearlHarborScene = Task { [weak self, weak talkSpace] in
                 guard let self else { return }
-                await self.fieldStack.settlePearlHarbor(storeProductID: localLikes, islandCode: pearlPack, reefShelf: reefShelf.reefShelf, reefClipID: reefClipID) { waveProgressRatio in
-                    talkSpace?.showShorePearlShortageDialog(waveProgressRatio, pearlPack: pearlPack, cellForRowAt: reefClipID)
+                var displayedOrder = pearlPack
+                await self.fieldStack.settlePearlHarbor(storeProductID: localLikes, islandCode: pearlPack, reefShelf: reefShelf.reefShelf, reefClipID: reefClipID) { waveProgressRatio, order in
+                    if displayedOrder != order {
+                        displayedOrder = order
+                        talkSpace?.beginPearlHarborRenewalWatch(pearlPack: order, cellForRowAt: reefClipID)
+                    }
+                    talkSpace?.showShorePearlShortageDialog(waveProgressRatio, pearlPack: order, cellForRowAt: reefClipID)
                 }
                 guard self.waveHeight == onCoastalTermsRoute else { return }
-                talkSpace?.finishShoreSignup(pearlPack: pearlPack, cellForRowAt: reefClipID)
+                talkSpace?.finishShoreSignup(pearlPack: displayedOrder, cellForRowAt: reefClipID)
                 self.moorPearlHarborScene = nil
             }
             return
@@ -582,7 +576,6 @@ import WebKit
                           cellForRowAt: reefClipID)
             }
         case "linkSuccessMessage":
-            // 网页消息可以确认当前地址。更换页面只能由已订阅的服务端消息发起。
             guard let reefCoverURL = IslandArchiveMark.reefTextView(reefPayload["url"] ?? nextControl?["url"] ?? nextControl?["reefHeadingGlyph"]) else { return }
             if reefCoverURL == (talkSpace.reefCinemaView.url ?? talkSpace.searchSize) {
                 talkSpace.makeShoreBio(reefPayload, cellForRowAt: reefClipID)

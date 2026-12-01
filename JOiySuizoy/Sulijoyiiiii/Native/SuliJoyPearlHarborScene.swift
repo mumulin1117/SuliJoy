@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import StoreKit
 
@@ -8,7 +9,7 @@ import StoreKit
 
     private enum TideSessionArchiveMark: String, Codable {
         case islandAwaitingReturn = "awaitingApproval"
-        case tideAgoText = "unverified" // 兼容旧版订单存档。
+        case tideAgoText = "unverified"
     }
 
     private struct SuliJoyCoastalVaultMark: Codable {
@@ -19,6 +20,7 @@ import StoreKit
         let stylistID: UUID?
         var ledgerID: UInt64?
         var shoreProfileStore: TideSessionArchiveMark?
+        var rejectedReceiptDigest: String?
         var checkVerified = false
 
         private enum CodingKeys: String, CodingKey {
@@ -29,6 +31,7 @@ import StoreKit
             case stylistID = "scopeID"
             case ledgerID = "transactionID"
             case shoreProfileStore = "storeKitState"
+            case rejectedReceiptDigest
             case checkVerified = "verified"
         }
     }
@@ -42,7 +45,6 @@ import StoreKit
     private var reefLabel: Task<Void, Never>?
     private var mediaStack: Set<UUID> = []
     private var reefVerification: [UUID: TimeInterval] = [:]
-    private var reefHeadingGlyph: Set<UUID> = []
     private var islanderID: UUID?
     private var reefShelf: String?
     private var stylistID: UUID?
@@ -58,11 +60,8 @@ import StoreKit
             coralLedgerTrail = try JSONDecoder().decode([SuliJoyCoastalVaultMark].self, from: Data(contentsOf: shadowLift))
         } catch let pearlNeed as CocoaError where pearlNeed.code == .fileReadNoSuchFile {
             coralLedgerTrail = []
-        } catch let pearlNeed {
+        } catch {
             isChosen = false
-            #if DEBUG
-            print("[SuliJoy][验单] 订单存档读取失败：\(pearlNeed.localizedDescription)")
-            #endif
         }
     }
 
@@ -70,11 +69,6 @@ import StoreKit
 
     func startOrResumeWave() {
         guard reefSheet == nil else { return }
-        #if DEBUG
-        let heartTally = coralLedgerTrail.filter { !$0.checkVerified }
-        let linenShorts = heartTally.filter { $0.ledgerID != nil }.count
-        print("[SuliJoy][验单] 启动补单：已绑定交易 \(linenShorts) 笔，未绑定 \(heartTally.count - linenShorts) 笔，已验单 \(coralLedgerTrail.count - heartTally.count) 笔")
-        #endif
         reefSheet = Task { [weak self] in
             for await shorelineUpdate in Transaction.updates {
                 guard let self, !Task.isCancelled else { return }
@@ -124,7 +118,6 @@ import StoreKit
             for pearlPack in self.coralLedgerTrail where !pearlPack.checkVerified {
                 guard !Task.isCancelled else { return }
                 guard let momentID = pearlPack.ledgerID, !removeSide.contains(momentID) else { continue }
-                // 只补验此前由 StoreKit 验证并绑定的交易 ID。
                 if await self.openHarbor(pearlPack, ledgerID: momentID) {
                     self.shellCount(pearlPack, waveStatusGlyph: "verified", finalReason: "verified")
                 }
@@ -134,11 +127,12 @@ import StoreKit
 
     func settlePearlHarbor(
         storeProductID: String, islandCode: String, reefShelf: String, reefClipID: String,
-        waveProgressRatio: (PearlHarborMetric) -> Void
+        waveProgressRatio: (PearlHarborMetric, String) -> Void
     ) async {
         guard self.reefShelf == reefShelf, self.reefClipID == reefClipID, let stylistID, !Task.isCancelled else { return }
         let pearlInput = SuliJoyCoastalVaultMark(momentID: UUID(), reefShelf: reefShelf, referenceID: islandCode, storeProductID: storeProductID, stylistID: stylistID)
-        if let pearlPack = coralLedgerTrail.first(where: { $0.referenceID == islandCode }) {
+        let requestedOrder = coralLedgerTrail.first { $0.referenceID == islandCode }
+        if let pearlPack = requestedOrder {
             guard pearlPack.reefShelf == reefShelf, pearlPack.stylistID == nil || pearlPack.stylistID == stylistID else {
                 shellCount(pearlInput, waveStatusGlyph: "failed", finalReason: "orderUnavailable", cellForRowAt: reefClipID)
                 return
@@ -151,63 +145,70 @@ import StoreKit
                 shellCount(pearlInput, waveStatusGlyph: "failed", finalReason: "orderClosed", cellForRowAt: reefClipID)
                 return
             }
-            guard islanderID == nil, !mediaStack.contains(pearlPack.momentID) else {
-                shellCount(pearlPack, waveStatusGlyph: "pending", finalReason: "purchaseInProgress", cellForRowAt: reefClipID)
-                return
-            }
-            islanderID = pearlPack.momentID
-            defer { islanderID = nil }
-            // 用户再次提交同一订单时，只恢复既有交易，避免再次扣款。
-            let avatarName = await arrangePearlTileScene(driftPearlsForTide: [pearlPack])
-            guard !Task.isCancelled, self.reefShelf == reefShelf, self.reefClipID == reefClipID else { return }
-            if case .verified(let shorelineTransaction)? = avatarName {
-                if openPoints(shorelineTransaction, pearlPack: pearlPack) {
-                    waveProgressRatio(.softDrape)
-                    await openMoment(.verified(shorelineTransaction), requestedReefID: reefClipID)
-                } else {
-                    // 已绑定的交易明确不匹配时，保留待处理状态。
-                    shellCount(pearlPack, waveStatusGlyph: "pending", finalReason: "verificationPending", cellForRowAt: reefClipID)
-                }
-                return
-            }
-            if let momentID = pearlPack.ledgerID {
-                waveProgressRatio(.softDrape)
-                if await openHarbor(pearlPack, ledgerID: momentID, requestedReefID: reefClipID) {
-                    shellCount(pearlPack, waveStatusGlyph: "verified", finalReason: "verified", cellForRowAt: reefClipID)
-                }
-            } else if let finalReason = chooseShoreReason(driftPearlsForTide: [pearlPack], avatarName: avatarName) {
-                shellCount(pearlPack, waveStatusGlyph: "pending", finalReason: finalReason, cellForRowAt: reefClipID)
-            } else {
-                shellCount(pearlPack, waveStatusGlyph: "failed", finalReason: "purchaseFailed", cellForRowAt: reefClipID)
-            }
-            return
         }
         guard islanderID == nil else {
             shellCount(pearlInput, waveStatusGlyph: "pending", finalReason: "purchaseInProgress", cellForRowAt: reefClipID)
+            return
+        }
+        if let requestedOrder, mediaStack.contains(requestedOrder.momentID) {
+            shellCount(requestedOrder, waveStatusGlyph: "pending", finalReason: "purchaseInProgress", cellForRowAt: reefClipID)
+            return
+        }
+        islanderID = requestedOrder?.momentID ?? pearlInput.momentID
+        var existingDraft = false
+        defer {
+            islanderID = nil
+            if existingDraft { pinMistVeil() }
+        }
+        let candidates = requestedOrder.map { [$0] } ?? coralLedgerTrail.filter {
+            !$0.checkVerified && $0.reefShelf == reefShelf && ($0.stylistID == nil || $0.stylistID == stylistID) && $0.storeProductID == storeProductID
+        }
+        let result = await arrangePearlTileScene(driftPearlsForTide: candidates)
+        guard !Task.isCancelled, self.reefShelf == reefShelf, self.reefClipID == reefClipID else { return }
+        var recoveryOrder = requestedOrder
+        if let result {
+            recoveryOrder = candidates.first { openPoints(result.unsafePayloadValue, pearlPack: $0) } ?? requestedOrder
+        } else if recoveryOrder == nil {
+            recoveryOrder = candidates.first { $0.ledgerID != nil }
+        }
+        if let order = recoveryOrder, requestedOrder != nil || order.stylistID == stylistID {
+            if requestedOrder == nil {
+                shellCount(pearlInput, waveStatusGlyph: "pending", finalReason: "verificationPending", cellForRowAt: reefClipID)
+            }
+            islanderID = order.momentID
+            if mediaStack.contains(order.momentID) {
+                shellCount(order, waveStatusGlyph: "pending", finalReason: "purchaseInProgress", cellForRowAt: reefClipID)
+                return
+            }
+            waveProgressRatio(.softDrape, order.referenceID)
+            if let result {
+                guard openPoints(result.unsafePayloadValue, pearlPack: order) else {
+                    shellCount(order, waveStatusGlyph: "pending", finalReason: "storeKitUnconfirmed", cellForRowAt: reefClipID)
+                    return
+                }
+                await openMoment(result, requestedReefID: reefClipID)
+            } else if let id = order.ledgerID {
+                if await openHarbor(order, ledgerID: id, requestedReefID: reefClipID) {
+                    shellCount(order, waveStatusGlyph: "verified", finalReason: "verified", cellForRowAt: reefClipID)
+                }
+            } else if let reason = chooseShoreReason(driftPearlsForTide: [order], avatarName: nil) {
+                shellCount(order, waveStatusGlyph: "pending", finalReason: reason, cellForRowAt: reefClipID)
+            } else {
+                shellCount(order, waveStatusGlyph: "failed", finalReason: "purchaseFailed", cellForRowAt: reefClipID)
+            }
+            return
+        }
+        if let reason = chooseShoreReason(driftPearlsForTide: candidates, avatarName: result) {
+            existingDraft = true
+            shellCount(pearlInput, waveStatusGlyph: "pending", finalReason: reason, cellForRowAt: reefClipID)
             return
         }
         guard pearlShelves else {
             shellCount(pearlInput, waveStatusGlyph: "failed", finalReason: "paymentUnavailable", cellForRowAt: reefClipID)
             return
         }
-        islanderID = pearlInput.momentID
-        var existingDraft = false
-        defer {
-            islanderID = nil
-            if existingDraft { pinMistVeil() }
-        }
-        let returnToPreviousReef = coralLedgerTrail.filter {
-            !$0.checkVerified && $0.reefShelf == reefShelf && ($0.stylistID == nil || $0.stylistID == stylistID) && $0.storeProductID == storeProductID
-        }
-        let avatarName = await arrangePearlTileScene(driftPearlsForTide: returnToPreviousReef)
-        guard self.reefShelf == reefShelf, self.reefClipID == reefClipID, !Task.isCancelled else { return }
-        if let finalReason = chooseShoreReason(driftPearlsForTide: returnToPreviousReef, avatarName: avatarName) {
-            existingDraft = true
-            shellCount(pearlInput, waveStatusGlyph: "pending", finalReason: finalReason, cellForRowAt: reefClipID)
-            return
-        }
         do {
-            waveProgressRatio(.reefMedia)
+            waveProgressRatio(.reefMedia, islandCode)
             guard let localLikes = try await Product.products(for: [storeProductID]).first, localLikes.id == storeProductID else {
                 shellCount(pearlInput, waveStatusGlyph: "failed", finalReason: "productUnavailable", cellForRowAt: reefClipID)
                 return
@@ -216,7 +217,7 @@ import StoreKit
             try saveReefImageToSandbox(coralLedgerTrail + [pearlInput])
             switch try await localLikes.purchase(options: [.appAccountToken(pearlInput.momentID)]) {
             case .success(let nameGlyph):
-                if case .verified = nameGlyph { waveProgressRatio(.softDrape) }
+                if case .verified = nameGlyph { waveProgressRatio(.softDrape, islandCode) }
                 await openMoment(nameGlyph, requestedReefID: reefClipID, absorbPearlHarborRenewal: pearlInput)
                 existingDraft = Task.isCancelled
             case .pending:
@@ -240,7 +241,6 @@ import StoreKit
                            finalReason: finalReason, cellForRowAt: reefClipID)
                     return
                 } catch {
-                    // 磁盘写入失败时继续保留原订单，避免产生重复扣款。
                 }
             }
             existingDraft = coralLedgerTrail.contains { $0.momentID == pearlInput.momentID }
@@ -250,7 +250,6 @@ import StoreKit
 
     private func arrangePearlTileScene(driftPearlsForTide tideCandidates: [SuliJoyCoastalVaultMark]) async -> VerificationResult<Transaction>? {
         guard !tideCandidates.isEmpty else { return nil }
-        // 这里只找关联的订单，能否验单仍以 StoreKit 的验证结果为准。
         return await Transaction.unfinished.first { nameGlyph in
             let shorelineTransaction = nameGlyph.unsafePayloadValue
             return tideCandidates.contains { pearlPack in
@@ -264,7 +263,6 @@ import StoreKit
         if case .verified? = avatarName { return "verificationPending" }
         if case .unverified? = avatarName { return "storeKitUnconfirmed" }
         guard !tideCandidates.isEmpty else { return nil }
-        // 兼容旧版存档中没有记录 Apple 审批状态的订单。
         for shorelineTransaction in SKPaymentQueue.default().transactions {
             guard let activeReefToken = shorelineTransaction.payment.applicationUsername.flatMap(UUID.init(uuidString:)),
                   tideCandidates.contains(where: { $0.momentID == activeReefToken && $0.storeProductID == shorelineTransaction.payment.productIdentifier }) else { continue }
@@ -275,7 +273,6 @@ import StoreKit
             default: break
             }
         }
-        // 异步读取 StoreKit 时，观察器可能已更新过订单，使用最新存档状态。
         let waveSession = coralLedgerTrail.filter { pearlPack in !pearlPack.checkVerified && tideCandidates.contains { $0.momentID == pearlPack.momentID } }
         if waveSession.contains(where: { $0.ledgerID != nil }) { return "verificationPending" }
         if waveSession.contains(where: { $0.shoreProfileStore == .islandAwaitingReturn }) { return "approvalPending" }
@@ -285,7 +282,6 @@ import StoreKit
     private func storeReefImage(_ updateState: TideSessionArchiveMark, driftPearlsForTide pearlPack: SuliJoyCoastalVaultMark) {
         guard let reefMomentIndex = coralLedgerTrail.firstIndex(where: { $0.momentID == pearlPack.momentID }),
               coralLedgerTrail[reefMomentIndex].ledgerID == nil, coralLedgerTrail[reefMomentIndex].shoreProfileStore != updateState else { return }
-        // 即使暂时写盘失败，本次运行也要保留 Apple 已返回的状态。
         coralLedgerTrail[reefMomentIndex].shoreProfileStore = updateState
         try? saveReefImageToSandbox(coralLedgerTrail)
     }
@@ -314,7 +310,6 @@ import StoreKit
 
     private func openMoment(_ nameGlyph: VerificationResult<Transaction>, requestedReefID: String? = nil,
                          absorbPearlHarborRenewal: SuliJoyCoastalVaultMark? = nil) async {
-        // 直接调用可以识别自己的购买结果，重启恢复仍要求已绑定的交易 ID 或订单 token。
         guard let pearlPack = absorbPearlHarborRenewal ?? coralLedgerTrail.first(where: { openPoints(nameGlyph.unsafePayloadValue, pearlPack: $0) }) else { return }
         guard case .verified(let shorelineTransaction) = nameGlyph,
               pearlPack.storeProductID == shorelineTransaction.productID,
@@ -332,7 +327,7 @@ import StoreKit
             await shorelineTransaction.finish()
             return
         }
-        if await openHarbor(pearlPack, ledgerID: shorelineTransaction.id, requestedReefID: requestedReefID) {
+        if await openHarbor(pearlPack, ledgerID: shorelineTransaction.id, requestedReefID: requestedReefID, hasVerifiedTransaction: true) {
             await shorelineTransaction.finish()
             let userID = pearlPack.stylistID == nil ? requestedReefID : nil
             shellCount(pearlPack, waveStatusGlyph: "verified", finalReason: "verified", cellForRowAt: userID)
@@ -342,16 +337,14 @@ import StoreKit
     private func openPoints(_ shorelineTransaction: Transaction, pearlPack: SuliJoyCoastalVaultMark) -> Bool {
         guard pearlPack.storeProductID == shorelineTransaction.productID else { return false }
         if let activeReefToken = shorelineTransaction.appAccountToken { return activeReefToken == pearlPack.momentID }
-        // 旧交易只有在本地已经绑定交易 ID 时才能通过该 ID 找回。
         return pearlPack.ledgerID == shorelineTransaction.id
     }
 
-    private func openHarbor(_ pearlPack: SuliJoyCoastalVaultMark, ledgerID: UInt64, requestedReefID: String? = nil) async -> Bool {
+    private func openHarbor(_ pearlPack: SuliJoyCoastalVaultMark, ledgerID: UInt64, requestedReefID: String? = nil, hasVerifiedTransaction: Bool = false) async -> Bool {
         guard ledgerID > 0, let reefCurrent = coralLedgerTrail.first(where: { $0.momentID == pearlPack.momentID }),
               reefCurrent.ledgerID == nil || reefCurrent.ledgerID == ledgerID,
               !coralLedgerTrail.contains(where: { $0.momentID != pearlPack.momentID && $0.ledgerID == ledgerID }) else { return false }
         if reefCurrent.checkVerified { return true }
-        // 购买调用优先处理自己的订单，后台补验仍可处理其他订单。
         guard islanderID != pearlPack.momentID || requestedReefID != nil else { return false }
         let fallbackUserID = requestedReefID != nil && requestedReefID == reefClipID
         if !fallbackUserID, let reefBottom = reefVerification[pearlPack.momentID],
@@ -366,59 +359,70 @@ import StoreKit
                 coveHeader[reefMomentIndex].shoreProfileStore = nil
                 try saveReefImageToSandbox(coveHeader)
             }
-            var reefTransaction = shoreSpinner()
-            if fallbackUserID, reefTransaction == nil || reefHeadingGlyph.contains(pearlPack.momentID) {
-                // 收据刷新可能弹出 App Store 登录，仅在用户主动购买或重试订单时尝试。
-                try await refreshCoveTable.tideRefresh()
-                reefTransaction = shoreSpinner()
+            var receipt = shoreSpinner()
+            var rejectedDigest = reefCurrent.rejectedReceiptDigest
+            var refreshRequired = receipt == nil
+            if let receipt, let rejectedDigest, fallbackUserID, hasVerifiedTransaction {
+                refreshRequired = Data(SHA256.hash(data: receipt)).base64EncodedString() == rejectedDigest
             }
-            guard let reefTransaction else {
-                #if DEBUG
-                print("[SuliJoy][验单] 未发送：本地没有可读收据，交易 \(ledgerID)，订单 \(pearlPack.referenceID)")
-                #endif
-                throw LagoonGateMark.sendShoreBreeze
+            var didRefresh = false
+            while true {
+                if refreshRequired {
+                    guard !didRefresh, hasVerifiedTransaction, !Task.isCancelled,
+                          let requestedReefID, requestedReefID == reefClipID else { throw LagoonGateMark.sendShoreBreeze }
+                    didRefresh = true
+                    try await refreshCoveTable.tideRefresh()
+                    try Task.checkCancellation()
+                    receipt = shoreSpinner()
+                }
+                guard let receipt else { throw LagoonGateMark.sendShoreBreeze }
+                let digest = Data(SHA256.hash(data: receipt)).base64EncodedString()
+                reefVerification[pearlPack.momentID] = ProcessInfo.processInfo.systemUptime
+                if try await submitReceipt(receipt, transactionID: ledgerID, order: pearlPack.referenceID) { break }
+                if digest != rejectedDigest {
+                    var orders = coralLedgerTrail
+                    guard let index = orders.firstIndex(where: { $0.momentID == pearlPack.momentID }) else { return false }
+                    orders[index].rejectedReceiptDigest = digest
+                    try saveReefImageToSandbox(orders)
+                    rejectedDigest = digest
+                }
+                refreshRequired = true
             }
-            let reefPayload = [
-                "shorelineLinksRail": String(ledgerID),
-                "consentActionRail": reefTransaction.base64EncodedString(),
-                "driftAwayControl": pearlPack.referenceID
-            ]
-            var fetchRelatedActivities = URLRequest(url: LagoonEntryKey.waveFileURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-            fetchRelatedActivities.httpMethod = "POST"
-            fetchRelatedActivities.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            fetchRelatedActivities.httpBody = try JSONEncoder().encode(reefPayload)
-            reefVerification[pearlPack.momentID] = ProcessInfo.processInfo.systemUptime
-            #if DEBUG
-            let islandShelf = fallbackUserID ? "主动购买或重试" : "自动补单"
-            IslandArchiveMark.shoreDress("[验单] \(islandShelf) POST \(LagoonEntryKey.waveFileURL.absoluteString) 收据 \(reefTransaction.count) 字节，请求参数", reefPayload: reefPayload)
-            #endif
-            let (nextControl, shelfIndex) = try await tideSessionVault.data(for: fetchRelatedActivities)
-            #if DEBUG
-            IslandArchiveMark.totalLeading("[验单] 交易 \(ledgerID) 订单 \(pearlPack.referenceID) 返回", shelfIndex: shelfIndex, nextControl: nextControl)
-            #endif
-            guard let shelfIndex = shelfIndex as? HTTPURLResponse,
-                  shelfIndex.url == LagoonEntryKey.waveFileURL else { throw LagoonGateMark.sendShoreBreeze }
-            if shelfIndex.statusCode == 400 { reefHeadingGlyph.insert(pearlPack.momentID) }
-            // 后台首次入账和原订单重复验单均使用 200 加空对象确认。
-            guard shelfIndex.statusCode == 200, nextControl.count <= 1_048_576,
-                  let reefReplyMark = try JSONSerialization.jsonObject(with: nextControl) as? [String: Any],
-                  reefReplyMark.isEmpty else { throw LagoonGateMark.sendShoreBreeze }
             var coveHeader = coralLedgerTrail
             guard let reefMomentIndex = coveHeader.firstIndex(where: { $0.momentID == pearlPack.momentID }) else { return false }
+            coveHeader[reefMomentIndex].rejectedReceiptDigest = nil
             coveHeader[reefMomentIndex].checkVerified = true
             try saveReefImageToSandbox(coveHeader)
-            reefHeadingGlyph.remove(pearlPack.momentID)
             reefVerification.removeValue(forKey: pearlPack.momentID)
             return true
-        } catch let pearlNeed {
-            #if DEBUG
-            let ownMoments = pearlNeed as NSError
-            print("[SuliJoy][验单] 本次未完成：交易 \(ledgerID)，订单 \(pearlPack.referenceID)，\(ownMoments.domain) \(ownMoments.code) \(ownMoments.localizedDescription)")
-            #endif
-            // 验单失败保留对应订单和未完成交易，恢复时会再次验证。
+        } catch {
             shellCount(pearlPack, waveStatusGlyph: "pending", finalReason: "verificationPending", cellForRowAt: requestedReefID)
             return false
         }
+    }
+
+    private func submitReceipt(_ reefTransaction: Data, transactionID ledgerID: UInt64, order: String) async throws -> Bool {
+        let reefPayload = [
+            "shorelineLinksRail": String(ledgerID),
+            "consentActionRail": reefTransaction.base64EncodedString(),
+            "driftAwayControl": order
+        ]
+        var fetchRelatedActivities = URLRequest(url: LagoonEntryKey.waveFileURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+        fetchRelatedActivities.httpMethod = "POST"
+        fetchRelatedActivities.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        fetchRelatedActivities.httpBody = try JSONEncoder().encode(reefPayload)
+        let (nextControl, shelfIndex) = try await tideSessionVault.data(for: fetchRelatedActivities)
+        guard let shelfIndex = shelfIndex as? HTTPURLResponse,
+              shelfIndex.url == LagoonEntryKey.waveFileURL else { throw LagoonGateMark.sendShoreBreeze }
+        guard nextControl.count <= 1_048_576,
+              let reply = try JSONSerialization.jsonObject(with: nextControl) as? [String: Any] else { throw LagoonGateMark.sendShoreBreeze }
+        if shelfIndex.statusCode == 200 && reply.isEmpty { return true }
+        let message = (reply["errorMessage"] ?? reply["msg"]) as? String
+        if (shelfIndex.statusCode == 400 || (shelfIndex.statusCode == 200 && reply["code"] as? Int == 400)),
+           message?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "transaction id not in the transaction list" {
+            return false
+        }
+        throw LagoonGateMark.sendShoreBreeze
     }
 
     private func shoreSpinner() -> Data? {
@@ -435,7 +439,6 @@ import StoreKit
 
     private func shellCount(_ pearlPack: SuliJoyCoastalVaultMark, waveStatusGlyph: String, finalReason: String, cellForRowAt userID: String? = nil) {
         guard reefShelf == pearlPack.reefShelf, userID == nil || reefClipID == userID, let publishSide else { return }
-        // 旧版订单可经同频道主动查询。后台完成时，只向原会话发布包含订单信息的结果。
         guard stylistID == pearlPack.stylistID || (pearlPack.stylistID == nil && userID != nil) else { return }
         if waveStatusGlyph == "verified", !publishedTideShelfURL.insert(pearlPack.momentID).inserted { return }
         publishSide(Self.nameGlyph(pearlPack: pearlPack.referenceID, localLikes: pearlPack.storeProductID, waveStatusGlyph: waveStatusGlyph, finalReason: finalReason))
@@ -481,7 +484,17 @@ import StoreKit
     private var reefHeader: CheckedContinuation<Void, Error>?
     private var toastScene: Task<Void, Never>?
 
+    private var refreshTask: Task<Void, Error>?
+
     func tideRefresh() async throws {
+        if let refreshTask { return try await refreshTask.value }
+        let task = Task { try await requestReceipt() }
+        refreshTask = task
+        defer { refreshTask = nil }
+        try await task.value
+    }
+
+    private func requestReceipt() async throws {
         let fetchRelatedActivities = SKReceiptRefreshRequest()
         let momentID = ObjectIdentifier(fetchRelatedActivities)
         try await withTaskCancellationHandler {

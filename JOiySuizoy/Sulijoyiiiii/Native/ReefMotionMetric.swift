@@ -1,5 +1,4 @@
 nonisolated enum ReefMotionMetric {
-    // 由系统在后台编译，与模型的材质参数及 Swift 顶点布局对应。
     static let islandShelf = """
     #include <metal_stdlib>
     using namespace metal;
@@ -47,7 +46,6 @@ nonisolated enum ReefMotionMetric {
         float finish = part.surface.x;
         float motif = part.surface.y;
         float2 tex = input.texture;
-        // 复用定稿的印花、编织纹和发丝条纹。
         if (motif > 1.5 && motif < 2.5) {
             float2 stripe = tex * float2(7.0, 4.5);
             stripe.x += 0.48 * fmod(floor(stripe.y), 2.0);

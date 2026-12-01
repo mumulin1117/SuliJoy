@@ -1,4 +1,3 @@
-// 仅连接专用临时浏览器，所有外部 HTTPS 请求均被拦截。
 const tabs = await (await fetch('http://127.0.0.1:9338/json/list')).json();
 const socket = new WebSocket(tabs.find(tab => tab.type === 'page').webSocketDebuggerUrl);
 await new Promise(resolve => socket.addEventListener('open', resolve, {once:true}));
@@ -151,7 +150,6 @@ for(const [name,route] of [['home','/'],['login','/login'],['nickname','/registe
  }
 }
 
-// 沿用现有按钮和路由，检查外观修改没有阻断注册、登录或协议入口。
 await load('/');
 await evaluate(`Array.from(document.querySelectorAll('.legal-links button')).find(button=>button.textContent==='Terms of Service').click()`);
 await new Promise(resolve=>setTimeout(resolve,400));
@@ -171,7 +169,6 @@ await evaluate(`document.querySelector('.app-button--secondary').click()`);
 await new Promise(resolve=>setTimeout(resolve,400));
 assert.equal(await evaluate('location.hash'),'#/login');
 
-// 只在本地编辑测试值，不点击提交，不向真实服务发送任何账号信息。
 const form=await evaluate(`(() => {
  const inputs=Array.from(document.querySelectorAll('input'));
  const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
@@ -218,5 +215,5 @@ await writeFile(output+'sulijoy-auth-verification.json',JSON.stringify({
  externalRequests:blockedExternal.length,scriptErrors:exceptions.length,
  limits:'使用模拟安全区和视口高度检查；未提交真实认证、未调用相机或 AWS 采集，实际 WKWebView 与 iPhone 键盘需接入后验证。'
 },null,2));
-console.log(`通过 ${layouts.length} 组页面尺寸、双协议路由与全文滚动、注册登录入口、输入编辑及密码显隐、键盘视口模拟；无外部请求或脚本错误。`);
+
 await close();

@@ -110,7 +110,6 @@ struct ReefTabCoveBlueprint {
     init(coveSize: CGSize, fieldBottom: CGFloat, motionPulseButton: WaveRhythmMetric) {
         searchShellWidth = Float(coveSize.width)
         headerHeight = Float(coveSize.height)
-        // 短屏优先保留 Logo 下方空间，横屏保持人物比例。
         baseLikes = min(searchShellWidth / WaveRhythmMetric.searchShellWidth, headerHeight / 844)
         let actionInset = max(Float(fieldBottom) + 24 * baseLikes, 113 * baseLikes)
         islandHost = headerHeight - actionInset

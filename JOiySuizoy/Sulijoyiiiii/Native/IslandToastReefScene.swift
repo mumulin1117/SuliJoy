@@ -57,7 +57,6 @@ import UIKit
         waveIconView.isHidden = true
         tideTagLabel.text = waveProgressRatio == .reefMedia ? "Opening App Store…" : "Confirming your purchase…"
         tideIndicator.startAnimating()
-        // 等待过久只解除遮罩，StoreKit 和验单仍继续处理同一笔订单。
         likeButton = Task { [weak self, weak hostName] in
             try? await Task.sleep(nanoseconds: 60_000_000_000)
             guard !Task.isCancelled, let self, let hostName else { return }

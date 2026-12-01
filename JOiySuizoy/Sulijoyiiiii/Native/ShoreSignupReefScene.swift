@@ -13,7 +13,7 @@ import WebKit
 @MainActor final class ShoreSignupReefScene: UIViewController, WKNavigationDelegate, WKUIDelegate {
     enum LagoonRuleTideMeasure {
         case reefGateEnvelope(removeIslandAccountNow: Bool)
-        case coastalChic(ShellWardrobeEntry)
+        case coastalChic(ShellWardrobeEntry, isBusiness: Bool)
     }
 
     let searchSize: URL
@@ -38,7 +38,6 @@ import WebKit
     private var fetchPearlHarborShelves: String?
     private var isCurrentIslander = false
     private var reefSource = false
-    var renderMomentMedia = false
     private var toastInDuration = false
     private var keyboardInset: NSLayoutConstraint?
     private let eulaCapsule = ReefTabTideSlot()
@@ -56,7 +55,7 @@ import WebKit
         self.isLoading = isLoading
         arrivalScene = isLoading != nil
         closeMistAndSailToArrival = isLoading?.isChecked == true
-        if case .coastalChic(let reefDestination) = listContentBottom {
+        if case .coastalChic(let reefDestination, _) = listContentBottom {
             weaveShellCovePage = reefDestination.weaveShellCovePage
         } else {
             weaveShellCovePage = .talkSpace
@@ -246,9 +245,8 @@ import WebKit
             return reefCoverURL.isFileURL && reefCoverURL.standardizedFileURL.path == searchSize.standardizedFileURL.path
         }
         guard IslandArchiveMark.cancelTap(reefCoverURL, searchSize) else { return false }
-        if case .coastalChic(let reefDestination) = listContentBottom, reefDestination.weaveShellCovePage != .talkSpace,
+        if case .coastalChic(let reefDestination, _) = listContentBottom, reefDestination.weaveShellCovePage != .talkSpace,
            reefNavigation != nil || harborShelfReady {
-            // 同源重定向结束后，仍校验欢迎页或规则页的主文档路径。
             return reefCoverURL.path == reefCinemaView.url?.path
         }
         return true
@@ -315,7 +313,6 @@ import WebKit
         if isCurrentIslander { harvestArrivalScenePack() }
         clearSuliJoyLocalCache()
         removeReefMedia()
-        renderMomentMedia = false
         activeReefTile = makeReefTabNavigation
         reefNavigation = nil
         harborShelfReady = false
@@ -332,8 +329,7 @@ import WebKit
         guard !reefSource, makeReefTabNavigation === activeReefTile, reefMetrics(reefCinemaView.url) else { return }
         Task { [weak self] in
             guard let self else { return }
-            // 通用入口名以页面声明补充判断，避免把业务站的 index.html 当作欢迎页。
-            if case .coastalChic(let reefDestination) = self.listContentBottom, reefDestination.weaveShellCovePage == .talkSpace {
+            if case .coastalChic(let reefDestination, _) = self.listContentBottom, reefDestination.weaveShellCovePage == .talkSpace {
                 let ribbonTop = try? await reefCinemaView.evaluateJavaScript("""
                     ({ page: document.querySelector('main[data-page]')?.dataset.page ?? '',
                        id: window.sulijoyBusinessDocumentID ?? '' })
@@ -379,7 +375,6 @@ import WebKit
         guard !reefSource else { return }
         clearSuliJoyLocalCache()
         removeReefMedia()
-        renderMomentMedia = false
         harborShelfReady = false
         reefNavigation = nil
         lagoonGuestID = nil
@@ -398,13 +393,8 @@ import WebKit
     ) {
         if case .reefGateEnvelope = listContentBottom, searchSize.isFileURL, reefCGFrame.isMainFrame, reefMetrics(reefCGFrame.request.url),
            reefMetrics(reefCinemaView.url), reefCinemaView.url?.fragment == "/register/face", reefRewrite == .camera {
-            // WebKit 已检查系统相机权限，内置活体页沿用该授权。
             driftwoodPalette(.grant)
-        } else if renderMomentMedia, isShoreScrollItemVisible, reefCGFrame.isMainFrame,
-                  let reefCoverURL = reefCinemaView.url, reefMetrics(reefCGFrame.request.url),
-                  localPacks.protocol.lowercased() == "https", localPacks.host.lowercased() == reefCoverURL.host?.lowercased(),
-                  localPacks.port == 0 || localPacks.port == 443 {
-            // 系统相机和麦克风授权由 WebKit 检查，可信主文档无需再弹网页确认。
+        } else if case .coastalChic(_, true) = listContentBottom, weaveShellCovePage == .talkSpace {
             driftwoodPalette(.grant)
         } else {
             driftwoodPalette(.deny)
@@ -414,7 +404,6 @@ import WebKit
     fileprivate func reportMoment(_ finishSide: WKScriptMessage) {
         guard !reefSource, finishSide.webView === reefCinemaView, finishSide.frameInfo.isMainFrame,
               reefMetrics(finishSide.frameInfo.request.url), reefMetrics(reefCinemaView.url) else { return }
-        // 网页已经可操作时允许现有确认按钮工作，不必等其余资源全部下载。
         let isLagoonConsentMarked = arrivalScene && reefNavigation != nil &&
             (finishSide.name == "sulijoyWelcome" || finishSide.name == "sulijoyCommunityRules")
         guard harborShelfReady || isLagoonConsentMarked else { return }
@@ -433,7 +422,6 @@ import WebKit
             guard let reefPayload = IslandArchiveMark.tuneCaption(finishSide.body) else { return }
             var sunriseInset = weaveShellCovePage
             if weaveShellCovePage == .talkSpace, reefCinemaView.url?.path == searchSize.path {
-                // 部署地址可任意命名，主文档的专用桥接消息仍可标识欢迎页或规则页。
                 for shellClips in [ShellWardrobeEntry.LagoonRuleReefScene.sailBackToWelcome, .tideJoined] {
                     if shellClips.ruleCapsule(islandAlias: finishSide.name, reefPayload: reefPayload) {
                         sunriseInset = shellClips
@@ -513,7 +501,7 @@ import WebKit
     }
 
     func removeReefMedia() {
-        guard case .coastalChic = listContentBottom, lagoonGuestID != nil else { return }
+        guard case .coastalChic = listContentBottom, let reefCinemaView else { return }
         reefCinemaView.setCameraCaptureState(.none, completionHandler: nil)
         reefCinemaView.setMicrophoneCaptureState(.none, completionHandler: nil)
     }
@@ -560,7 +548,6 @@ import WebKit
               let pearlPack = nameGlyph["lagoonRuleSheet"] as? String, let finishSide = nameGlyph["message"] as? String else { return }
         let buttonSide = fetchPearlHarborShelves == pearlPack
         let localClips = stitchPearlHarborScene?.isTideHost == true
-        // 后台补验仍回传网页，只有当前页面发起的订单才更新原生提示。
         guard buttonSide || (showShoreInlineNote && waveStatusGlyph == "failed" && !localClips) else { return }
         if waveStatusGlyph == "cancelled" {
             clearSuliJoyLocalCache()
@@ -601,7 +588,6 @@ import WebKit
         Task { [weak self] in
             guard let self, self.harborShelfReady, self.activeReefTile === makeReefTabNavigation,
                   self.lagoonGuestID == reefClipID, self.reefMetrics(self.reefCinemaView.url) else { return }
-            // 异步调用送达 WebKit 时，主文档可能已经更换。
             _ = try? await self.reefCinemaView.callAsyncJavaScript(
                 """
                 if (window.sulijoyBusinessDocumentID === documentID) {
@@ -710,7 +696,6 @@ import WebKit
           const body = await response.clone().json();
           if (currentRoute() !== route || attempt !== faceAttempt || args[1]?.signal?.aborted) return response;
           if (session) {
-            // 只有设备已认证的会话可以授权接下来由 Open 交接注册。
             alreadyVerified = fields.consent === true && body.code === 0 && body.status === 'ALREADY_VERIFIED' &&
               body.accessMode === 'FULL' && typeof body.verificationId === 'string' && !!body.verificationId.trim();
           } else if (body.code === 0 && typeof body.h5Url === 'string' && body.h5Url.trim()) {

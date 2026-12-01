@@ -14,7 +14,6 @@ nonisolated struct LagoonRadioPalette: Sendable {
             return nil
         }
 
-        // 已签发的 TokenDetails 也可能带 keyName，只有缺少访问令牌时才走兑换。
         let seatAvatarToken = IslandArchiveMark.reefText(activeReefToken["token"] ?? activeReefToken["accessToken"], tideCrewLimit: 16_384)
         let waveSeconds = seatAvatarToken == nil && (activeReefToken["keyName"] != nil || activeReefToken["mac"] != nil)
         if waveSeconds {
@@ -31,10 +30,6 @@ nonisolated struct LagoonRadioPalette: Sendable {
             fetchRelatedActivities.setValue("application/json", forHTTPHeaderField: "Content-Type")
             fetchRelatedActivities.httpBody = try JSONSerialization.data(withJSONObject: activeReefToken.filter { resortStack.contains($0.key) })
             let (reefReplyMark, shelfIndex) = try await tideSessionVault.data(for: fetchRelatedActivities)
-            #if DEBUG
-            IslandArchiveMark.totalLeading("Ably requestToken", shelfIndex: shelfIndex, nextControl: reefReplyMark)
-            #endif
-            // 参考项目按 2xx 判断成功，Ably 签发新令牌时会返回 201。
             guard let shelfIndex = shelfIndex as? HTTPURLResponse, (200..<300).contains(shelfIndex.statusCode), shelfIndex.url == reefCoverURL,
                   reefReplyMark.count <= 1_048_576,
                   let crownSide = IslandArchiveMark.tuneCaption(String(decoding: reefReplyMark, as: UTF8.self)) else {
@@ -62,7 +57,6 @@ nonisolated struct LagoonRadioPalette: Sendable {
             }
             reefShelf = shoreCursor
         } else {
-            // 无房间配置时，只能使用兑换结果中唯一明确授予订阅权限的具体频道。
             let tideCandidates = oneShoulder.filter { sandyNeutral($0.key) && canSendShoreMoment($0.value) }
             guard shoreScene != nil, tideCandidates.count == 1, let waveOnlyRhythmView = tideCandidates.keys.first else { return nil }
             reefShelf = waveOnlyRhythmView
@@ -223,12 +217,6 @@ nonisolated struct LagoonRadioPalette: Sendable {
             guard let reefCGFrame = try? JSONSerialization.jsonObject(with: nextControl) as? [String: Any],
                   let actionRow = IslandArchiveMark.shoreTally(reefCGFrame["action"]) else { continue }
             let reefPosterFrame = reefCGFrame["channel"] as? String
-            #if DEBUG
-            if actionRow != 0 && actionRow != 15 {
-                let resortStack = reefCGFrame.filter { ["action", "channel", "error"].contains($0.key) }
-                IslandArchiveMark.shoreDress("Ably 帧", reefPayload: resortStack)
-            }
-            #endif
             switch actionRow {
             case 4 where !reefPrompt:
                 reefPrompt = true
@@ -245,20 +233,10 @@ nonisolated struct LagoonRadioPalette: Sendable {
                         IslandArchiveMark.reefText(reefCGFrame["id"]).map { "\($0):\(reefMomentIndex)" }
                     if let momentID, palmThread.contains(momentID) { continue }
                     guard let pearlVault = Self.decodeLagoonSession(finishSide) else {
-                        #if DEBUG
-                        let activities = finishSide.filter { ["id", "name", "encoding"].contains($0.key) }
-                        IslandArchiveMark.shoreDress("Ably 消息解码失败", reefPayload: activities)
-                        #endif
                         continue
                     }
                     if let momentID { palmThread = Array((palmThread + [momentID]).suffix(256)) }
                     let reefCursor = LagoonRadioPalette.assetSnapshot(finishSide["timestamp"] ?? reefCGFrame["timestamp"])
-                    #if DEBUG
-                    var activities: [String: Any] = ["channel": reefShelf, "data": pearlVault]
-                    activities["name"] = finishSide["name"]
-                    activities["timestamp"] = reefCursor
-                    IslandArchiveMark.shoreDress("Ably 消息", reefPayload: activities)
-                    #endif
                     onReplyTap(pearlVault, reefCursor)
                     guard self.waveHeight == waveHeight else { return }
                 }
