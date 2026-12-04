@@ -490,7 +490,7 @@ final class shoreBriefMeter: UITableViewCell {
 
     func configure(with tideSnapshot: SuliJoyTideActivity, shellWidth: Bool = true) {
         let token = tideSnapshot.reefGallery.first?.reefAssetToken ?? tideSnapshot.tideFallbackHeroToken
-        breezyFit.shoreCell(token)
+        breezyFit.shoreCell(token, placeholder: esuliJoyPalmGuidemail.baseLikesimage)
         stitchShorelineReelCove.text = tideSnapshot.tideTitleLine
         stitchShorelineReelCove.textAlignment = shellWidth ? .left : .right
         tapReefMotion.actionRow(tideSnapshot.shorelineAvatarTokens.first)

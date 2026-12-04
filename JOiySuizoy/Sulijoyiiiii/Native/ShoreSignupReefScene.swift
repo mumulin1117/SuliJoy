@@ -43,7 +43,7 @@ import WebKit
     private let eulaCapsule = ReefTabTideSlot()
     private let shoreMotionLayer = UIActivityIndicatorView(style: .large)
     private let sideInset = UIButton(type: .system)
-    private static let reefPlayButton = WKContentWorld.world(name: "SuliJoySubmittedAccount")
+    private static let reefPlayButton = WKContentWorld.world(name: "SxuxlxixJxoxyxSxuxbxmxixtxtxexdxAxcxcxoxuxnxtx".suliJoyPalmUnfurled)
 
     init(
         searchSize: URL, listContentBottom: LagoonRuleTideMeasure, portraitData: WKWebsiteDataStore? = nil,
@@ -77,8 +77,8 @@ import WebKit
         let crownHeight = harborSpace.userContentController
         switch listContentBottom {
         case .reefGateEnvelope(let removeIslandAccountNow):
-            crownHeight.add(eulaCapsule, name: "openUrl")
-            crownHeight.add(eulaCapsule, contentWorld: Self.reefPlayButton, name: "sulijoyAccount")
+            crownHeight.add(eulaCapsule, name: "oxpxexnxUxrxlx".suliJoyPalmUnfurled)
+            crownHeight.add(eulaCapsule, contentWorld: Self.reefPlayButton, name: "sxuxlxixjxoxyxAxcxcxoxuxnxtx".suliJoyPalmUnfurled)
             crownHeight.addUserScript(WKUserScript(
                 source: Self.askIslandAccountRemoval(removeIslandAccountNow: removeIslandAccountNow),
                 injectionTime: .atDocumentStart, forMainFrameOnly: true, in: Self.reefPlayButton
@@ -88,7 +88,7 @@ import WebKit
             ))
         case .coastalChic:
             harborSpace.preferences.javaScriptCanOpenWindowsAutomatically = false
-            for creatorName in ["sulijoyWelcome", "sulijoyCommunityRules", "acceptLagoonControl"] {
+            for creatorName in ["sxuxlxixjxoxyxWxexlxcxoxmxex".suliJoyPalmUnfurled, "sxuxlxixjxoxyxCxoxmxmxuxnxixtxyxRxuxlxexsx".suliJoyPalmUnfurled, "axcxcxexpxtxLxaxgxoxoxnxCxoxnxtxrxoxlx".suliJoyPalmUnfurled] {
                 crownHeight.add(eulaCapsule, name: creatorName)
             }
             if weaveShellCovePage == .talkSpace {
@@ -118,7 +118,7 @@ import WebKit
         talkSpace.translatesAutoresizingMaskIntoConstraints = false
         shoreMotionLayer.translatesAutoresizingMaskIntoConstraints = false
         sideInset.translatesAutoresizingMaskIntoConstraints = false
-        sideInset.setTitle("Couldn’t load. Tap to retry", for: .normal)
+        sideInset.setTitle("Cxoxuxlxdxnx’xtx xlxoxaxdx.x xTxaxpx xtxox xrxextxrxyx".suliJoyPalmUnfurled, for: .normal)
         sideInset.addTarget(self, action: #selector(loadShorePage), for: .touchUpInside)
         view.addSubview(talkSpace)
         if !arrivalScene { view.addSubview(shoreMotionLayer) }
@@ -228,9 +228,9 @@ import WebKit
         let headerHeight = reefFrame.maxY >= view.bounds.maxY - 1 ? max(0, view.bounds.maxY - reefFrame.minY) : 0
         keyboardInset?.constant = reefNote.name == UIResponder.keyboardWillHideNotification ? 0 : -headerHeight
         if headerHeight > 0 {
-            reefCinemaView.evaluateJavaScript("document.documentElement.style.setProperty('--native-safe-bottom','0px')")
+            reefCinemaView.evaluateJavaScript("dxoxcxuxmxexnxtx.xdxoxcxuxmxexnxtxExlxexmxexnxtx.xsxtxyxlxex.xsxextxPxrxoxpxexrxtxyx(x'x-x-xnxaxtxixvxex-xsxaxfxex-xbxoxtxtxoxmx'x,x'x0xpxxx'x)x".suliJoyPalmUnfurled)
         } else {
-            reefCinemaView.evaluateJavaScript("document.documentElement.style.removeProperty('--native-safe-bottom')")
+            reefCinemaView.evaluateJavaScript("dxoxcxuxmxexnxtx.xdxoxcxuxmxexnxtxExlxexmxexnxtx.xsxtxyxlxex.xrxexmxoxvxexPxrxoxpxexrxtxyx(x'x-x-xnxaxtxixvxex-xsxaxfxex-xbxoxtxtxoxmx'x)x".suliJoyPalmUnfurled)
         }
         let reefDuration = reefNote.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double ?? 0.25
         let necklineCurveStudy = reefNote.userInfo?[UIResponder.keyboardAnimationCurveUserInfoKey] as? UInt ?? 7
@@ -264,8 +264,8 @@ import WebKit
             return .cancel
         }
         if actionRow.targetFrame?.isMainFrame == false {
-            if case .coastalChic = listContentBottom, weaveShellCovePage == .talkSpace, reefCoverURL.absoluteString == "about:srcdoc" { return .allow }
-            return IslandArchiveMark.reefTextView(reefCoverURL.absoluteString) != nil || reefCoverURL.absoluteString == "about:blank" ? .allow : .cancel
+            if case .coastalChic = listContentBottom, weaveShellCovePage == .talkSpace, reefCoverURL.absoluteString == "axbxoxuxtx:xsxrxcxdxoxcx".suliJoyPalmUnfurled { return .allow }
+            return IslandArchiveMark.reefTextView(reefCoverURL.absoluteString) != nil || reefCoverURL.absoluteString == "axbxoxuxtx:xbxlxaxnxkx".suliJoyPalmUnfurled ? .allow : .cancel
         }
         if reefMetrics(reefCoverURL), !actionRow.shouldPerformDownload { return .allow }
         if openPearlHarborCove(returnFromIslandPrompt: actionRow) {
@@ -330,20 +330,20 @@ import WebKit
         Task { [weak self] in
             guard let self else { return }
             if case .coastalChic(let reefDestination, _) = self.listContentBottom, reefDestination.weaveShellCovePage == .talkSpace {
-                let ribbonTop = try? await reefCinemaView.evaluateJavaScript("""
-                    ({ page: document.querySelector('main[data-page]')?.dataset.page ?? '',
-                       id: window.sulijoyBusinessDocumentID ?? '' })
-                    """) as? [String: String]
+                let ribbonTop = try? await reefCinemaView.evaluateJavaScript(#"""
+                    (x{x xpxaxgxex:x xdxoxcxuxmxexnxtx.xqxuxexrxyxSxexlxexcxtxoxrx(x'xmxaxixnx[xdxaxtxax-xpxaxgxex]x'x)x?x.xdxaxtxaxsxextx.xpxaxgxex x?x?x x'x'x,x
+                    x x x xixdx:x xwxixnxdxoxwx.xsxuxlxixjxoxyxBxuxsxixnxexsxsxDxoxcxuxmxexnxtxIxDx x?x?x x'x'x x}x)x
+                    """#.suliJoyPalmUnfurled) as? [String: String]
                 guard self.activeReefTile === makeReefTabNavigation, !self.reefSource else { return }
                 if let reefCoverURL = reefCinemaView.url { self.weaveShellCovePage = ShellWardrobeEntry.LagoonRuleReefScene(reefCoverURL: reefCoverURL) }
-                if ribbonTop?["page"] == "welcome" { self.weaveShellCovePage = .sailBackToWelcome }
-                if ribbonTop?["page"] == "community" { self.weaveShellCovePage = .tideJoined }
+                if ribbonTop?["pxaxgxex".suliJoyPalmUnfurled] == "wxexlxcxoxmxex".suliJoyPalmUnfurled { self.weaveShellCovePage = .sailBackToWelcome }
+                if ribbonTop?["pxaxgxex".suliJoyPalmUnfurled] == "cxoxmxmxuxnxixtxyx".suliJoyPalmUnfurled { self.weaveShellCovePage = .tideJoined }
                 if self.weaveShellCovePage != .talkSpace {
                     reefCinemaView.scrollView.bounces = false
                     reefCinemaView.allowsLinkPreview = false
                     _ = try? await reefCinemaView.evaluateJavaScript(Self.harborEntryControl)
                 } else {
-                    self.lagoonGuestID = IslandArchiveMark.reefText(ribbonTop?["id"], tideCrewLimit: 64)
+                    self.lagoonGuestID = IslandArchiveMark.reefText(ribbonTop?["ixdx".suliJoyPalmUnfurled], tideCrewLimit: 64)
                 }
                 reefCinemaView.scrollView.bounces = self.weaveShellCovePage == .talkSpace
                 reefCinemaView.allowsBackForwardNavigationGestures = self.weaveShellCovePage == .talkSpace
@@ -392,7 +392,7 @@ import WebKit
         decisionHandler driftwoodPalette: @escaping (WKPermissionDecision) -> Void
     ) {
         if case .reefGateEnvelope = listContentBottom, searchSize.isFileURL, reefCGFrame.isMainFrame, reefMetrics(reefCGFrame.request.url),
-           reefMetrics(reefCinemaView.url), reefCinemaView.url?.fragment == "/register/face", reefRewrite == .camera {
+           reefMetrics(reefCinemaView.url), reefCinemaView.url?.fragment == "/xrxexgxixsxtxexrx/xfxaxcxex".suliJoyPalmUnfurled, reefRewrite == .camera {
             driftwoodPalette(.grant)
         } else if case .coastalChic(_, true) = listContentBottom, weaveShellCovePage == .talkSpace {
             driftwoodPalette(.grant)
@@ -405,15 +405,15 @@ import WebKit
         guard !reefSource, finishSide.webView === reefCinemaView, finishSide.frameInfo.isMainFrame,
               reefMetrics(finishSide.frameInfo.request.url), reefMetrics(reefCinemaView.url) else { return }
         let isLagoonConsentMarked = arrivalScene && reefNavigation != nil &&
-            (finishSide.name == "sulijoyWelcome" || finishSide.name == "sulijoyCommunityRules")
+            (finishSide.name == "sxuxlxixjxoxyxWxexlxcxoxmxex".suliJoyPalmUnfurled || finishSide.name == "sxuxlxixjxoxyxCxoxmxmxuxnxixtxyxRxuxlxexsx".suliJoyPalmUnfurled)
         guard harborShelfReady || isLagoonConsentMarked else { return }
         switch listContentBottom {
         case .reefGateEnvelope(let removeIslandAccountNow):
-            if removeIslandAccountNow, finishSide.name == "sulijoyAccount",
+            if removeIslandAccountNow, finishSide.name == "sxuxlxixjxoxyxAxcxcxoxuxnxtx".suliJoyPalmUnfurled,
                let islandAccount = IslandArchiveMark.tuneCaption(finishSide.body), !toastInDuration {
                 toastInDuration = true
                 onShoreTap?(islandAccount)
-            } else if finishSide.name == "openUrl", !toastInDuration,
+            } else if finishSide.name == "oxpxexnxUxrxlx".suliJoyPalmUnfurled, !toastInDuration,
                       let reefCoverURL = IslandArchiveMark.reefTextView(finishSide.body) {
                 toastInDuration = true
                 emojiButton(reefCoverURL)
@@ -432,7 +432,7 @@ import WebKit
             if sunriseInset.ruleCapsule(islandAlias: finishSide.name, reefPayload: reefPayload), !toastInDuration {
                 toastInDuration = true
                 onStylistTap?(sunriseInset)
-            } else if weaveShellCovePage == .talkSpace, finishSide.name == "acceptLagoonControl" {
+            } else if weaveShellCovePage == .talkSpace, finishSide.name == "axcxcxexpxtxLxaxgxoxoxnxCxoxnxtxrxoxlx".suliJoyPalmUnfurled {
                 onShorelineFlagTap?(reefPayload)
             }
         }
@@ -443,34 +443,34 @@ import WebKit
         Task { [weak self] in
             guard let self else { return }
             let tallyStack = try? await self.reefCinemaView.callAsyncJavaScript(
-                "return window.sulijoyHandoff(address);",
-                arguments: ["address": reefCoverURL.absoluteString], in: nil, contentWorld: .page
+                "rxextxuxrxnx xwxixnxdxoxwx.xsxuxlxixjxoxyxHxaxnxdxoxfxfx(xaxdxdxrxexsxsx)x;x".suliJoyPalmUnfurled,
+                arguments: ["axdxdxrxexsxsx".suliJoyPalmUnfurled: reefCoverURL.absoluteString], in: nil, contentWorld: .page
             ) as? [String: Any]
             let islandAccount = try? await self.reefCinemaView.callAsyncJavaScript(
-                "return window.sulijoySubmittedAccount();", arguments: [:],
+                "rxextxuxrxnx xwxixnxdxoxwx.xsxuxlxixjxoxyxSxuxbxmxixtxtxexdxAxcxcxoxuxnxtx(x)x;x".suliJoyPalmUnfurled, arguments: [:],
                 in: nil, contentWorld: Self.reefPlayButton
             ) as? [String: Any]
             guard !self.reefSource, self.harborShelfReady, self.reefMetrics(self.reefCinemaView.url),
                   self.activeReefTile === makeReefTabNavigation else { return }
-            guard let tallyStack, let reefPayload = IslandArchiveMark.tuneCaption(tallyStack["body"]) else {
-                self.waveRetryButton("The authentication service did not provide a usable page. Please try again.", reloadAfterVisitorChange: true)
+            guard let tallyStack, let reefPayload = IslandArchiveMark.tuneCaption(tallyStack["bxoxdxyx".suliJoyPalmUnfurled]) else {
+                self.waveRetryButton("Txhxex xaxuxtxhxexnxtxixcxaxtxixoxnx xsxexrxvxixcxex xdxixdx xnxoxtx xpxrxoxvxixdxex xax xuxsxaxbxlxex xpxaxgxex.x xPxlxexaxsxex xtxrxyx xaxgxaxixnx.x".suliJoyPalmUnfurled, reloadAfterVisitorChange: true)
                 return
             }
-            let quietBodyLabel = IslandArchiveMark.reefText(islandAccount?["email"], tideCrewLimit: 254)
-            let openIslandTabsAfterProfileTide = IslandArchiveMark.reefText(tallyStack["openAccount"], tideCrewLimit: 254)
+            let quietBodyLabel = IslandArchiveMark.reefText(islandAccount?["exmxaxixlx".suliJoyPalmUnfurled], tideCrewLimit: 254)
+            let openIslandTabsAfterProfileTide = IslandArchiveMark.reefText(tallyStack["oxpxexnxAxcxcxoxuxnxtx".suliJoyPalmUnfurled], tideCrewLimit: 254)
             let accountID = quietBodyLabel != nil && quietBodyLabel == openIslandTabsAfterProfileTide ? islandAccount : nil
-            let harborMoreControl = IslandArchiveMark.reefText(islandAccount?["nickname"], tideCrewLimit: 120)
-            let shorelineMoment = IslandArchiveMark.reefText(tallyStack["nickname"], tideCrewLimit: 120) ?? openIslandTabsAfterProfileTide
+            let harborMoreControl = IslandArchiveMark.reefText(islandAccount?["nxixcxkxnxaxmxex".suliJoyPalmUnfurled], tideCrewLimit: 120)
+            let shorelineMoment = IslandArchiveMark.reefText(tallyStack["nxixcxkxnxaxmxex".suliJoyPalmUnfurled], tideCrewLimit: 120) ?? openIslandTabsAfterProfileTide
             let crownGlyph = harborMoreControl == shorelineMoment ? harborMoreControl : nil
-            self.onReefRemove?(reefPayload, accountID, tallyStack["registered"] as? Bool == true, crownGlyph)
+            self.onReefRemove?(reefPayload, accountID, tallyStack["rxexgxixsxtxexrxexdx".suliJoyPalmUnfurled] as? Bool == true, crownGlyph)
         }
     }
 
     func waveRetryButton(_ finishSide: String, reloadAfterVisitorChange: Bool = false) {
         toastInDuration = false
-        reefCinemaView.evaluateJavaScript("window.dispatchEvent(new Event('sulijoy:navigation-failed'))")
-        let reefReplyAlert = UIAlertController(title: "Couldn’t continue", message: finishSide, preferredStyle: .alert)
-        reefReplyAlert.addAction(UIAlertAction(title: "OK", style: .default) { [weak self] _ in
+        reefCinemaView.evaluateJavaScript("wxixnxdxoxwx.xdxixsxpxaxtxcxhxExvxexnxtx(xnxexwx xExvxexnxtx(x'xsxuxlxixjxoxyx:xnxaxvxixgxaxtxixoxnx-xfxaxixlxexdx'x)x)x".suliJoyPalmUnfurled)
+        let reefReplyAlert = UIAlertController(title: "Cxoxuxlxdxnx’xtx xcxoxnxtxixnxuxex".suliJoyPalmUnfurled, message: finishSide, preferredStyle: .alert)
+        reefReplyAlert.addAction(UIAlertAction(title: "OxKx".suliJoyPalmUnfurled, style: .default) { [weak self] _ in
             if reloadAfterVisitorChange { self?.loadShorePage() }
         })
         present(reefReplyAlert, animated: true)
@@ -515,15 +515,15 @@ import WebKit
         guard harborShelfReady, let reefClipID = lagoonGuestID, reefMetrics(reefCinemaView.url) else { return }
         let shoreInsets = view.safeAreaInsets
         reefCinemaView.callAsyncJavaScript(
-            """
-            if (window.sulijoyBusinessDocumentID === documentID) {
-              for (const [edge, value] of Object.entries(insets)) {
-                document.documentElement.style.setProperty('--sulijoy-safe-area-' + edge, value + 'px');
-              }
-            }
-            """,
-            arguments: ["documentID": reefClipID,
-                        "insets": ["top": shoreInsets.top, "right": shoreInsets.right, "bottom": shoreInsets.bottom, "left": shoreInsets.left]],
+            #"""
+            ixfx x(xwxixnxdxoxwx.xsxuxlxixjxoxyxBxuxsxixnxexsxsxDxoxcxuxmxexnxtxIxDx x=x=x=x xdxoxcxuxmxexnxtxIxDx)x x{x
+            x x xfxoxrx x(xcxoxnxsxtx x[xexdxgxex,x xvxaxlxuxex]x xoxfx xOxbxjxexcxtx.xexnxtxrxixexsx(xixnxsxextxsx)x)x x{x
+            x x x x xdxoxcxuxmxexnxtx.xdxoxcxuxmxexnxtxExlxexmxexnxtx.xsxtxyxlxex.xsxextxPxrxoxpxexrxtxyx(x'x-x-xsxuxlxixjxoxyx-xsxaxfxex-xaxrxexax-x'x x+x xexdxgxex,x xvxaxlxuxex x+x x'xpxxx'x)x;x
+            x x x}x
+            x}x
+            """#.suliJoyPalmUnfurled,
+            arguments: ["dxoxcxuxmxexnxtxIxDx".suliJoyPalmUnfurled: reefClipID,
+                        "ixnxsxextxsx".suliJoyPalmUnfurled: ["txoxpx".suliJoyPalmUnfurled: shoreInsets.top, "rxixgxhxtx".suliJoyPalmUnfurled: shoreInsets.right, "bxoxtxtxoxmx".suliJoyPalmUnfurled: shoreInsets.bottom, "lxexfxtx".suliJoyPalmUnfurled: shoreInsets.left]],
             in: nil, in: .page, completionHandler: nil
         )
     }
@@ -544,17 +544,17 @@ import WebKit
 
     func harborResult(_ nameGlyph: [String: Any], cellForRowAt reefClipID: String, showShoreInlineNote: Bool = false) {
         makeShoreBio(nameGlyph, cellForRowAt: reefClipID)
-        guard harborShelfReady, lagoonGuestID == reefClipID, let waveStatusGlyph = nameGlyph["status"] as? String,
-              let pearlPack = nameGlyph["lagoonRuleSheet"] as? String, let finishSide = nameGlyph["message"] as? String else { return }
+        guard harborShelfReady, lagoonGuestID == reefClipID, let waveStatusGlyph = nameGlyph["sxtxaxtxuxsx".suliJoyPalmUnfurled] as? String,
+              let pearlPack = nameGlyph["lxaxgxoxoxnxRxuxlxexSxhxexextx".suliJoyPalmUnfurled] as? String, let finishSide = nameGlyph["mxexsxsxaxgxex".suliJoyPalmUnfurled] as? String else { return }
         let buttonSide = fetchPearlHarborShelves == pearlPack
         let localClips = stitchPearlHarborScene?.isTideHost == true
-        guard buttonSide || (showShoreInlineNote && waveStatusGlyph == "failed" && !localClips) else { return }
-        if waveStatusGlyph == "cancelled" {
+        guard buttonSide || (showShoreInlineNote && waveStatusGlyph == "fxaxixlxexdx".suliJoyPalmUnfurled && !localClips) else { return }
+        if waveStatusGlyph == "cxaxnxcxexlxlxexdx".suliJoyPalmUnfurled {
             clearSuliJoyLocalCache()
             return
         }
-        if localClips, nameGlyph["reason"] as? String == "purchaseInProgress" { return }
-        if buttonSide, waveStatusGlyph != "pending" { fetchPearlHarborShelves = nil }
+        if localClips, nameGlyph["rxexaxsxoxnx".suliJoyPalmUnfurled] as? String == "pxuxrxcxhxaxsxexIxnxPxrxoxgxrxexsxsx".suliJoyPalmUnfurled { return }
+        if buttonSide, waveStatusGlyph != "pxexnxdxixnxgx".suliJoyPalmUnfurled { fetchPearlHarborShelves = nil }
         let ribbonSide = stitchPearlHarborScene ?? IslandToastReefScene()
         stitchPearlHarborScene = ribbonSide
         ribbonSide.showReefClipGuard(waveStatusGlyph: waveStatusGlyph, finishSide: finishSide, isLoggedIn: view)
@@ -589,149 +589,53 @@ import WebKit
             guard let self, self.harborShelfReady, self.activeReefTile === makeReefTabNavigation,
                   self.lagoonGuestID == reefClipID, self.reefMetrics(self.reefCinemaView.url) else { return }
             _ = try? await self.reefCinemaView.callAsyncJavaScript(
-                """
-                if (window.sulijoyBusinessDocumentID === documentID) {
-                  if (payload.event === 'nativeOpenState') {
-                    window.dispatchEvent(new CustomEvent('nativeOpenState', { detail: payload }));
-                  }
-                  window.dispatchEvent(new MessageEvent('message', { data: payload }));
-                }
-                """,
-                arguments: ["payload": reefPayload, "documentID": reefClipID], in: nil, contentWorld: .page
+                #"""
+                ixfx x(xwxixnxdxoxwx.xsxuxlxixjxoxyxBxuxsxixnxexsxsxDxoxcxuxmxexnxtxIxDx x=x=x=x xdxoxcxuxmxexnxtxIxDx)x x{x
+                x x xixfx x(xpxaxyxlxoxaxdx.xexvxexnxtx x=x=x=x x'xnxaxtxixvxexOxpxexnxSxtxaxtxex'x)x x{x
+                x x x x xwxixnxdxoxwx.xdxixsxpxaxtxcxhxExvxexnxtx(xnxexwx xCxuxsxtxoxmxExvxexnxtx(x'xnxaxtxixvxexOxpxexnxSxtxaxtxex'x,x x{x xdxextxaxixlx:x xpxaxyxlxoxaxdx x}x)x)x;x
+                x x x}x
+                x x xwxixnxdxoxwx.xdxixsxpxaxtxcxhxExvxexnxtx(xnxexwx xMxexsxsxaxgxexExvxexnxtx(x'xmxexsxsxaxgxex'x,x x{x xdxaxtxax:x xpxaxyxlxoxaxdx x}x)x)x;x
+                x}x
+                """#.suliJoyPalmUnfurled,
+                arguments: ["pxaxyxlxoxaxdx".suliJoyPalmUnfurled: reefPayload, "dxoxcxuxmxexnxtxIxDx".suliJoyPalmUnfurled: reefClipID], in: nil, contentWorld: .page
             )
         }
     }
 
-    private static let stitchIslandBackdropReef = """
-    (() => {
-      const id = crypto.getRandomValues(new Uint32Array(4)).join('-');
-      let state = Object.freeze({event: 'sulijoyBusinessState', version: 1, business: false,
-        subscribed: false, purchaseEnabled: false, reason: 'pageLoading'});
-      Object.defineProperty(window, 'sulijoyBusinessDocumentID', { value: id });
-      Object.defineProperty(window, 'sulijoyBusinessState', { get: () => state });
-      window.addEventListener('message', ({source, data}) => {
-        if (source === null && data?.event === 'sulijoyBusinessState' && data.version === 1) {
-          state = Object.freeze({...data});
-        }
-      });
-    })();
-    """
+    private static let stitchIslandBackdropReef = #"""
+    (x(x)x x=x>x x{x
+    x x xcxoxnxsxtx xixdx x=x xcxrxyxpxtxox.xgxextxRxaxnxdxoxmxVxaxlxuxexsx(xnxexwx xUxixnxtx3x2xAxrxrxaxyx(x4x)x)x.xjxoxixnx(x'x-x'x)x;x
+    x x xlxextx xsxtxaxtxex x=x xOxbxjxexcxtx.xfxrxexexzxex(x{xexvxexnxtx:x x'xsxuxlxixjxoxyxBxuxsxixnxexsxsxSxtxaxtxex'x,x xvxexrxsxixoxnx:x x1x,x xbxuxsxixnxexsxsx:x xfxaxlxsxex,x
+    x x x x xsxuxbxsxcxrxixbxexdx:x xfxaxlxsxex,x xpxuxrxcxhxaxsxexExnxaxbxlxexdx:x xfxaxlxsxex,x xrxexaxsxoxnx:x x'xpxaxgxexLxoxaxdxixnxgx'x}x)x;x
+    x x xOxbxjxexcxtx.xdxexfxixnxexPxrxoxpxexrxtxyx(xwxixnxdxoxwx,x x'xsxuxlxixjxoxyxBxuxsxixnxexsxsxDxoxcxuxmxexnxtxIxDx'x,x x{x xvxaxlxuxex:x xixdx x}x)x;x
+    x x xOxbxjxexcxtx.xdxexfxixnxexPxrxoxpxexrxtxyx(xwxixnxdxoxwx,x x'xsxuxlxixjxoxyxBxuxsxixnxexsxsxSxtxaxtxex'x,x x{x xgxextx:x x(x)x x=x>x xsxtxaxtxex x}x)x;x
+    x x xwxixnxdxoxwx.xaxdxdxExvxexnxtxLxixsxtxexnxexrx(x'xmxexsxsxaxgxex'x,x x(x{xsxoxuxrxcxex,x xdxaxtxax}x)x x=x>x x{x
+    x x x x xixfx x(xsxoxuxrxcxex x=x=x=x xnxuxlxlx x&x&x xdxaxtxax?x.xexvxexnxtx x=x=x=x x'xsxuxlxixjxoxyxBxuxsxixnxexsxsxSxtxaxtxex'x x&x&x xdxaxtxax.xvxexrxsxixoxnx x=x=x=x x1x)x x{x
+    x x x x x x xsxtxaxtxex x=x xOxbxjxexcxtx.xfxrxexexzxex(x{x.x.x.xdxaxtxax}x)x;x
+    x x x x x}x
+    x x x}x)x;x
+    x}x)x(x)x;x
+    """#.suliJoyPalmUnfurled
 
     private static func askIslandAccountRemoval(removeIslandAccountNow: Bool) -> String {
-        """
-        (() => {
-          const completion = \(removeIslandAccountNow ? "true" : "false");
-          let account = null;
-          function remember(event) {
-            const form = event.type === 'submit' ? event.target : event.target.form;
-            if (!(form instanceof HTMLFormElement)) return;
-            const route = location.hash.split('?')[0];
-            if (route === '#/register/nickname' && form.id === 'register-form' && event.type === 'submit') {
-              const nickname = form.querySelector('input[autocomplete=nickname]')?.value.trim();
-              account = nickname ? { nickname } : null;
-              return;
-            }
-            if (route !== '#/login' || form.id !== 'login-form') return;
-            if (event.type === 'keydown' && (event.key !== 'Enter' || event.repeat || event.isComposing ||
-                event.target.name !== 'Password')) return;
-            const submit = document.querySelector('button[form=login-form][type=submit]');
-            if (submit?.disabled) return;
-            const email = form.querySelector('input[autocomplete=username]')?.value.trim();
-            const password = form.querySelector('input[autocomplete=current-password]')?.value;
-            if (!email || !password) return;
-            account = { email, password };
-            if (completion) {
-              event.preventDefault();
-              event.stopImmediatePropagation();
-              window.webkit.messageHandlers.sulijoyAccount.postMessage(account);
-              account = null;
-            }
-          }
-          document.addEventListener('submit', remember, true);
-          document.addEventListener('keydown', remember, true);
-          window.sulijoySubmittedAccount = () => {
-            const route = location.hash.split('?')[0];
-            let submitted = null;
-            if (route === '#/login' && account?.email) submitted = account;
-            if ((route === '#/register/nickname' || route === '#/register/face') && account?.nickname) {
-              submitted = account;
-            }
-            account = null;
-            return submitted;
-          };
-        })();
-        """
+        "\("(x(x)x x=x>x x{x\nx x xcxoxnxsxtx xcxoxmxpxlxextxixoxnx x=x x".suliJoyPalmUnfurled)\(removeIslandAccountNow ? "txrxuxex".suliJoyPalmUnfurled : "fxaxlxsxex".suliJoyPalmUnfurled)\(";x\nx x xlxextx xaxcxcxoxuxnxtx x=x xnxuxlxlx;x\nx x xfxuxnxcxtxixoxnx xrxexmxexmxbxexrx(xexvxexnxtx)x x{x\nx x x x xcxoxnxsxtx xfxoxrxmx x=x xexvxexnxtx.xtxyxpxex x=x=x=x x'xsxuxbxmxixtx'x x?x xexvxexnxtx.xtxaxrxgxextx x:x xexvxexnxtx.xtxaxrxgxextx.xfxoxrxmx;x\nx x x x xixfx x(x!x(xfxoxrxmx xixnxsxtxaxnxcxexoxfx xHxTxMxLxFxoxrxmxExlxexmxexnxtx)x)x xrxextxuxrxnx;x\nx x x x xcxoxnxsxtx xrxoxuxtxex x=x xlxoxcxaxtxixoxnx.xhxaxsxhx.xsxpxlxixtx(x'x?x'x)x[x0x]x;x\nx x x x xixfx x(xrxoxuxtxex x=x=x=x x'x#x/xrxexgxixsxtxexrx/xnxixcxkxnxaxmxex'x x&x&x xfxoxrxmx.xixdx x=x=x=x x'xrxexgxixsxtxexrx-xfxoxrxmx'x x&x&x xexvxexnxtx.xtxyxpxex x=x=x=x x'xsxuxbxmxixtx'x)x x{x\nx x x x x x xcxoxnxsxtx xnxixcxkxnxaxmxex x=x xfxoxrxmx.xqxuxexrxyxSxexlxexcxtxoxrx(x'xixnxpxuxtx[xaxuxtxoxcxoxmxpxlxextxex=xnxixcxkxnxaxmxex]x'x)x?x.xvxaxlxuxex.xtxrxixmx(x)x;x\nx x x x x x xaxcxcxoxuxnxtx x=x xnxixcxkxnxaxmxex x?x x{x xnxixcxkxnxaxmxex x}x x:x xnxuxlxlx;x\nx x x x x x xrxextxuxrxnx;x\nx x x x x}x\nx x x x xixfx x(xrxoxuxtxex x!x=x=x x'x#x/xlxoxgxixnx'x x|x|x xfxoxrxmx.xixdx x!x=x=x x'xlxoxgxixnx-xfxoxrxmx'x)x xrxextxuxrxnx;x\nx x x x xixfx x(xexvxexnxtx.xtxyxpxex x=x=x=x x'xkxexyxdxoxwxnx'x x&x&x x(xexvxexnxtx.xkxexyx x!x=x=x x'xExnxtxexrx'x x|x|x xexvxexnxtx.xrxexpxexaxtx x|x|x xexvxexnxtx.xixsxCxoxmxpxoxsxixnxgx x|x|x\nx x x x x x x x xexvxexnxtx.xtxaxrxgxextx.xnxaxmxex x!x=x=x x'xPxaxsxsxwxoxrxdx'x)x)x xrxextxuxrxnx;x\nx x x x xcxoxnxsxtx xsxuxbxmxixtx x=x xdxoxcxuxmxexnxtx.xqxuxexrxyxSxexlxexcxtxoxrx(x'xbxuxtxtxoxnx[xfxoxrxmx=xlxoxgxixnx-xfxoxrxmx]x[xtxyxpxex=xsxuxbxmxixtx]x'x)x;x\nx x x x xixfx x(xsxuxbxmxixtx?x.xdxixsxaxbxlxexdx)x xrxextxuxrxnx;x\nx x x x xcxoxnxsxtx xexmxaxixlx x=x xfxoxrxmx.xqxuxexrxyxSxexlxexcxtxoxrx(x'xixnxpxuxtx[xaxuxtxoxcxoxmxpxlxextxex=xuxsxexrxnxaxmxex]x'x)x?x.xvxaxlxuxex.xtxrxixmx(x)x;x\nx x x x xcxoxnxsxtx xpxaxsxsxwxoxrxdx x=x xfxoxrxmx.xqxuxexrxyxSxexlxexcxtxoxrx(x'xixnxpxuxtx[xaxuxtxoxcxoxmxpxlxextxex=xcxuxrxrxexnxtx-xpxaxsxsxwxoxrxdx]x'x)x?x.xvxaxlxuxex;x\nx x x x xixfx x(x!xexmxaxixlx x|x|x x!xpxaxsxsxwxoxrxdx)x xrxextxuxrxnx;x\nx x x x xaxcxcxoxuxnxtx x=x x{x xexmxaxixlx,x xpxaxsxsxwxoxrxdx x}x;x\nx x x x xixfx x(xcxoxmxpxlxextxixoxnx)x x{x\nx x x x x x xexvxexnxtx.xpxrxexvxexnxtxDxexfxaxuxlxtx(x)x;x\nx x x x x x xexvxexnxtx.xsxtxoxpxIxmxmxexdxixaxtxexPxrxoxpxaxgxaxtxixoxnx(x)x;x\nx x x x x x xwxixnxdxoxwx.xwxexbxkxixtx.xmxexsxsxaxgxexHxaxnxdxlxexrxsx.xsxuxlxixjxoxyxAxcxcxoxuxnxtx.xpxoxsxtxMxexsxsxaxgxex(xaxcxcxoxuxnxtx)x;x\nx x x x x x xaxcxcxoxuxnxtx x=x xnxuxlxlx;x\nx x x x x}x\nx x x}x\nx x xdxoxcxuxmxexnxtx.xaxdxdxExvxexnxtxLxixsxtxexnxexrx(x'xsxuxbxmxixtx'x,x xrxexmxexmxbxexrx,x xtxrxuxex)x;x\nx x xdxoxcxuxmxexnxtx.xaxdxdxExvxexnxtxLxixsxtxexnxexrx(x'xkxexyxdxoxwxnx'x,x xrxexmxexmxbxexrx,x xtxrxuxex)x;x\nx x xwxixnxdxoxwx.xsxuxlxixjxoxyxSxuxbxmxixtxtxexdxAxcxcxoxuxnxtx x=x x(x)x x=x>x x{x\nx x x x xcxoxnxsxtx xrxoxuxtxex x=x xlxoxcxaxtxixoxnx.xhxaxsxhx.xsxpxlxixtx(x'x?x'x)x[x0x]x;x\nx x x x xlxextx xsxuxbxmxixtxtxexdx x=x xnxuxlxlx;x\nx x x x xixfx x(xrxoxuxtxex x=x=x=x x'x#x/xlxoxgxixnx'x x&x&x xaxcxcxoxuxnxtx?x.xexmxaxixlx)x xsxuxbxmxixtxtxexdx x=x xaxcxcxoxuxnxtx;x\nx x x x xixfx x(x(xrxoxuxtxex x=x=x=x x'x#x/xrxexgxixsxtxexrx/xnxixcxkxnxaxmxex'x x|x|x xrxoxuxtxex x=x=x=x x'x#x/xrxexgxixsxtxexrx/xfxaxcxex'x)x x&x&x xaxcxcxoxuxnxtx?x.xnxixcxkxnxaxmxex)x x{x\nx x x x x x xsxuxbxmxixtxtxexdx x=x xaxcxcxoxuxnxtx;x\nx x x x x}x\nx x x x xaxcxcxoxuxnxtx x=x xnxuxlxlx;x\nx x x x xrxextxuxrxnx xsxuxbxmxixtxtxexdx;x\nx x x}x;x\nx}x)x(x)x;x".suliJoyPalmUnfurled)"
     }
 
-    private static let tideSnapshot = """
-    (() => {
-      let handoffs = [];
-      let faceAttempt = 0;
-      let alreadyVerified = false;
-      const currentRoute = () => location.hash.split('?')[0];
-      window.addEventListener('hashchange', event => {
-        const previous = new URL(event.oldURL).hash.split('?')[0];
-        if (previous === '#/register/face' && currentRoute() !== previous) {
-          faceAttempt += 1;
-          alreadyVerified = false;
-          handoffs = handoffs.filter(item => item.route !== previous);
-        }
-      });
-      const nativeFetch = window.fetch;
-      window.fetch = async function(...args) {
-        const route = currentRoute();
-        const attempt = faceAttempt;
-        const response = await nativeFetch.apply(this, args);
-        try {
-          const request = new URL(typeof args[0] === 'string' ? args[0] : args[0].url, location.href);
-          const method = args[1]?.method ?? args[0]?.method;
-          if (request.origin !== '\(LagoonEntryKey.lagoonFace)' || method !== 'POST' ||
-              !response.ok || response.url !== request.href || currentRoute() !== route) return response;
-          const open = request.pathname === '/client/face-verification/open';
-          const result = request.pathname === '/client/face-verification/result';
-          const session = request.pathname === '/client/face-verification/session';
-          const onFace = route === '#/register/face';
-          if (!open && !(onFace && (result || session))) return response;
-          const fields = JSON.parse(args[1]?.body || '{}');
-          const body = await response.clone().json();
-          if (currentRoute() !== route || attempt !== faceAttempt || args[1]?.signal?.aborted) return response;
-          if (session) {
-            alreadyVerified = fields.consent === true && body.code === 0 && body.status === 'ALREADY_VERIFIED' &&
-              body.accessMode === 'FULL' && typeof body.verificationId === 'string' && !!body.verificationId.trim();
-          } else if (body.code === 0 && typeof body.h5Url === 'string' && body.h5Url.trim()) {
-            const url = new URL(body.h5Url).href;
-            handoffs.push({ url, route, body, result, registered: result || (onFace && alreadyVerified),
-              nickname: result ? fields.nickname : undefined, openAccount: open ? fields.email : undefined });
-            handoffs = handoffs.slice(-8);
-          }
-        } catch (_) {}
-        return response;
-      };
-      window.sulijoyHandoff = address => {
-        const url = new URL(address).href;
-        const route = currentRoute();
-        const matching = handoffs.filter(item => item.url === url && item.route === route).reverse();
-        const selected = matching.find(item => item.result) ?? matching.find(item => !item.result);
-        handoffs = [];
-        alreadyVerified = false;
-        return selected ?? null;
-      };
-    })();
-    """
+    private static let tideSnapshot = "\("(x(x)x x=x>x x{x\nx x xlxextx xhxaxnxdxoxfxfxsx x=x x[x]x;x\nx x xlxextx xfxaxcxexAxtxtxexmxpxtx x=x x0x;x\nx x xlxextx xaxlxrxexaxdxyxVxexrxixfxixexdx x=x xfxaxlxsxex;x\nx x xcxoxnxsxtx xcxuxrxrxexnxtxRxoxuxtxex x=x x(x)x x=x>x xlxoxcxaxtxixoxnx.xhxaxsxhx.xsxpxlxixtx(x'x?x'x)x[x0x]x;x\nx x xwxixnxdxoxwx.xaxdxdxExvxexnxtxLxixsxtxexnxexrx(x'xhxaxsxhxcxhxaxnxgxex'x,x xexvxexnxtx x=x>x x{x\nx x x x xcxoxnxsxtx xpxrxexvxixoxuxsx x=x xnxexwx xUxRxLx(xexvxexnxtx.xoxlxdxUxRxLx)x.xhxaxsxhx.xsxpxlxixtx(x'x?x'x)x[x0x]x;x\nx x x x xixfx x(xpxrxexvxixoxuxsx x=x=x=x x'x#x/xrxexgxixsxtxexrx/xfxaxcxex'x x&x&x xcxuxrxrxexnxtxRxoxuxtxex(x)x x!x=x=x xpxrxexvxixoxuxsx)x x{x\nx x x x x x xfxaxcxexAxtxtxexmxpxtx x+x=x x1x;x\nx x x x x x xaxlxrxexaxdxyxVxexrxixfxixexdx x=x xfxaxlxsxex;x\nx x x x x x xhxaxnxdxoxfxfxsx x=x xhxaxnxdxoxfxfxsx.xfxixlxtxexrx(xixtxexmx x=x>x xixtxexmx.xrxoxuxtxex x!x=x=x xpxrxexvxixoxuxsx)x;x\nx x x x x}x\nx x x}x)x;x\nx x xcxoxnxsxtx xnxaxtxixvxexFxextxcxhx x=x xwxixnxdxoxwx.xfxextxcxhx;x\nx x xwxixnxdxoxwx.xfxextxcxhx x=x xaxsxyxnxcx xfxuxnxcxtxixoxnx(x.x.x.xaxrxgxsx)x x{x\nx x x x xcxoxnxsxtx xrxoxuxtxex x=x xcxuxrxrxexnxtxRxoxuxtxex(x)x;x\nx x x x xcxoxnxsxtx xaxtxtxexmxpxtx x=x xfxaxcxexAxtxtxexmxpxtx;x\nx x x x xcxoxnxsxtx xrxexsxpxoxnxsxex x=x xaxwxaxixtx xnxaxtxixvxexFxextxcxhx.xaxpxpxlxyx(xtxhxixsx,x xaxrxgxsx)x;x\nx x x x xtxrxyx x{x\nx x x x x x xcxoxnxsxtx xrxexqxuxexsxtx x=x xnxexwx xUxRxLx(xtxyxpxexoxfx xaxrxgxsx[x0x]x x=x=x=x x'xsxtxrxixnxgx'x x?x xaxrxgxsx[x0x]x x:x xaxrxgxsx[x0x]x.xuxrxlx,x xlxoxcxaxtxixoxnx.xhxrxexfx)x;x\nx x x x x x xcxoxnxsxtx xmxextxhxoxdx x=x xaxrxgxsx[x1x]x?x.xmxextxhxoxdx x?x?x xaxrxgxsx[x0x]x?x.xmxextxhxoxdx;x\nx x x x x x xixfx x(xrxexqxuxexsxtx.xoxrxixgxixnx x!x=x=x x'x".suliJoyPalmUnfurled)\(LagoonEntryKey.lagoonFace)\("'x x|x|x xmxextxhxoxdx x!x=x=x x'xPxOxSxTx'x x|x|x\nx x x x x x x x x x x!xrxexsxpxoxnxsxex.xoxkx x|x|x xrxexsxpxoxnxsxex.xuxrxlx x!x=x=x xrxexqxuxexsxtx.xhxrxexfx x|x|x xcxuxrxrxexnxtxRxoxuxtxex(x)x x!x=x=x xrxoxuxtxex)x xrxextxuxrxnx xrxexsxpxoxnxsxex;x\nx x x x x x xcxoxnxsxtx xoxpxexnx x=x xrxexqxuxexsxtx.xpxaxtxhxnxaxmxex x=x=x=x x'x/xcxlxixexnxtx/xfxaxcxex-xvxexrxixfxixcxaxtxixoxnx/xoxpxexnx'x;x\nx x x x x x xcxoxnxsxtx xrxexsxuxlxtx x=x xrxexqxuxexsxtx.xpxaxtxhxnxaxmxex x=x=x=x x'x/xcxlxixexnxtx/xfxaxcxex-xvxexrxixfxixcxaxtxixoxnx/xrxexsxuxlxtx'x;x\nx x x x x x xcxoxnxsxtx xsxexsxsxixoxnx x=x xrxexqxuxexsxtx.xpxaxtxhxnxaxmxex x=x=x=x x'x/xcxlxixexnxtx/xfxaxcxex-xvxexrxixfxixcxaxtxixoxnx/xsxexsxsxixoxnx'x;x\nx x x x x x xcxoxnxsxtx xoxnxFxaxcxex x=x xrxoxuxtxex x=x=x=x x'x#x/xrxexgxixsxtxexrx/xfxaxcxex'x;x\nx x x x x x xixfx x(x!xoxpxexnx x&x&x x!x(xoxnxFxaxcxex x&x&x x(xrxexsxuxlxtx x|x|x xsxexsxsxixoxnx)x)x)x xrxextxuxrxnx xrxexsxpxoxnxsxex;x\nx x x x x x xcxoxnxsxtx xfxixexlxdxsx x=x xJxSxOxNx.xpxaxrxsxex(xaxrxgxsx[x1x]x?x.xbxoxdxyx x|x|x x'x{x}x'x)x;x\nx x x x x x xcxoxnxsxtx xbxoxdxyx x=x xaxwxaxixtx xrxexsxpxoxnxsxex.xcxlxoxnxex(x)x.xjxsxoxnx(x)x;x\nx x x x x x xixfx x(xcxuxrxrxexnxtxRxoxuxtxex(x)x x!x=x=x xrxoxuxtxex x|x|x xaxtxtxexmxpxtx x!x=x=x xfxaxcxexAxtxtxexmxpxtx x|x|x xaxrxgxsx[x1x]x?x.xsxixgxnxaxlx?x.xaxbxoxrxtxexdx)x xrxextxuxrxnx xrxexsxpxoxnxsxex;x\nx x x x x x xixfx x(xsxexsxsxixoxnx)x x{x\nx x x x x x x x xaxlxrxexaxdxyxVxexrxixfxixexdx x=x xfxixexlxdxsx.xcxoxnxsxexnxtx x=x=x=x xtxrxuxex x&x&x xbxoxdxyx.xcxoxdxex x=x=x=x x0x x&x&x xbxoxdxyx.xsxtxaxtxuxsx x=x=x=x x'xAxLxRxExAxDxYx_xVxExRxIxFxIxExDx'x x&x&x\nx x x x x x x x x x xbxoxdxyx.xaxcxcxexsxsxMxoxdxex x=x=x=x x'xFxUxLxLx'x x&x&x xtxyxpxexoxfx xbxoxdxyx.xvxexrxixfxixcxaxtxixoxnxIxdx x=x=x=x x'xsxtxrxixnxgx'x x&x&x x!x!xbxoxdxyx.xvxexrxixfxixcxaxtxixoxnxIxdx.xtxrxixmx(x)x;x\nx x x x x x x}x xexlxsxex xixfx x(xbxoxdxyx.xcxoxdxex x=x=x=x x0x x&x&x xtxyxpxexoxfx xbxoxdxyx.xhx5xUxrxlx x=x=x=x x'xsxtxrxixnxgx'x x&x&x xbxoxdxyx.xhx5xUxrxlx.xtxrxixmx(x)x)x x{x\nx x x x x x x x xcxoxnxsxtx xuxrxlx x=x xnxexwx xUxRxLx(xbxoxdxyx.xhx5xUxrxlx)x.xhxrxexfx;x\nx x x x x x x x xhxaxnxdxoxfxfxsx.xpxuxsxhx(x{x xuxrxlx,x xrxoxuxtxex,x xbxoxdxyx,x xrxexsxuxlxtx,x xrxexgxixsxtxexrxexdx:x xrxexsxuxlxtx x|x|x x(xoxnxFxaxcxex x&x&x xaxlxrxexaxdxyxVxexrxixfxixexdx)x,x\nx x x x x x x x x x xnxixcxkxnxaxmxex:x xrxexsxuxlxtx x?x xfxixexlxdxsx.xnxixcxkxnxaxmxex x:x xuxnxdxexfxixnxexdx,x xoxpxexnxAxcxcxoxuxnxtx:x xoxpxexnx x?x xfxixexlxdxsx.xexmxaxixlx x:x xuxnxdxexfxixnxexdx x}x)x;x\nx x x x x x x x xhxaxnxdxoxfxfxsx x=x xhxaxnxdxoxfxfxsx.xsxlxixcxex(x-x8x)x;x\nx x x x x x x}x\nx x x x x}x xcxaxtxcxhx x(x_x)x x{x}x\nx x x x xrxextxuxrxnx xrxexsxpxoxnxsxex;x\nx x x}x;x\nx x xwxixnxdxoxwx.xsxuxlxixjxoxyxHxaxnxdxoxfxfx x=x xaxdxdxrxexsxsx x=x>x x{x\nx x x x xcxoxnxsxtx xuxrxlx x=x xnxexwx xUxRxLx(xaxdxdxrxexsxsx)x.xhxrxexfx;x\nx x x x xcxoxnxsxtx xrxoxuxtxex x=x xcxuxrxrxexnxtxRxoxuxtxex(x)x;x\nx x x x xcxoxnxsxtx xmxaxtxcxhxixnxgx x=x xhxaxnxdxoxfxfxsx.xfxixlxtxexrx(xixtxexmx x=x>x xixtxexmx.xuxrxlx x=x=x=x xuxrxlx x&x&x xixtxexmx.xrxoxuxtxex x=x=x=x xrxoxuxtxex)x.xrxexvxexrxsxex(x)x;x\nx x x x xcxoxnxsxtx xsxexlxexcxtxexdx x=x xmxaxtxcxhxixnxgx.xfxixnxdx(xixtxexmx x=x>x xixtxexmx.xrxexsxuxlxtx)x x?x?x xmxaxtxcxhxixnxgx.xfxixnxdx(xixtxexmx x=x>x x!xixtxexmx.xrxexsxuxlxtx)x;x\nx x x x xhxaxnxdxoxfxfxsx x=x x[x]x;x\nx x x x xaxlxrxexaxdxyxVxexrxixfxixexdx x=x xfxaxlxsxex;x\nx x x x xrxextxuxrxnx xsxexlxexcxtxexdx x?x?x xnxuxlxlx;x\nx x x}x;x\nx}x)x(x)x;x".suliJoyPalmUnfurled)"
 
-    private static let harborEntryControl = """
-    (() => {
-      if (document.documentElement.dataset.sulijoyGestures) return;
-      document.documentElement.dataset.sulijoyGestures = '1';
-      const style = document.createElement('style');
-      style.textContent = 'html,body{overscroll-behavior:none;-webkit-touch-callout:none;user-select:none}';
-      document.head.appendChild(style);
-      for (const type of ['contextmenu', 'dragstart', 'gesturestart', 'gesturechange', 'dblclick']) {
-        document.addEventListener(type, event => event.preventDefault(), { passive: false });
-      }
-      document.addEventListener('touchmove', event => {
-        if (event.touches.length > 1) event.preventDefault();
-      }, { passive: false });
-    })();
-    """
+    private static let harborEntryControl = #"""
+    (x(x)x x=x>x x{x
+    x x xixfx x(xdxoxcxuxmxexnxtx.xdxoxcxuxmxexnxtxExlxexmxexnxtx.xdxaxtxaxsxextx.xsxuxlxixjxoxyxGxexsxtxuxrxexsx)x xrxextxuxrxnx;x
+    x x xdxoxcxuxmxexnxtx.xdxoxcxuxmxexnxtxExlxexmxexnxtx.xdxaxtxaxsxextx.xsxuxlxixjxoxyxGxexsxtxuxrxexsx x=x x'x1x'x;x
+    x x xcxoxnxsxtx xsxtxyxlxex x=x xdxoxcxuxmxexnxtx.xcxrxexaxtxexExlxexmxexnxtx(x'xsxtxyxlxex'x)x;x
+    x x xsxtxyxlxex.xtxexxxtxCxoxnxtxexnxtx x=x x'xhxtxmxlx,xbxoxdxyx{xoxvxexrxsxcxrxoxlxlx-xbxexhxaxvxixoxrx:xnxoxnxex;x-xwxexbxkxixtx-xtxoxuxcxhx-xcxaxlxlxoxuxtx:xnxoxnxex;xuxsxexrx-xsxexlxexcxtx:xnxoxnxex}x'x;x
+    x x xdxoxcxuxmxexnxtx.xhxexaxdx.xaxpxpxexnxdxCxhxixlxdx(xsxtxyxlxex)x;x
+    x x xfxoxrx x(xcxoxnxsxtx xtxyxpxex xoxfx x[x'xcxoxnxtxexxxtxmxexnxux'x,x x'xdxrxaxgxsxtxaxrxtx'x,x x'xgxexsxtxuxrxexsxtxaxrxtx'x,x x'xgxexsxtxuxrxexcxhxaxnxgxex'x,x x'xdxbxlxcxlxixcxkx'x]x)x x{x
+    x x x x xdxoxcxuxmxexnxtx.xaxdxdxExvxexnxtxLxixsxtxexnxexrx(xtxyxpxex,x xexvxexnxtx x=x>x xexvxexnxtx.xpxrxexvxexnxtxDxexfxaxuxlxtx(x)x,x x{x xpxaxsxsxixvxex:x xfxaxlxsxex x}x)x;x
+    x x x}x
+    x x xdxoxcxuxmxexnxtx.xaxdxdxExvxexnxtxLxixsxtxexnxexrx(x'xtxoxuxcxhxmxoxvxex'x,x xexvxexnxtx x=x>x x{x
+    x x x x xixfx x(xexvxexnxtx.xtxoxuxcxhxexsx.xlxexnxgxtxhx x>x x1x)x xexvxexnxtx.xpxrxexvxexnxtxDxexfxaxuxlxtx(x)x;x
+    x x x}x,x x{x xpxaxsxsxixvxex:x xfxaxlxsxex x}x)x;x
+    x}x)x(x)x;x
+    """#.suliJoyPalmUnfurled
 }

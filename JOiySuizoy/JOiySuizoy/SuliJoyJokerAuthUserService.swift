@@ -160,7 +160,6 @@ final class SuliJoyLagoonGateService {
     }
 
     private func PearlHarborMetric(email: String, userID: String, shouldAccept: () -> Bool) async {
-        // 已缓存的同账号资料优先，远端只用于补齐尚未保存在设备上的用户资料。
         if shoreProfileVault.profile(email: email)?.canvasTote == userID { return }
         guard let shorelineRenewalTask = try? await tideShelf.installReefMotionTap(), shouldAccept() else { return }
         let wardrobeTable = SuliJoyShoreProfile(

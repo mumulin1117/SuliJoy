@@ -29,10 +29,11 @@
 - `sulijoyBusinessState` 同时提供 message 事件和同名只读状态。B 页可读到 `--sulijoy-safe-area-*` 四边安全区变量。B 通话页沿用参考项目的媒体授权回调，对 WebKit 转交的相机、麦克风请求返回 grant，系统权限和网页自身的采集策略仍然生效。导航切换、打开外链、关闭或退到后台时停止采集。iOS 17 及以上使用 B 会话专属 WebKit 存储，退出时更换会话标识并清理旧网页数据，旧版系统使用内存存储。
 - Ably 使用已签发的访问令牌，只有签名请求需要兑换。房间号为空时，从令牌实际授予的权限中选出唯一可订阅的具体频道。套接字地址为空时使用 Ably 标准端点。临时断线时用现有有效令牌重连，令牌过期或被拒绝后停止重连。Welcome 和 Community 优先使用各自流程。B 页和频道配置就绪后请求推送权限，频道订阅确认后开放内购。
 - `pay` 读取 `data.lagoonRuleSheet`（后台订单号）和 `data.tuneLagoonRuleSheet`（StoreKit 产品 ID）。`payResult` 返回这两个字段及 `success`、`status`、`reason`、`message`。无效、通道未就绪、过期或忙碌请求均回传状态。后台验单和已验订单回放按 B 会话与频道隔离，旧版订单可通过原订单号主动查询。同一订单只恢复原交易。
-- B 页按商品 ID 发起 StoreKit 购买，取得已验证的 Apple 交易后才进入验单。付款前保存订单用于关联结果。新订单会检查同商品的 Apple 交易和已保存的审批状态，单独的订单草稿可保留供恢复，并允许发起新订单。等待 Apple 批准时使用独立提示。每个 Loading 阶段最多遮挡 60 秒，超时后同一笔购买或验单继续处理。
-- 验单使用 `POST https://suil.cl159hzy.link/sulijoy/suresucuss`，字段为 `shorelineLinksRail`（交易 ID）、`consentActionRail`（Base64 App Store 收据）、`driftAwayControl`（后台订单号）。验单前落盘 StoreKit 已验证的交易绑定，只有规定地址返回 HTTP 200 加空对象才确认交付。B 页重复提交已确认的支付请求时回传 `orderClosed`。
-- 验单失败保留订单和交易，由启动、回前台、B 页就绪、StoreKit 更新或用户重试触发补验。补验沿用原订单号和交易 ID。直接购买调用可识别同商品的已验证结果，重启恢复时交易没有 `appAccountToken` 则要求已绑定的交易 ID 和商品均匹配。同一会话、同商品收到新订单号时，优先补验原已付款订单，结果使用原单号回传。系统已验证交易明确匹配时，用户主动购买或重试可对缺失收据或“transaction id not in the transaction list”刷新一次。自动补单静默读取现有收据，订单只保存被拒收据的摘要。
+- 原生钱包和 B 页统一使用 StoreKit 1。启动时注册 `SKPaymentQueue` 监听，使用 `SKProductsRequest` 查询商品、用 `SKMutablePayment` 发起购买。B 页付款前将本地订单 UUID 写入 `applicationUsername` 用于关联原单，仅处理已购买或恢复的交易。付款前保存订单。新订单会检查同商品的 Apple 交易和已保存的审批状态，单独的订单草稿可保留供恢复，并允许发起新订单。等待 Apple 批准时使用独立提示。每个 Loading 阶段最多遮挡 60 秒，超时后同一笔购买或验单继续处理。
+- 验单使用 `POST https://suil.cl159hzy.link/sulijoy/suresucuss`，字段为 `shorelineLinksRail`（交易 ID）、`consentActionRail`（Base64 App Store 收据）、`driftAwayControl`（后台订单号）。验单前落盘 Apple 队列提供的交易绑定，只有规定地址返回 HTTP 200 加空对象才确认交付。B 页重复提交已确认的支付请求时回传 `orderClosed`。
+- 验单失败保留订单和交易，由启动、回前台、B 页就绪、StoreKit 更新或用户重试触发补验。补验沿用原订单号和交易 ID。重启恢复时优先按队列里的 `applicationUsername` 关联原单。旧交易没有这个字段时，按已绑定的交易 ID 和商品恢复。同一会话、同商品收到新订单号时，优先补验原已付款订单，结果使用原单号回传。验单接口返回 HTTP 400 时，记录该原单被拒收据的摘要，包括返回 Invalid parameters 的情况。用户主动补验已绑定 Apple 交易号的订单时，若收据缺失或仍是被拒的同一份收据，先向 Apple 刷新，再用原订单号和原交易号验单。每次主动补验最多刷新一次。未完成队列为空时也使用原绑定补验。验单接口返回 HTTP 503 时，保留待验状态及原单绑定，向当前页面提示验单服务暂不可用，后续可重试。自动补单静默读取现有收据，订单只保存被拒收据的摘要。
 - 服务端入账约定需要后台实现。Apple 交易 ID 和后台订单号分别施加唯一约束，入账流水、余额和订单状态在同一个数据库事务中提交。已入账的原交易和原订单重复验单仍返回 `200 {}`。交易与订单绑定冲突应返回 `409` 并保留对账记录。
+- 原单遇到断网、超时、HTTP 503 或收据缺失、被拒时，前台依次等待 30、60、120 秒重试，成功后停止。自动补验读取最新本地收据，跳过同一份已被拒的收据。进入后台暂停定时补验，回到前台重新扫描待验单。
 
 ## 持久化与验证
 

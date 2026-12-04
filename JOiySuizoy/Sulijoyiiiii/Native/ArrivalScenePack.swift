@@ -93,7 +93,7 @@ final class ArrivalScenePack: UIView {
         }
 
         backgroundColor = UIColor(red: 1, green: 0.95, blue: 0.93, alpha: 1)
-        let launchOptions = UIImageView(image: UIImage(named: "launchSuliJoy"))
+        let launchOptions = UIImageView(image: UIImage(named: "lxaxuxnxcxhxSxuxlxixJxoxyx".suliJoyPalmUnfurled))
         launchOptions.contentMode = .scaleAspectFill
         launchOptions.clipsToBounds = true
         suliPinEdges(launchOptions, isLoggedIn: self)
@@ -105,7 +105,7 @@ final class ArrivalScenePack: UIView {
             return
         }
 
-        let logoWidth = UIImageView(image: UIImage(named: "laungchApeacjk"))
+        let logoWidth = UIImageView(image: UIImage(named: "lxaxuxnxgxcxhxAxpxexaxcxjxkx".suliJoyPalmUnfurled))
         logoWidth.contentMode = .scaleAspectFit
         logoWidth.translatesAutoresizingMaskIntoConstraints = false
         addSubview(logoWidth)

@@ -1,79 +1,79 @@
 nonisolated enum ReefMotionMetric {
-    static let islandShelf = """
-    #include <metal_stdlib>
-    using namespace metal;
-
-    struct SuliJoyVertex {
-        packed_float3 position;
-        packed_float3 normal;
-        float2 texture;
-    };
-
-    struct SuliJoyPart {
-        float4 axisX, axisY, axisZ;
-        float4 normalX, normalY, normalZ;
-        float4 origin, camera;
-        float4 paintColor;
-        float4 surface;
-    };
-
-    struct SuliJoyFragment {
-        float4 position [[position]];
-        float3 normal;
-        float3 point;
-        float2 texture;
-    };
-
-    vertex SuliJoyFragment sulijoyLoadingVertex(
-        uint vertexID [[vertex_id]],
-        const device SuliJoyVertex *mesh [[buffer(0)]],
-        constant SuliJoyPart &part [[buffer(1)]]
-    ) {
-        SuliJoyVertex sample = mesh[vertexID];
-        float3x3 model(part.axisX.xyz, part.axisY.xyz, part.axisZ.xyz);
-        float3x3 normals(part.normalX.xyz, part.normalY.xyz, part.normalZ.xyz);
-        float3 point = model * float3(sample.position) + part.origin.xyz;
-        float perspective = 1.0 - point.z / part.camera.w;
-        float2 center = float2(part.camera.x * 0.5, part.camera.z);
-        float2 projected = (point.xy - center) / perspective + center;
-        float2 clip = projected / (part.camera.xy * 0.5) - 1.0;
-        float depth = 0.5 - point.z / (part.camera.w * 0.40);
-        return {float4(clip * perspective, depth * perspective, perspective), normals * float3(sample.normal), point, sample.texture};
-    }
-
-    fragment half4 sulijoyLoadingFragment(SuliJoyFragment input [[stage_in]], constant SuliJoyPart &part [[buffer(1)]]) {
-        float3 base = part.paintColor.xyz;
-        float finish = part.surface.x;
-        float motif = part.surface.y;
-        float2 tex = input.texture;
-        if (motif > 1.5 && motif < 2.5) {
-            float2 stripe = tex * float2(7.0, 4.5);
-            stripe.x += 0.48 * fmod(floor(stripe.y), 2.0);
-            float2 p = fract(stripe) - 0.5;
-            float petals = 0.225 + 0.064 * cos(5.0 * atan2(p.y, p.x));
-            float flower = 1.0 - smoothstep(petals - 0.027, petals + 0.026, length(p));
-            base = mix(base, float3(1.0, 0.79, 0.52), flower * 0.91);
-            base = mix(base, float3(0.99, 0.58, 0.24), 0.68 * (1.0 - smoothstep(0.046, 0.068, length(p))));
-        } else if (motif > 0.5 && motif < 1.5) {
-            base *= 1.0 + sin(tex.y * 151.0 + sin(tex.x * 340.0) * 0.8) * 0.055
-                       + cos(tex.x * 180.0) * cos(tex.y * 96.0) * 0.035;
-        } else if (motif > 2.5) {
-            base *= 1.0 + sin(tex.x * 96.0 + 0.9 * sin(tex.y * 9.0)) * 0.04;
-        }
-
-        float3 normal = normalize(input.normal);
-        float3 sun = normalize(float3(-0.50, 0.81, 0.61));
-        float3 bounce = normalize(float3(0.89, 0.19, 0.15));
-        float3 rim = normalize(float3(0.43, 0.75, -0.61));
-        float3 viewer = normalize(float3(part.camera.x * 0.5, part.camera.z, part.camera.w) - input.point);
-        float hemi = saturate(normal.y * 0.52 + 0.48);
-        float key = saturate(dot(normal, sun));
-        float side = saturate(dot(normal, bounce));
-        float back = pow(saturate(dot(normal, rim)), 2.7);
-        float sheen = pow(saturate(dot(normal, normalize(sun + viewer))), mix(24.0, 60.0, finish));
-        float3 light = mix(float3(0.64, 0.59, 0.58), float3(0.82, 0.83, 0.82), hemi)
-                       + float3(0.41, 0.37, 0.29) * key + float3(0.06, 0.12, 0.11) * side;
-        return half4(half3(base * light + float3(1, 0.86, 0.66) * (back * 0.11 + sheen * (0.10 + finish * 0.28))), 1);
-    }
-    """
+    static let islandShelf = #"""
+    #xixnxcxlxuxdxex x<xmxextxaxlx_xsxtxdxlxixbx>x
+    xuxsxixnxgx xnxaxmxexsxpxaxcxex xmxextxaxlx;x
+    x
+    xsxtxrxuxcxtx xSxuxlxixJxoxyxVxexrxtxexxx x{x
+    x x x x xpxaxcxkxexdx_xfxlxoxaxtx3x xpxoxsxixtxixoxnx;x
+    x x x x xpxaxcxkxexdx_xfxlxoxaxtx3x xnxoxrxmxaxlx;x
+    x x x x xfxlxoxaxtx2x xtxexxxtxuxrxex;x
+    x}x;x
+    x
+    xsxtxrxuxcxtx xSxuxlxixJxoxyxPxaxrxtx x{x
+    x x x x xfxlxoxaxtx4x xaxxxixsxXx,x xaxxxixsxYx,x xaxxxixsxZx;x
+    x x x x xfxlxoxaxtx4x xnxoxrxmxaxlxXx,x xnxoxrxmxaxlxYx,x xnxoxrxmxaxlxZx;x
+    x x x x xfxlxoxaxtx4x xoxrxixgxixnx,x xcxaxmxexrxax;x
+    x x x x xfxlxoxaxtx4x xpxaxixnxtxCxoxlxoxrx;x
+    x x x x xfxlxoxaxtx4x xsxuxrxfxaxcxex;x
+    x}x;x
+    x
+    xsxtxrxuxcxtx xSxuxlxixJxoxyxFxrxaxgxmxexnxtx x{x
+    x x x x xfxlxoxaxtx4x xpxoxsxixtxixoxnx x[x[xpxoxsxixtxixoxnx]x]x;x
+    x x x x xfxlxoxaxtx3x xnxoxrxmxaxlx;x
+    x x x x xfxlxoxaxtx3x xpxoxixnxtx;x
+    x x x x xfxlxoxaxtx2x xtxexxxtxuxrxex;x
+    x}x;x
+    x
+    xvxexrxtxexxx xSxuxlxixJxoxyxFxrxaxgxmxexnxtx xsxuxlxixjxoxyxLxoxaxdxixnxgxVxexrxtxexxx(x
+    x x x x xuxixnxtx xvxexrxtxexxxIxDx x[x[xvxexrxtxexxx_xixdx]x]x,x
+    x x x x xcxoxnxsxtx xdxexvxixcxex xSxuxlxixJxoxyxVxexrxtxexxx x*xmxexsxhx x[x[xbxuxfxfxexrx(x0x)x]x]x,x
+    x x x x xcxoxnxsxtxaxnxtx xSxuxlxixJxoxyxPxaxrxtx x&xpxaxrxtx x[x[xbxuxfxfxexrx(x1x)x]x]x
+    x)x x{x
+    x x x x xSxuxlxixJxoxyxVxexrxtxexxx xsxaxmxpxlxex x=x xmxexsxhx[xvxexrxtxexxxIxDx]x;x
+    x x x x xfxlxoxaxtx3xxx3x xmxoxdxexlx(xpxaxrxtx.xaxxxixsxXx.xxxyxzx,x xpxaxrxtx.xaxxxixsxYx.xxxyxzx,x xpxaxrxtx.xaxxxixsxZx.xxxyxzx)x;x
+    x x x x xfxlxoxaxtx3xxx3x xnxoxrxmxaxlxsx(xpxaxrxtx.xnxoxrxmxaxlxXx.xxxyxzx,x xpxaxrxtx.xnxoxrxmxaxlxYx.xxxyxzx,x xpxaxrxtx.xnxoxrxmxaxlxZx.xxxyxzx)x;x
+    x x x x xfxlxoxaxtx3x xpxoxixnxtx x=x xmxoxdxexlx x*x xfxlxoxaxtx3x(xsxaxmxpxlxex.xpxoxsxixtxixoxnx)x x+x xpxaxrxtx.xoxrxixgxixnx.xxxyxzx;x
+    x x x x xfxlxoxaxtx xpxexrxsxpxexcxtxixvxex x=x x1x.x0x x-x xpxoxixnxtx.xzx x/x xpxaxrxtx.xcxaxmxexrxax.xwx;x
+    x x x x xfxlxoxaxtx2x xcxexnxtxexrx x=x xfxlxoxaxtx2x(xpxaxrxtx.xcxaxmxexrxax.xxx x*x x0x.x5x,x xpxaxrxtx.xcxaxmxexrxax.xzx)x;x
+    x x x x xfxlxoxaxtx2x xpxrxoxjxexcxtxexdx x=x x(xpxoxixnxtx.xxxyx x-x xcxexnxtxexrx)x x/x xpxexrxsxpxexcxtxixvxex x+x xcxexnxtxexrx;x
+    x x x x xfxlxoxaxtx2x xcxlxixpx x=x xpxrxoxjxexcxtxexdx x/x x(xpxaxrxtx.xcxaxmxexrxax.xxxyx x*x x0x.x5x)x x-x x1x.x0x;x
+    x x x x xfxlxoxaxtx xdxexpxtxhx x=x x0x.x5x x-x xpxoxixnxtx.xzx x/x x(xpxaxrxtx.xcxaxmxexrxax.xwx x*x x0x.x4x0x)x;x
+    x x x x xrxextxuxrxnx x{xfxlxoxaxtx4x(xcxlxixpx x*x xpxexrxsxpxexcxtxixvxex,x xdxexpxtxhx x*x xpxexrxsxpxexcxtxixvxex,x xpxexrxsxpxexcxtxixvxex)x,x xnxoxrxmxaxlxsx x*x xfxlxoxaxtx3x(xsxaxmxpxlxex.xnxoxrxmxaxlx)x,x xpxoxixnxtx,x xsxaxmxpxlxex.xtxexxxtxuxrxex}x;x
+    x}x
+    x
+    xfxrxaxgxmxexnxtx xhxaxlxfx4x xsxuxlxixjxoxyxLxoxaxdxixnxgxFxrxaxgxmxexnxtx(xSxuxlxixJxoxyxFxrxaxgxmxexnxtx xixnxpxuxtx x[x[xsxtxaxgxex_xixnx]x]x,x xcxoxnxsxtxaxnxtx xSxuxlxixJxoxyxPxaxrxtx x&xpxaxrxtx x[x[xbxuxfxfxexrx(x1x)x]x]x)x x{x
+    x x x x xfxlxoxaxtx3x xbxaxsxex x=x xpxaxrxtx.xpxaxixnxtxCxoxlxoxrx.xxxyxzx;x
+    x x x x xfxlxoxaxtx xfxixnxixsxhx x=x xpxaxrxtx.xsxuxrxfxaxcxex.xxx;x
+    x x x x xfxlxoxaxtx xmxoxtxixfx x=x xpxaxrxtx.xsxuxrxfxaxcxex.xyx;x
+    x x x x xfxlxoxaxtx2x xtxexxx x=x xixnxpxuxtx.xtxexxxtxuxrxex;x
+    x x x x xixfx x(xmxoxtxixfx x>x x1x.x5x x&x&x xmxoxtxixfx x<x x2x.x5x)x x{x
+    x x x x x x x x xfxlxoxaxtx2x xsxtxrxixpxex x=x xtxexxx x*x xfxlxoxaxtx2x(x7x.x0x,x x4x.x5x)x;x
+    x x x x x x x x xsxtxrxixpxex.xxx x+x=x x0x.x4x8x x*x xfxmxoxdx(xfxlxoxoxrx(xsxtxrxixpxex.xyx)x,x x2x.x0x)x;x
+    x x x x x x x x xfxlxoxaxtx2x xpx x=x xfxrxaxcxtx(xsxtxrxixpxex)x x-x x0x.x5x;x
+    x x x x x x x x xfxlxoxaxtx xpxextxaxlxsx x=x x0x.x2x2x5x x+x x0x.x0x6x4x x*x xcxoxsx(x5x.x0x x*x xaxtxaxnx2x(xpx.xyx,x xpx.xxx)x)x;x
+    x x x x x x x x xfxlxoxaxtx xfxlxoxwxexrx x=x x1x.x0x x-x xsxmxoxoxtxhxsxtxexpx(xpxextxaxlxsx x-x x0x.x0x2x7x,x xpxextxaxlxsx x+x x0x.x0x2x6x,x xlxexnxgxtxhx(xpx)x)x;x
+    x x x x x x x x xbxaxsxex x=x xmxixxx(xbxaxsxex,x xfxlxoxaxtx3x(x1x.x0x,x x0x.x7x9x,x x0x.x5x2x)x,x xfxlxoxwxexrx x*x x0x.x9x1x)x;x
+    x x x x x x x x xbxaxsxex x=x xmxixxx(xbxaxsxex,x xfxlxoxaxtx3x(x0x.x9x9x,x x0x.x5x8x,x x0x.x2x4x)x,x x0x.x6x8x x*x x(x1x.x0x x-x xsxmxoxoxtxhxsxtxexpx(x0x.x0x4x6x,x x0x.x0x6x8x,x xlxexnxgxtxhx(xpx)x)x)x)x;x
+    x x x x x}x xexlxsxex xixfx x(xmxoxtxixfx x>x x0x.x5x x&x&x xmxoxtxixfx x<x x1x.x5x)x x{x
+    x x x x x x x x xbxaxsxex x*x=x x1x.x0x x+x xsxixnx(xtxexxx.xyx x*x x1x5x1x.x0x x+x xsxixnx(xtxexxx.xxx x*x x3x4x0x.x0x)x x*x x0x.x8x)x x*x x0x.x0x5x5x
+    x x x x x x x x x x x x x x x x x x x x+x xcxoxsx(xtxexxx.xxx x*x x1x8x0x.x0x)x x*x xcxoxsx(xtxexxx.xyx x*x x9x6x.x0x)x x*x x0x.x0x3x5x;x
+    x x x x x}x xexlxsxex xixfx x(xmxoxtxixfx x>x x2x.x5x)x x{x
+    x x x x x x x x xbxaxsxex x*x=x x1x.x0x x+x xsxixnx(xtxexxx.xxx x*x x9x6x.x0x x+x x0x.x9x x*x xsxixnx(xtxexxx.xyx x*x x9x.x0x)x)x x*x x0x.x0x4x;x
+    x x x x x}x
+    x
+    x x x x xfxlxoxaxtx3x xnxoxrxmxaxlx x=x xnxoxrxmxaxlxixzxex(xixnxpxuxtx.xnxoxrxmxaxlx)x;x
+    x x x x xfxlxoxaxtx3x xsxuxnx x=x xnxoxrxmxaxlxixzxex(xfxlxoxaxtx3x(x-x0x.x5x0x,x x0x.x8x1x,x x0x.x6x1x)x)x;x
+    x x x x xfxlxoxaxtx3x xbxoxuxnxcxex x=x xnxoxrxmxaxlxixzxex(xfxlxoxaxtx3x(x0x.x8x9x,x x0x.x1x9x,x x0x.x1x5x)x)x;x
+    x x x x xfxlxoxaxtx3x xrxixmx x=x xnxoxrxmxaxlxixzxex(xfxlxoxaxtx3x(x0x.x4x3x,x x0x.x7x5x,x x-x0x.x6x1x)x)x;x
+    x x x x xfxlxoxaxtx3x xvxixexwxexrx x=x xnxoxrxmxaxlxixzxex(xfxlxoxaxtx3x(xpxaxrxtx.xcxaxmxexrxax.xxx x*x x0x.x5x,x xpxaxrxtx.xcxaxmxexrxax.xzx,x xpxaxrxtx.xcxaxmxexrxax.xwx)x x-x xixnxpxuxtx.xpxoxixnxtx)x;x
+    x x x x xfxlxoxaxtx xhxexmxix x=x xsxaxtxuxrxaxtxex(xnxoxrxmxaxlx.xyx x*x x0x.x5x2x x+x x0x.x4x8x)x;x
+    x x x x xfxlxoxaxtx xkxexyx x=x xsxaxtxuxrxaxtxex(xdxoxtx(xnxoxrxmxaxlx,x xsxuxnx)x)x;x
+    x x x x xfxlxoxaxtx xsxixdxex x=x xsxaxtxuxrxaxtxex(xdxoxtx(xnxoxrxmxaxlx,x xbxoxuxnxcxex)x)x;x
+    x x x x xfxlxoxaxtx xbxaxcxkx x=x xpxoxwx(xsxaxtxuxrxaxtxex(xdxoxtx(xnxoxrxmxaxlx,x xrxixmx)x)x,x x2x.x7x)x;x
+    x x x x xfxlxoxaxtx xsxhxexexnx x=x xpxoxwx(xsxaxtxuxrxaxtxex(xdxoxtx(xnxoxrxmxaxlx,x xnxoxrxmxaxlxixzxex(xsxuxnx x+x xvxixexwxexrx)x)x)x,x xmxixxx(x2x4x.x0x,x x6x0x.x0x,x xfxixnxixsxhx)x)x;x
+    x x x x xfxlxoxaxtx3x xlxixgxhxtx x=x xmxixxx(xfxlxoxaxtx3x(x0x.x6x4x,x x0x.x5x9x,x x0x.x5x8x)x,x xfxlxoxaxtx3x(x0x.x8x2x,x x0x.x8x3x,x x0x.x8x2x)x,x xhxexmxix)x
+    x x x x x x x x x x x x x x x x x x x x+x xfxlxoxaxtx3x(x0x.x4x1x,x x0x.x3x7x,x x0x.x2x9x)x x*x xkxexyx x+x xfxlxoxaxtx3x(x0x.x0x6x,x x0x.x1x2x,x x0x.x1x1x)x x*x xsxixdxex;x
+    x x x x xrxextxuxrxnx xhxaxlxfx4x(xhxaxlxfx3x(xbxaxsxex x*x xlxixgxhxtx x+x xfxlxoxaxtx3x(x1x,x x0x.x8x6x,x x0x.x6x6x)x x*x x(xbxaxcxkx x*x x0x.x1x1x x+x xsxhxexexnx x*x x(x0x.x1x0x x+x xfxixnxixsxhx x*x x0x.x2x8x)x)x)x,x x1x)x;x
+    x}x
+    """#.suliJoyPalmUnfurled
 }

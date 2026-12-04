@@ -105,7 +105,7 @@ final class ReefMotionScene: UIView {
         isUserInteractionEnabled = false
         kaftanLayer.isOpaque = false
         kaftanLayer.colorspace = CGColorSpace(name: CGColorSpace.sRGB)
-        reefStillView.image = UIImage(named: "SuliJoyLoadingStill")
+        reefStillView.image = UIImage(named: "SxuxlxixJxoxyxLxoxaxdxixnxgxSxtxixlxlx".suliJoyPalmUnfurled)
         reefStillView.isUserInteractionEnabled = false
         addSubview(reefStillView)
         Task { [weak self] in
@@ -125,8 +125,8 @@ final class ReefMotionScene: UIView {
     nonisolated private static func prepareShellGemPillShell() -> ShoreFeedScene? {
         guard let reefHeight = MTLCreateSystemDefaultDevice(),
               let tideScroll = try? reefHeight.makeLibrary(source: ReefMotionMetric.islandShelf, options: nil),
-              let imageCorner = tideScroll.makeFunction(name: "sulijoyLoadingVertex"),
-              let reefGallery = tideScroll.makeFunction(name: "sulijoyLoadingFragment"),
+              let imageCorner = tideScroll.makeFunction(name: "sxuxlxixjxoxyxLxoxaxdxixnxgxVxexrxtxexxx".suliJoyPalmUnfurled),
+              let reefGallery = tideScroll.makeFunction(name: "sxuxlxixjxoxyxLxoxaxdxixnxgxFxrxaxgxmxexnxtx".suliJoyPalmUnfurled),
               let actionTop = reefHeight.makeCommandQueue() else { return nil }
         let collageTop = MTLRenderPipelineDescriptor()
         collageTop.vertexFunction = imageCorner

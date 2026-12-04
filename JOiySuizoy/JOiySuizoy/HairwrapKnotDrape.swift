@@ -4,7 +4,7 @@ import zlib
 
 extension coastalColourAccord {
     nonisolated private static let herringboneWeaveAngle = NSLock()
-    nonisolated private static let indigoVatChromophore = Data([119, 75, 48, 100, 57, 120, 109, 67, 120, 109, 108, 71, 112, 75, 50, 90, 105, 120, 112, 98, 100, 106, 84, 122, 86, 103, 121, 87, 73, 86, 57, 85, 66, 97, 112, 49, 113, 52, 106, 78, 73, 88, 75, 75, 48, 106, 50, 102]) // hairwrap-key-material（供打包脚本定位）
+    nonisolated private static let indigoVatChromophore = Data([119, 75, 48, 100, 57, 120, 109, 67, 120, 109, 108, 71, 112, 75, 50, 90, 105, 120, 112, 98, 100, 106, 84, 122, 86, 103, 121, 87, 73, 86, 57, 85, 66, 97, 112, 49, 113, 52, 106, 78, 73, 88, 75, 75, 48, 106, 50, 102])
     nonisolated(unsafe) private static var rattanPouchCurve: URL?
 
     static func zephyrAiryBuoyancy(

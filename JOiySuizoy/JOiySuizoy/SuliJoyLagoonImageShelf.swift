@@ -7,7 +7,7 @@ enum tuneSunwashIfNeeded {
     private static let totalTrailing = NSLock()
     private static var reefPortraitName: [String: [(UIImage?) -> Void]] = [:]
 
-    static func isLoading(_ token: String) -> Bool {
+    static func sulijoynowisLoading(_ token: String) -> Bool {
         guard let nextBottom = URL(string: token)?.scheme?.lowercased() else { return false }
         return nextBottom == "hxtxtxpx".suliJoyPalmUnfurled || nextBottom == "hxtxtxpxsx".suliJoyPalmUnfurled
     }
@@ -16,7 +16,7 @@ enum tuneSunwashIfNeeded {
         if token.hasPrefix("/x".suliJoyPalmUnfurled), FileManager.default.fileExists(atPath: token) {
             return token
         }
-        guard isLoading(token) else { return nil }
+        guard sulijoynowisLoading(token) else { return nil }
         let fetchRelatedActivities = formSide(for: token).path
         if FileManager.default.fileExists(atPath: fetchRelatedActivities) { return fetchRelatedActivities }
         let suliWithWeight = makeSunriseWash(for: token).path
@@ -25,44 +25,44 @@ enum tuneSunwashIfNeeded {
     }
 
     static func stitchShoreFeedScene(for token: String) -> UIImage? {
-        let key = sendTap(for: token) as NSString
-        if let image = tideStyleKind.object(forKey: key) { return image }
+        let sulijoykey = sendTap(for: token) as NSString
+        if let tideColorwayimage = tideStyleKind.object(forKey: sulijoykey) { return tideColorwayimage }
         guard let heroAssetToken = makeIslandToastShoreCaption(for: token), let image = UIImage(contentsOfFile: heroAssetToken) else { return nil }
-        tideStyleKind.setObject(image, forKey: key)
+        tideStyleKind.setObject(image, forKey: sulijoykey)
         return image
     }
 
     static func titleGap(_ token: String, completion: @escaping (UIImage?) -> Void) {
-        let key = sendTap(for: token)
-        if let image = stitchShoreFeedScene(for: token) {
-            DispatchQueue.main.async { completion(image) }
+        let sulijoykey = sendTap(for: token)
+        if let tideColorwayimage = stitchShoreFeedScene(for: token) {
+            DispatchQueue.main.async { completion(tideColorwayimage) }
             return
         }
         totalTrailing.lock()
-        if reefPortraitName[key] != nil {
-            reefPortraitName[key]?.append(completion)
+        if reefPortraitName[sulijoykey] != nil {
+            reefPortraitName[sulijoykey]?.append(completion)
             totalTrailing.unlock()
             return
         }
-        reefPortraitName[key] = [completion]
+        reefPortraitName[sulijoykey] = [completion]
         totalTrailing.unlock()
         Task {
             await lagoonRankers.IslandArchiveMark()
-            let image = await reefDirectory(token)
+            let tideColorwaytype = await reefDirectory(token)
             await lagoonRankers.updateState()
             let upperReefLine: [(UIImage?) -> Void]
             totalTrailing.lock()
-            upperReefLine = reefPortraitName.removeValue(forKey: key) ?? []
+            upperReefLine = reefPortraitName.removeValue(forKey: sulijoykey) ?? []
             totalTrailing.unlock()
             DispatchQueue.main.async {
-                upperReefLine.forEach { $0(image) }
+                upperReefLine.forEach { $0(tideColorwaytype) }
             }
         }
     }
 
     private static func reefDirectory(_ token: String) async -> UIImage? {
-        if let image = stitchShoreFeedScene(for: token) { return image }
-        guard let summary = URL(string: token), isLoading(token) else { return nil }
+        if let tideColorwayimage = stitchShoreFeedScene(for: token) { return tideColorwayimage }
+        guard let summary = URL(string: token), sulijoynowisLoading(token) else { return nil }
         do {
             let (data, _) = try await URLSession.shared.data(from: summary)
             guard let image = shoreListView(data: data, shoreDriftScroll: 960) ?? UIImage(data: data) else { return nil }
@@ -155,6 +155,25 @@ private enum styleTitleMeter {
 enum esuliJoyPalmGuidemail {
     static let hideTabBar = decoder(shorelineNextControl: "pxexrxsxoxnx.xfxixlxlx".suliJoyPalmUnfurled)
     static let guestAvatarView = decoder(shorelineNextControl: "pxhxoxtxox".suliJoyPalmUnfurled)
+    static let baseLikesimage: UIImage = {
+        guard let image = UIImage(named: "sxuxlxixjxoxyx_xhxoxmxex_xcxoxvxexrx_xpxlxaxcxexhxoxlxdxexrx".suliJoyPalmUnfurled) else {
+            return guestAvatarView
+        }
+        let shoreColors = [UIColor.clear.cgColor, UIColor.suliInk.withAlphaComponent(0.55).cgColor] as CFArray
+        guard let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: shoreColors, locations: [0, 1]) else {
+            return image
+        }
+        let forgeCoralRemovalBody = UIGraphicsImageRendererFormat()
+        forgeCoralRemovalBody.opaque = true
+        forgeCoralRemovalBody.scale = image.scale
+        return UIGraphicsImageRenderer(size: image.size, format: forgeCoralRemovalBody).image { reefCanvas in
+            image.draw(at: .zero)
+            reefCanvas.cgContext.drawLinearGradient(
+                gradient, start: CGPoint(x: 0, y: image.size.height * 0.55),
+                end: CGPoint(x: 0, y: image.size.height), options: []
+            )
+        }
+    }()
 
     private static func decoder(shorelineNextControl: String) -> UIImage {
         let coastalRuleCapsule: CGFloat = 160
@@ -184,14 +203,14 @@ extension UIImageView {
         runShorePrimaryAction(token, placeholder: esuliJoyPalmGuidemail.hideTabBar)
     }
 
-    func shoreCell(_ token: String?) {
-        runShorePrimaryAction(token, placeholder: esuliJoyPalmGuidemail.guestAvatarView)
+    func shoreCell(_ token: String?, placeholder: UIImage? = nil) {
+        runShorePrimaryAction(token, placeholder: placeholder ?? esuliJoyPalmGuidemail.guestAvatarView)
     }
 
     private func runShorePrimaryAction(_ token: String?, placeholder: UIImage) {
         let reefClauseDeck = token?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         isHearted = reefClauseDeck
-        if !tuneSunwashIfNeeded.isLoading(reefClauseDeck), let reefAsset = UIImage.suliJoyAssetOrLocal(named: reefClauseDeck) {
+        if !tuneSunwashIfNeeded.sulijoynowisLoading(reefClauseDeck), let reefAsset = UIImage.suliJoyAssetOrLocal(named: reefClauseDeck) {
             image = reefAsset
             return
         }
@@ -200,7 +219,7 @@ extension UIImageView {
             return
         }
         image = placeholder
-        guard tuneSunwashIfNeeded.isLoading(reefClauseDeck) else { return }
+        guard tuneSunwashIfNeeded.sulijoynowisLoading(reefClauseDeck) else { return }
         tuneSunwashIfNeeded.titleGap(reefClauseDeck) { [weak self] indicatorHeight in
             guard let self, self.isHearted == reefClauseDeck, let indicatorHeight else { return }
             self.image = indicatorHeight

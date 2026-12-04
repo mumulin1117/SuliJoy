@@ -9,8 +9,8 @@ import WebKit
         let shoreDraft: String
 
         init?(_ reefStyle: [String: Any]?) {
-            guard let shoreBundle = IslandArchiveMark.reefText(reefStyle?["email"], tideCrewLimit: 254),
-                  let shoreDraft = reefStyle?["password"] as? String,
+            guard let shoreBundle = IslandArchiveMark.reefText(reefStyle?["exmxaxixlx".suliJoyPalmUnfurled], tideCrewLimit: 254),
+                  let shoreDraft = reefStyle?["pxaxsxsxwxoxrxdx".suliJoyPalmUnfurled] as? String,
                   !shoreDraft.isEmpty, shoreDraft.utf8.count <= 1024 else { return nil }
             shoreTitle = shoreBundle
             self.shoreDraft = shoreDraft
@@ -24,7 +24,7 @@ import WebKit
     private var talkSpace: ShoreSignupReefScene?
     private var reefArchive = WKWebsiteDataStore.nonPersistent()
     private var archiveKey: WKWebsiteDataStore?
-    private static let lagoonAccessStore = "sulijoy.business.webProfile"
+    private static let lagoonAccessStore = "sxuxlxixjxoxyx.xbxuxsxixnxexsxsx.xwxexbxPxrxoxfxixlxex".suliJoyPalmUnfurled
     private var reefShelf: LagoonRadioShape?
     private var coveDecoder: Task<Void, Never>?
     private var startupCoordinator: ArrivalScenePack?
@@ -83,11 +83,12 @@ import WebKit
         if let talkSpace, let reefDestination, talkSpace.harborShelfReady, talkSpace.weaveShellCovePage == .talkSpace { prepareTideCardControls(reefDestination, viewController: talkSpace) }
         publishShorelineDraft()
         openMutedReef()
-        fieldStack.pinMistVeil()
+        fieldStack.activeReefClipCell()
     }
 
     func backgroundView() {
         sunControl = false
+        fieldStack.backgroundView()
         talkSpace?.wavePauseTimeGlyph()
         talkSpace?.removeReefMedia()
         reefDismissTap = nil
@@ -97,8 +98,12 @@ import WebKit
         publishShorelineDraft()
     }
 
-    func alreadyOwnsIslandMail(_ shorelineTransaction: StoreKit.Transaction) -> Bool {
+    func alreadyOwnsIslandMail(_ shorelineTransaction: SKPaymentTransaction) -> Bool {
         fieldStack.joinTideNow(shorelineTransaction)
+    }
+
+    func absorbPearlHarborRenewal(_ shorelineTransaction: SKPaymentTransaction) async {
+        await fieldStack.absorbPearlHarborRenewal(shorelineTransaction)
     }
 
     func sailToLagoonEntry() {
@@ -177,13 +182,13 @@ import WebKit
         let onCoastalTermsRoute = waveHeight
         coveDecoder = Task { [weak self] in
             let waveDirectory = await coastalColourAccord.zephyrAiryBuoyancy(
-                resource: "DriftwoodPalette", subdirectory: nil, requiredConfiguration: "config/face-config.js",
+                resource: "DxrxixfxtxwxoxoxdxPxaxlxextxtxex".suliJoyPalmUnfurled, subdirectory: nil, requiredConfiguration: "cxoxnxfxixgx/xfxaxcxex-xcxoxnxfxixgx.xjxsx".suliJoyPalmUnfurled,
                 equinoxNeutralHarmony: true
             )
             guard let self, self.waveHeight == onCoastalTermsRoute, !Task.isCancelled else { return }
             self.coveDecoder = nil
             self.startupCoordinator = nil
-            self.presentHarborGuard(reefEntryStack: waveDirectory?.appendingPathComponent("index.html"), showLagoonToast: showLagoonToast,
+            self.presentHarborGuard(reefEntryStack: waveDirectory?.appendingPathComponent("ixnxdxexxx.xhxtxmxlx".suliJoyPalmUnfurled), showLagoonToast: showLagoonToast,
                              removeIslandAccountNow: removeIslandAccountNow, shoreMotionLayer: shoreMotionLayer)
         }
     }
@@ -197,7 +202,7 @@ import WebKit
             let pearlNeed = UIViewController()
             pearlNeed.view = SuliJoyIslanddeckView(frame: .zero)
             let tideTagLabel = UILabel()
-            tideTagLabel.text = "Sign-in resources could not be loaded."
+            tideTagLabel.text = "Sxixgxnx-xixnx xrxexsxoxuxrxcxexsx xcxoxuxlxdx xnxoxtx xbxex xlxoxaxdxexdx.x".suliJoyPalmUnfurled
             tideTagLabel.numberOfLines = 0
             tideTagLabel.textAlignment = .center
             tideTagLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -216,13 +221,13 @@ import WebKit
         viewController.onReefRemove = { [weak self, weak viewController] reefPayload, reefNotice, registeredAt, crownGlyph in
             guard let self, let viewController, self.talkSpace === viewController else { return }
             guard let reefDestination = try? ShellWardrobeEntry(reefPayload) else {
-                viewController.waveRetryButton("The authentication service returned an invalid page.", reloadAfterVisitorChange: true)
+                viewController.waveRetryButton("Txhxex xaxuxtxhxexnxtxixcxaxtxixoxnx xsxexrxvxixcxex xrxextxuxrxnxexdx xaxnx xixnxvxaxlxixdx xpxaxgxex.x".suliJoyPalmUnfurled, reloadAfterVisitorChange: true)
                 return
             }
             self.islandAccount = ShoreProfileReefScene(reefNotice)
             if registeredAt {
                 guard let crownGlyph, crownGlyph.unicodeScalars.count <= 30 else {
-                    viewController.waveRetryButton("The verified registration did not include a valid nickname.", reloadAfterVisitorChange: true)
+                    viewController.waveRetryButton("Txhxex xvxexrxixfxixexdx xrxexgxixsxtxrxaxtxixoxnx xdxixdx xnxoxtx xixnxcxlxuxdxex xax xvxaxlxixdx xnxixcxkxnxaxmxex.x".suliJoyPalmUnfurled, reloadAfterVisitorChange: true)
                     return
                 }
                 self.shorelineNickname = crownGlyph
@@ -235,7 +240,7 @@ import WebKit
         viewController.onShoreTap = { [weak self, weak viewController] resortStack in
             guard let self, let viewController, self.talkSpace === viewController else { return }
             guard let islandAccount = ShoreProfileReefScene(resortStack) else {
-                viewController.waveRetryButton("Enter your email address or nickname and password.")
+                viewController.waveRetryButton("Exnxtxexrx xyxoxuxrx xexmxaxixlx xaxdxdxrxexsxsx xoxrx xnxixcxkxnxaxmxex xaxnxdx xpxaxsxsxwxoxrxdx.x".suliJoyPalmUnfurled)
                 return
             }
             self.islandAccount = islandAccount
@@ -325,7 +330,7 @@ import WebKit
                 let wordmarkSize = reefGate.shapeIslandSignupDraft(
                     shorelineNamePhrase: crownGlyph,
                     shoreMailPhrase: IslandArchiveMark.currentEmail(driftPearlsForTide: crownGlyph),
-                    reefSecretPhrase: "12345678"
+                    reefSecretPhrase: "1x2x3x4x5x6x7x8x".suliJoyPalmUnfurled
                 )
                 guard let shorelineDraftLine = wordmarkSize.sandbarLayering else {
                     self.deleteCurrentIslandAccount = nil
@@ -460,19 +465,19 @@ import WebKit
         guard let talkSpace, talkSpace.harborShelfReady, talkSpace.weaveShellCovePage == .talkSpace else { return }
         guard let reefShelf else {
             let pearlDelta = islandGuest != nil
-            talkSpace.makeShoreBio(["event": "sulijoyBusinessState", "version": 1, "business": pearlDelta,
-                      "subscribed": false, "purchaseEnabled": false, "reason": pearlDelta ? "subscribing" : "notBusiness"])
+            talkSpace.makeShoreBio(["exvxexnxtx".suliJoyPalmUnfurled: "sxuxlxixjxoxyxBxuxsxixnxexsxsxSxtxaxtxex".suliJoyPalmUnfurled, "vxexrxsxixoxnx".suliJoyPalmUnfurled: 1, "bxuxsxixnxexsxsx".suliJoyPalmUnfurled: pearlDelta,
+                      "sxuxbxsxcxrxixbxexdx".suliJoyPalmUnfurled: false, "pxuxrxcxhxaxsxexExnxaxbxlxexdx".suliJoyPalmUnfurled: false, "rxexaxsxoxnx".suliJoyPalmUnfurled: pearlDelta ? "sxuxbxsxcxrxixbxixnxgx".suliJoyPalmUnfurled : "nxoxtxBxuxsxixnxexsxsx".suliJoyPalmUnfurled])
             return
         }
         if sunControl, talkSpace.lagoonGuestID != nil { fetchShellClips() }
         let harborShelfReady = reefShelf.amountText && sunControl && talkSpace.lagoonGuestID != nil
         talkSpace.makeShoreBio([
-            "event": "sulijoyBusinessState",
-            "version": 1,
-            "business": true,
-            "subscribed": harborShelfReady,
-            "purchaseEnabled": harborShelfReady && fieldStack.pearlShelves,
-            "reason": harborShelfReady ? (fieldStack.pearlShelves ? "ready" : "paymentUnavailable") : (sunControl ? "subscribing" : "background")
+            "exvxexnxtx".suliJoyPalmUnfurled: "sxuxlxixjxoxyxBxuxsxixnxexsxsxSxtxaxtxex".suliJoyPalmUnfurled,
+            "vxexrxsxixoxnx".suliJoyPalmUnfurled: 1,
+            "bxuxsxixnxexsxsx".suliJoyPalmUnfurled: true,
+            "sxuxbxsxcxrxixbxexdx".suliJoyPalmUnfurled: harborShelfReady,
+            "pxuxrxcxhxaxsxexExnxaxbxlxexdx".suliJoyPalmUnfurled: harborShelfReady && fieldStack.pearlShelves,
+            "rxexaxsxoxnx".suliJoyPalmUnfurled: harborShelfReady ? (fieldStack.pearlShelves ? "rxexaxdxyx".suliJoyPalmUnfurled : "pxaxyxmxexnxtxUxnxaxvxaxixlxaxbxlxex".suliJoyPalmUnfurled) : (sunControl ? "sxuxbxsxcxrxixbxixnxgx".suliJoyPalmUnfurled : "bxaxcxkxgxrxoxuxnxdx".suliJoyPalmUnfurled)
         ])
         if harborShelfReady, let reefClipID = talkSpace.lagoonGuestID {
             islandAccount = nil
@@ -504,48 +509,48 @@ import WebKit
 
     private func shouldReceive(_ reefPayload: [String: Any], stormDrift: Bool, reefCursor: Int?) {
         guard let talkSpace, talkSpace.weaveShellCovePage == .talkSpace, sunControl else { return }
-        var actionRow = IslandArchiveMark.reefText(reefPayload["acceptLagoonControl"], tideCrewLimit: 64)
-        if stormDrift, actionRow == nil, IslandArchiveMark.shoreTally(reefPayload["roomPushMsgType"]) == 2 {
-            actionRow = "linkSuccessMessage"
+        var actionRow = IslandArchiveMark.reefText(reefPayload["axcxcxexpxtxLxaxgxoxoxnxCxoxnxtxrxoxlx".suliJoyPalmUnfurled], tideCrewLimit: 64)
+        if stormDrift, actionRow == nil, IslandArchiveMark.shoreTally(reefPayload["rxoxoxmxPxuxsxhxMxsxgxTxyxpxex".suliJoyPalmUnfurled]) == 2 {
+            actionRow = "lxixnxkxSxuxcxcxexsxsxMxexsxsxaxgxex".suliJoyPalmUnfurled
         }
-        if !stormDrift, actionRow == nil, reefPayload["action"] as? String == "logout" {
-            actionRow = "logout"
+        if !stormDrift, actionRow == nil, reefPayload["axcxtxixoxnx".suliJoyPalmUnfurled] as? String == "lxoxgxoxuxtx".suliJoyPalmUnfurled {
+            actionRow = "lxoxgxoxuxtx".suliJoyPalmUnfurled
         }
-        if !stormDrift, talkSpace.harborShelfReady, actionRow == "logout" {
+        if !stormDrift, talkSpace.harborShelfReady, actionRow == "lxoxgxoxuxtx".suliJoyPalmUnfurled {
             sailToLagoonEntry()
             return
         }
         guard talkSpace.harborShelfReady, let reefClipID = talkSpace.lagoonGuestID else {
-            if stormDrift, actionRow != "pay" {
+            if stormDrift, actionRow != "pxaxyx".suliJoyPalmUnfurled {
                 profileEnvelope = Array((profileEnvelope + [(reefPayload, reefCursor)]).suffix(64))
             }
             return
         }
-        let nextControl = IslandArchiveMark.tuneCaption(reefPayload["data"])
-        if actionRow == "pay" {
-            let localLikes = IslandArchiveMark.reefText(nextControl?["tuneLagoonRuleSheet"], tideCrewLimit: 255)
-            let pearlPack = IslandArchiveMark.reefText(nextControl?["lagoonRuleSheet"], tideCrewLimit: 512)
+        let nextControl = IslandArchiveMark.tuneCaption(reefPayload["dxaxtxax".suliJoyPalmUnfurled])
+        if actionRow == "pxaxyx".suliJoyPalmUnfurled {
+            let localLikes = IslandArchiveMark.reefText(nextControl?["txuxnxexLxaxgxoxoxnxRxuxlxexSxhxexextx".suliJoyPalmUnfurled], tideCrewLimit: 255)
+            let pearlPack = IslandArchiveMark.reefText(nextControl?["lxaxgxoxoxnxRxuxlxexSxhxexextx".suliJoyPalmUnfurled], tideCrewLimit: 512)
             func reefReplyMark(_ waveStatusGlyph: String, _ finalReason: String) {
                 let nameGlyph = PearlHarborScene.nameGlyph(pearlPack: pearlPack ?? "", localLikes: localLikes ?? "", waveStatusGlyph: waveStatusGlyph, finalReason: finalReason)
                 talkSpace.harborResult(nameGlyph, cellForRowAt: reefClipID, showShoreInlineNote: true)
             }
             guard let localLikes, let pearlPack else {
-                reefReplyMark("failed", "invalidPurchaseRequest")
+                reefReplyMark("fxaxixlxexdx".suliJoyPalmUnfurled, "ixnxvxaxlxixdxPxuxrxcxhxaxsxexRxexqxuxexsxtx".suliJoyPalmUnfurled)
                 return
             }
             guard let reefShelf, reefShelf.amountText else {
-                reefReplyMark("failed", "purchaseNotReady")
+                reefReplyMark("fxaxixlxexdx".suliJoyPalmUnfurled, "pxuxrxcxhxaxsxexNxoxtxRxexaxdxyx".suliJoyPalmUnfurled)
                 return
             }
             if stormDrift {
                 let lagoonSeatMarkbighNow = Date().timeIntervalSince1970 * 1000
                 guard let reefCursor, abs(lagoonSeatMarkbighNow - Double(reefCursor)) <= 120_000 else {
-                    reefReplyMark("failed", "purchaseExpired")
+                    reefReplyMark("fxaxixlxexdx".suliJoyPalmUnfurled, "pxuxrxcxhxaxsxexExxxpxixrxexdx".suliJoyPalmUnfurled)
                     return
                 }
             }
             guard moorPearlHarborScene == nil else {
-                reefReplyMark("pending", "purchaseInProgress")
+                reefReplyMark("pxexnxdxixnxgx".suliJoyPalmUnfurled, "pxuxrxcxhxaxsxexIxnxPxrxoxgxrxexsxsx".suliJoyPalmUnfurled)
                 return
             }
             let onCoastalTermsRoute = waveHeight
@@ -568,15 +573,15 @@ import WebKit
         }
         guard let reefShelf, reefShelf.amountText else { return }
         switch actionRow {
-        case "logout":
+        case "lxoxgxoxuxtx".suliJoyPalmUnfurled:
             sailToLagoonEntry()
-        case "openBrowser":
-            talkSpace.openReefImagePicker(nextControl?["reefHeadingGlyph"]) { [weak talkSpace] stylistTile in
-                talkSpace?.makeShoreBio(["event": "nativeOpenState", "state": stylistTile ? "success" : "failed", "source": "native"],
+        case "oxpxexnxBxrxoxwxsxexrx".suliJoyPalmUnfurled:
+            talkSpace.openReefImagePicker(nextControl?["rxexexfxHxexaxdxixnxgxGxlxyxpxhx".suliJoyPalmUnfurled]) { [weak talkSpace] stylistTile in
+                talkSpace?.makeShoreBio(["exvxexnxtx".suliJoyPalmUnfurled: "nxaxtxixvxexOxpxexnxSxtxaxtxex".suliJoyPalmUnfurled, "sxtxaxtxex".suliJoyPalmUnfurled: stylistTile ? "sxuxcxcxexsxsx".suliJoyPalmUnfurled : "fxaxixlxexdx".suliJoyPalmUnfurled, "sxoxuxrxcxex".suliJoyPalmUnfurled: "nxaxtxixvxex".suliJoyPalmUnfurled],
                           cellForRowAt: reefClipID)
             }
-        case "linkSuccessMessage":
-            guard let reefCoverURL = IslandArchiveMark.reefTextView(reefPayload["url"] ?? nextControl?["url"] ?? nextControl?["reefHeadingGlyph"]) else { return }
+        case "lxixnxkxSxuxcxcxexsxsxMxexsxsxaxgxex".suliJoyPalmUnfurled:
+            guard let reefCoverURL = IslandArchiveMark.reefTextView(reefPayload["uxrxlx".suliJoyPalmUnfurled] ?? nextControl?["uxrxlx".suliJoyPalmUnfurled] ?? nextControl?["rxexexfxHxexaxdxixnxgxGxlxyxpxhx".suliJoyPalmUnfurled]) else { return }
             if reefCoverURL == (talkSpace.reefCinemaView.url ?? talkSpace.searchSize) {
                 talkSpace.makeShoreBio(reefPayload, cellForRowAt: reefClipID)
                 return

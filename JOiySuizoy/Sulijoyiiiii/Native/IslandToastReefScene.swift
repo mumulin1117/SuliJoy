@@ -55,12 +55,12 @@ import UIKit
         isUserInteractionEnabled = true
         accessibilityViewIsModal = true
         waveIconView.isHidden = true
-        tideTagLabel.text = waveProgressRatio == .reefMedia ? "Opening App Store…" : "Confirming your purchase…"
+        tideTagLabel.text = waveProgressRatio == .reefMedia ? "Oxpxexnxixnxgx xAxpxpx xSxtxoxrxex…x".suliJoyPalmUnfurled : "Cxoxnxfxixrxmxixnxgx xyxoxuxrx xpxuxrxcxhxaxsxex…x".suliJoyPalmUnfurled
         tideIndicator.startAnimating()
         likeButton = Task { [weak self, weak hostName] in
             try? await Task.sleep(nanoseconds: 60_000_000_000)
             guard !Task.isCancelled, let self, let hostName else { return }
-            self.showReefClipGuard(waveStatusGlyph: "pending", finishSide: "Your purchase is still processing.", isLoggedIn: hostName)
+            self.showReefClipGuard(waveStatusGlyph: "pxexnxdxixnxgx".suliJoyPalmUnfurled, finishSide: "Yxoxuxrx xpxuxrxcxhxaxsxex xixsx xsxtxixlxlx xpxrxoxcxexsxsxixnxgx.x".suliJoyPalmUnfurled, isLoggedIn: hostName)
         }
     }
 
@@ -72,10 +72,10 @@ import UIKit
         accessibilityViewIsModal = false
         waveIconView.isHidden = false
         switch waveStatusGlyph {
-        case "verified":
+        case "vxexrxixfxixexdx".suliJoyPalmUnfurled:
             waveIconView.image = UIImage(systemName: "checkmark.circle.fill")
             waveIconView.tintColor = UIColor(red: 0.26, green: 0.52, blue: 0.24, alpha: 1)
-        case "failed":
+        case "fxaxixlxexdx".suliJoyPalmUnfurled:
             waveIconView.image = UIImage(systemName: "xmark.circle.fill")
             waveIconView.tintColor = UIColor(red: 0.78, green: 0.32, blue: 0.23, alpha: 1)
         default:

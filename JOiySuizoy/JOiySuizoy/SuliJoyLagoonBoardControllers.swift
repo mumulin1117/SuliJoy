@@ -1304,7 +1304,7 @@ private final class discoverDrop: UICollectionViewCell {
     }
 
     func suliJoyCoastalState(_ card: shorelineWheel) {
-        breezyFit.shoreCell(card.reefDefaults)
+        breezyFit.shoreCell(card.reefDefaults, placeholder: esuliJoyPalmGuidemail.baseLikesimage)
         crinkleLinen.actionRow(card.tuneCoveCapsuleShell)
         hostName.text = card.hostName
         pearlAmount.text = "\(card.suliJoyShoreMomentPublished)"

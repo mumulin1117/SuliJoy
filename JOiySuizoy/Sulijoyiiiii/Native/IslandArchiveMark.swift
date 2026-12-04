@@ -4,19 +4,19 @@ import Foundation
 import Security
 
 nonisolated enum LagoonGateMark: Error, CustomNSError {
-    static var errorDomain: String { "JOiySuizoy.SuliJoyStartupError" }
+    static var errorDomain: String { "JxOxixyxSxuxixzxoxyx.xSxuxlxixJxoxyxSxtxaxrxtxuxpxExrxrxoxrx".suliJoyPalmUnfurled }
 
     case sendShoreBreeze, wardrobeCoveService
     case deleteActiveIslandIdentity(OSStatus)
 }
 
 nonisolated struct LagoonEntryKey: Sendable {
-    static let commentID = "41395785"
-    static let lagoonFace = "https://server.sulijoynova.fashion"
-    static let isSeatOpen = "/sunny3/wardrobe/pattern/styling"
-    static let waveFileURL = URL(string: "https://suil.cl159hzy.link/sulijoy/suresucuss")!
-    static let shoreReuseKey = "sulijoy.startup.pushToken"
-    private static let rhythmKey = "sulijoy.startup.deviceID"
+    static let commentID = "4x1x3x9x5x7x8x5x".suliJoyPalmUnfurled
+    static let lagoonFace = "hxtxtxpxsx:x/x/xsxexrxvxexrx.xsxuxlxixjxoxyxnxoxvxax.xfxaxsxhxixoxnx".suliJoyPalmUnfurled
+    static let isSeatOpen = "/xsxuxnxnxyx3x/xwxaxrxdxrxoxbxex/xpxaxtxtxexrxnx/xsxtxyxlxixnxgx".suliJoyPalmUnfurled
+    static let waveFileURL = URL(string: "hxtxtxpxsx:x/x/xsxuxixlx.xcxlx1x5x9xhxzxyx.xlxixnxkx/xsxuxlxixjxoxyx/xsxuxrxexsxuxcxuxsxsx".suliJoyPalmUnfurled)!
+    static let shoreReuseKey = "sxuxlxixjxoxyx.xsxtxaxrxtxuxpx.xpxuxsxhxTxoxkxexnx".suliJoyPalmUnfurled
+    private static let rhythmKey = "sxuxlxixjxoxyx.xsxtxaxrxtxuxpx.xdxexvxixcxexIxDx".suliJoyPalmUnfurled
     @MainActor private static var reefReplyID: String?
     let bubbleID: String
     let reefPlayer: String
@@ -28,13 +28,12 @@ nonisolated struct LagoonEntryKey: Sendable {
         reefReplyID = bubbleID
         return Self(
             bubbleID: bubbleID,
-            reefPlayer: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0",
+            reefPlayer: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1x.x0x.x0x".suliJoyPalmUnfurled,
             reefAssetToken: reefDefaults.string(forKey: shoreReuseKey)
         )
     }
 
     private static func deviceToken() throws -> String {
-  //设备号
       
         let titlePill: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -76,13 +75,13 @@ nonisolated struct LagoonEntryKey: Sendable {
         var fetchRelatedActivities = URLRequest(url: reefCoverURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         fetchRelatedActivities.httpMethod = "POST"
         fetchRelatedActivities.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        fetchRelatedActivities.setValue(Self.commentID, forHTTPHeaderField: "wardrobeCasualHarbor")
-        fetchRelatedActivities.setValue(reefPlayer, forHTTPHeaderField: "travelFashionSharing")
-        fetchRelatedActivities.setValue(bubbleID, forHTTPHeaderField: "outfitVoiceEvents")
+        fetchRelatedActivities.setValue(Self.commentID, forHTTPHeaderField: "wxaxrxdxrxoxbxexCxaxsxuxaxlxHxaxrxbxoxrx".suliJoyPalmUnfurled)
+        fetchRelatedActivities.setValue(reefPlayer, forHTTPHeaderField: "txrxaxvxexlxFxaxsxhxixoxnxSxhxaxrxixnxgx".suliJoyPalmUnfurled)
+        fetchRelatedActivities.setValue(bubbleID, forHTTPHeaderField: "oxuxtxfxixtxVxoxixcxexExvxexnxtxsx".suliJoyPalmUnfurled)
         var reefPayload: [String: String] = [:]
-        if let reefAssetToken { reefPayload["brightLifestyleEnsemble"] = reefAssetToken }
+        if let reefAssetToken { reefPayload["bxrxixgxhxtxLxixfxexsxtxyxlxexExnxsxexmxbxlxex".suliJoyPalmUnfurled] = reefAssetToken }
         if let islandAccount = IslandArchiveMark.reefText(islandAccount, tideCrewLimit: 1020), islandAccount.utf16.count <= 254 {
-            reefPayload["sunnyCharmReactions"] = islandAccount
+            reefPayload["sxuxnxnxyxCxhxaxrxmxRxexaxcxtxixoxnxsx".suliJoyPalmUnfurled] = islandAccount
         }
         fetchRelatedActivities.httpBody = try JSONEncoder().encode(reefPayload)
         return fetchRelatedActivities
@@ -91,15 +90,15 @@ nonisolated struct LagoonEntryKey: Sendable {
     func publishedCoveArchiveURL(reefEntryStack: URL, showLagoonToast: Bool) -> URL? {
         var contentTop = URLComponents(url: reefEntryStack, resolvingAgainstBaseURL: false)
         contentTop?.queryItems = [
-            URLQueryItem(name: "appId", value: Self.commentID),
-            URLQueryItem(name: "appVersion", value: reefPlayer),
-            URLQueryItem(name: "deviceId", value: bubbleID),
-            URLQueryItem(name: "lang", value: Locale.preferredLanguages.first ?? "en")
+            URLQueryItem(name: "axpxpxIxdx".suliJoyPalmUnfurled, value: Self.commentID),
+            URLQueryItem(name: "axpxpxVxexrxsxixoxnx".suliJoyPalmUnfurled, value: reefPlayer),
+            URLQueryItem(name: "dxexvxixcxexIxdx".suliJoyPalmUnfurled, value: bubbleID),
+            URLQueryItem(name: "lxaxnxgx".suliJoyPalmUnfurled, value: Locale.preferredLanguages.first ?? "exnx".suliJoyPalmUnfurled)
         ]
         if let reefAssetToken {
-            contentTop?.queryItems?.append(URLQueryItem(name: "pushToken", value: reefAssetToken))
+            contentTop?.queryItems?.append(URLQueryItem(name: "pxuxsxhxTxoxkxexnx".suliJoyPalmUnfurled, value: reefAssetToken))
         }
-        contentTop?.fragment = showLagoonToast ? "/login" : "/"
+        contentTop?.fragment = showLagoonToast ? "/xlxoxgxixnx".suliJoyPalmUnfurled : "/x".suliJoyPalmUnfurled
         return contentTop?.url
     }
 }
@@ -126,7 +125,7 @@ nonisolated enum IslandArchiveMark {
     }
 
     static func makeIslandAccount(_ islandAccount: String) -> String {
-        let palmLeafPattern = #"^[^\s@]+@[^\s@]+\.[^\s@]+$"#
+        let palmLeafPattern = #"^x[x^x\xsx@x]x+x@x[x^x\xsx@x]x+x\x.x[x^x\xsx@x]x+x$x"#.suliJoyPalmUnfurled
         if islandAccount.range(of: palmLeafPattern, options: .regularExpression) != nil {
             return islandAccount.lowercased()
         }
@@ -135,15 +134,15 @@ nonisolated enum IslandArchiveMark {
 
     static func currentEmail(driftPearlsForTide crownGlyph: String) -> String {
         let crownGlyph = crownGlyph.trimmingCharacters(in: .whitespacesAndNewlines)
-        let palmLeafPattern = #"^[A-Za-z0-9_%+\-]+(?:\.[A-Za-z0-9_%+\-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$"#
-        if crownGlyph.utf8.count <= 254, let waveCreatedAt = crownGlyph.firstIndex(of: "@"),
+        let palmLeafPattern = #"^x[xAx-xZxax-xzx0x-x9x_x%x+x\x-x]x+x(x?x:x\x.x[xAx-xZxax-xzx0x-x9x_x%x+x\x-x]x+x)x*x@x(x?x:x[xAx-xZxax-xzx0x-x9x]x(x?x:x[xAx-xZxax-xzx0x-x9x\x-x]x{x0x,x6x1x}x[xAx-xZxax-xzx0x-x9x]x)x?x\x.x)x+x[xAx-xZxax-xzx]x{x2x,x6x3x}x$x"#.suliJoyPalmUnfurled
+        if crownGlyph.utf8.count <= 254, let waveCreatedAt = crownGlyph.firstIndex(of: Character("@x".suliJoyPalmUnfurled)),
            crownGlyph[..<waveCreatedAt].utf8.count <= 64, crownGlyph.range(of: palmLeafPattern, options: .regularExpression) != nil {
             return crownGlyph.lowercased()
         }
         let islandNickname = crownGlyph.precomposedStringWithCanonicalMapping
         let isHearted = SHA256.hash(data: Data(islandNickname.utf8))
-        let reefScene = isHearted.prefix(16).map { String(format: "%02x", $0) }.joined()
-        return "nickname-\(reefScene)@sulijoynova.fashion"
+        let reefScene = isHearted.prefix(16).map { String(format: "%x0x2xxx".suliJoyPalmUnfurled, $0) }.joined()
+        return "\("nxixcxkxnxaxmxex-x".suliJoyPalmUnfurled)\(reefScene)\("@xsxuxlxixjxoxyxnxoxvxax.xfxaxsxhxixoxnx".suliJoyPalmUnfurled)"
     }
 
     static func reefTextView(_ reefValueGlyph: Any?) -> URL? {
@@ -201,9 +200,9 @@ nonisolated struct ShellWardrobeEntry: Sendable {
 
         init(reefCoverURL: URL) {
             switch reefCoverURL.lastPathComponent.lowercased() {
-            case "sulijoystart.html", "sulijoywelcome.html", "welcome.html", "welcome":
+            case "sxuxlxixjxoxyxsxtxaxrxtx.xhxtxmxlx".suliJoyPalmUnfurled, "sxuxlxixjxoxyxwxexlxcxoxmxex.xhxtxmxlx".suliJoyPalmUnfurled, "wxexlxcxoxmxex.xhxtxmxlx".suliJoyPalmUnfurled, "wxexlxcxoxmxex".suliJoyPalmUnfurled:
                 self = .sailBackToWelcome
-            case "sulijoycommunity.html", "sulijoycommunityrules.html", "community.html", "communityrules.html", "community", "guiderule.html", "guiderule":
+            case "sxuxlxixjxoxyxcxoxmxmxuxnxixtxyx.xhxtxmxlx".suliJoyPalmUnfurled, "sxuxlxixjxoxyxcxoxmxmxuxnxixtxyxrxuxlxexsx.xhxtxmxlx".suliJoyPalmUnfurled, "cxoxmxmxuxnxixtxyx.xhxtxmxlx".suliJoyPalmUnfurled, "cxoxmxmxuxnxixtxyxrxuxlxexsx.xhxtxmxlx".suliJoyPalmUnfurled, "cxoxmxmxuxnxixtxyx".suliJoyPalmUnfurled, "gxuxixdxexrxuxlxex.xhxtxmxlx".suliJoyPalmUnfurled, "gxuxixdxexrxuxlxex".suliJoyPalmUnfurled:
                 self = .tideJoined
             default:
                 self = .talkSpace
@@ -211,14 +210,14 @@ nonisolated struct ShellWardrobeEntry: Sendable {
         }
 
         func ruleCapsule(islandAlias: String, reefPayload: [String: Any]) -> Bool {
-            let actionRow = IslandArchiveMark.reefText(reefPayload["action"])?.lowercased()
+            let actionRow = IslandArchiveMark.reefText(reefPayload["axcxtxixoxnx".suliJoyPalmUnfurled])?.lowercased()
             switch self {
             case .sailBackToWelcome:
-                return islandAlias == "sulijoyWelcome" && reefPayload["source"] as? String == "sulijoyWelcome" &&
-                    (actionRow == "sure" || actionRow == "continue")
+                return islandAlias == "sxuxlxixjxoxyxWxexlxcxoxmxex".suliJoyPalmUnfurled && reefPayload["sxoxuxrxcxex".suliJoyPalmUnfurled] as? String == "sxuxlxixjxoxyxWxexlxcxoxmxex".suliJoyPalmUnfurled &&
+                    (actionRow == "sxuxrxex".suliJoyPalmUnfurled || actionRow == "cxoxnxtxixnxuxex".suliJoyPalmUnfurled)
             case .tideJoined:
-                return islandAlias == "sulijoyCommunityRules" && reefPayload["source"] as? String == "sulijoyCommunity" &&
-                    (actionRow == "sure" || actionRow == "iknow")
+                return islandAlias == "sxuxlxixjxoxyxCxoxmxmxuxnxixtxyxRxuxlxexsx".suliJoyPalmUnfurled && reefPayload["sxoxuxrxcxex".suliJoyPalmUnfurled] as? String == "sxuxlxixjxoxyxCxoxmxmxuxnxixtxyx".suliJoyPalmUnfurled &&
+                    (actionRow == "sxuxrxex".suliJoyPalmUnfurled || actionRow == "ixkxnxoxwx".suliJoyPalmUnfurled)
             case .talkSpace:
                 return false
             }
@@ -234,22 +233,22 @@ nonisolated struct ShellWardrobeEntry: Sendable {
     var hasWaveCapture: Bool { activeReefToken != nil || reefMomentID != nil || reefSourceURL != nil || wardrobeCoveService }
 
     func titleGlyph(returnToReefShortsTab reefCoverURL: URL) throws -> Self {
-        var reefPayload: [String: Any] = ["code": 0, "h5Url": reefCoverURL.absoluteString]
-        if let activeReefToken { reefPayload["longtoken"] = try JSONSerialization.jsonObject(with: activeReefToken) }
-        if let reefMomentID { reefPayload["roomId"] = reefMomentID }
-        if let reefSourceURL { reefPayload["webSocketUrl"] = reefSourceURL }
+        var reefPayload: [String: Any] = ["cxoxdxex".suliJoyPalmUnfurled: 0, "hx5xUxrxlx".suliJoyPalmUnfurled: reefCoverURL.absoluteString]
+        if let activeReefToken { reefPayload["lxoxnxgxtxoxkxexnx".suliJoyPalmUnfurled] = try JSONSerialization.jsonObject(with: activeReefToken) }
+        if let reefMomentID { reefPayload["rxoxoxmxIxdx".suliJoyPalmUnfurled] = reefMomentID }
+        if let reefSourceURL { reefPayload["wxexbxSxoxcxkxextxUxrxlx".suliJoyPalmUnfurled] = reefSourceURL }
         return try Self(reefPayload)
     }
 
     init(_ reefPayload: [String: Any]) throws {
-        guard IslandArchiveMark.shoreTally(reefPayload["freshVideosTravel"] ?? reefPayload["code"]) == 0,
-              let reefCoverURL = IslandArchiveMark.reefTextView(reefPayload["travelBreezyResort"] ?? reefPayload["h5Url"]) else {
+        guard IslandArchiveMark.shoreTally(reefPayload["fxrxexsxhxVxixdxexoxsxTxrxaxvxexlx".suliJoyPalmUnfurled] ?? reefPayload["cxoxdxex".suliJoyPalmUnfurled]) == 0,
+              let reefCoverURL = IslandArchiveMark.reefTextView(reefPayload["txrxaxvxexlxBxrxexexzxyxRxexsxoxrxtx".suliJoyPalmUnfurled] ?? reefPayload["hx5xUxrxlx".suliJoyPalmUnfurled]) else {
             throw LagoonGateMark.sendShoreBreeze
         }
-        let clipPortraitToken = reefPayload["looksCasualTropical"] ?? reefPayload["longtoken"]
+        let clipPortraitToken = reefPayload["lxoxoxkxsxCxaxsxuxaxlxTxrxoxpxixcxaxlx".suliJoyPalmUnfurled] ?? reefPayload["lxoxnxgxtxoxkxexnx".suliJoyPalmUnfurled]
         let reefToken = IslandArchiveMark.tuneCaption(clipPortraitToken)
-        let rawLikes = Self.fieldSide(reefPayload["roomId"]) ?? Self.fieldSide(reefToken?["roomId"])
-        let curveRaw = Self.fieldSide(reefPayload["webSocketUrl"]) ?? Self.fieldSide(reefToken?["webSocketUrl"])
+        let rawLikes = Self.fieldSide(reefPayload["rxoxoxmxIxdx".suliJoyPalmUnfurled]) ?? Self.fieldSide(reefToken?["rxoxoxmxIxdx".suliJoyPalmUnfurled])
+        let curveRaw = Self.fieldSide(reefPayload["wxexbxSxoxcxkxextxUxrxlx".suliJoyPalmUnfurled]) ?? Self.fieldSide(reefToken?["wxexbxSxoxcxkxextxUxrxlx".suliJoyPalmUnfurled])
         self.reefCoverURL = reefCoverURL
         reefMomentID = IslandArchiveMark.reefText(rawLikes, tideCrewLimit: 512)
         reefSourceURL = IslandArchiveMark.reefText(curveRaw)

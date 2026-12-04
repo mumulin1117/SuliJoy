@@ -707,6 +707,7 @@ final class SuliJoyShoortController: SuliJoyTropicCanvasController, UITableViewD
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let reefCell = tableView.dequeueReusableCell(withIdentifier: "sxuxlxixJxoxyxCxoxaxsxtxaxlxDxixaxrxyx".suliJoyPalmUnfurled, for: indexPath) as! suliJoyCoastalDiary
+        reefCell.reefConsentJoinNote = true
         let shoreMoment = shoreMoments[indexPath.row]
         reefCell.configure(
             with: shoreMoment,
@@ -906,6 +907,14 @@ final class SuliJoyShoortController: SuliJoyTropicCanvasController, UITableViewD
 final class SuliJoyFeedFollowBadgeButton: UIButton {
     private let suliJoyCoastalStyle = CAGradientLayer()
 
+    var pearlInset = false {
+        didSet {
+            guard oldValue != pearlInset else { return }
+            titleLabel?.font = UIFont.systemFont(ofSize: pearlInset ? 14 : 22, weight: .semibold)
+            setNeedsLayout()
+        }
+    }
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         layer.insertSublayer(suliJoyCoastalStyle, at: 0)
@@ -931,7 +940,9 @@ final class SuliJoyFeedFollowBadgeButton: UIButton {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        suliJoyCoastalStyle.frame = bounds
+        let reefBounds = bounds.insetBy(dx: 0, dy: pearlInset ? 4 : 0)
+        suliJoyCoastalStyle.frame = reefBounds
+        suliJoyCoastalStyle.cornerRadius = reefBounds.height / 2
         suliJoyCoastalStyle.startPoint = CGPoint(x: 0, y: 0.5)
         suliJoyCoastalStyle.endPoint = CGPoint(x: 1, y: 0.5)
         layer.cornerRadius = bounds.height / 2
@@ -1085,6 +1096,7 @@ final class suliJoyCoastalDiary: UITableViewCell {
         static let publishSide: CGFloat = 18
     }
 
+    var reefConsentJoinNote = false
     var onHeartTap: (() -> Void)?
     var onReplyTap: (() -> Void)?
     var onWaveTap: (() -> Void)?
@@ -1099,6 +1111,8 @@ final class suliJoyCoastalDiary: UITableViewCell {
     private let tideAgoGlyph = UILabel()
     private let harborMoreControl = UIButton(type: .system)
     private let mediaStack = UIStackView()
+    private lazy var reefHeight = mediaStack.heightAnchor.constraint(equalTo: mediaStack.widthAnchor, multiplier: ShoreMomentCellMetric.mediaRatio)
+    private lazy var heroHeight = mediaStack.heightAnchor.constraint(equalTo: mediaStack.widthAnchor, multiplier: ShoreMomentCellMetric.mediaRatio * 2)
     private let wavePanelControl = UIButton(type: .system)
     private let wavePlayIsland = UIView()
     private let wavePlayGlyph = UIImageView()
@@ -1262,7 +1276,7 @@ final class suliJoyCoastalDiary: UITableViewCell {
             mediaStack.topAnchor.constraint(equalTo: stylistPortrait.bottomAnchor, constant: 16),
             mediaStack.leadingAnchor.constraint(equalTo: reefCard.leadingAnchor, constant: 24),
             mediaStack.trailingAnchor.constraint(equalTo: reefCard.trailingAnchor, constant: -24),
-            mediaStack.heightAnchor.constraint(equalTo: mediaStack.widthAnchor, multiplier: ShoreMomentCellMetric.mediaRatio),
+            reefHeight,
             wavePanelControl.topAnchor.constraint(equalTo: mediaStack.bottomAnchor, constant: 14),
             wavePanelControl.leadingAnchor.constraint(equalTo: mediaStack.leadingAnchor),
             wavePanelControl.trailingAnchor.constraint(equalTo: mediaStack.trailingAnchor),
@@ -1320,11 +1334,16 @@ final class suliJoyCoastalDiary: UITableViewCell {
 
     func configure(with moment: SuliJoyReefMoment, isFollowing: Bool) {
         stylistPortrait.actionRow(moment.islandStylistAvatarAssetName)
+        followBadge.pearlInset = reefConsentJoinNote
         followBadge.suliJoyCoastalCapsule(isFollowing: isFollowing)
         followBadge.isEnabled = true
         followBadge.alpha = 1
         stylistNameGlyph.text = moment.islandStylistName
-        tideAgoGlyph.text = "\(moment.islandStylistMark)\(" x·x x".suliJoyPalmUnfurled)\(moment.tideAgoText)"
+        if reefConsentJoinNote {
+            tideAgoGlyph.text = moment.tideAgoText
+        } else {
+            tideAgoGlyph.text = "\(moment.islandStylistMark)\(" x·x x".suliJoyPalmUnfurled)\(moment.tideAgoText)"
+        }
         bodyLabel.text = moment.islandCaptionText
         renderWaveState(moment.waveNote)
         renderShoreReactions(moment)
@@ -1350,6 +1369,11 @@ final class suliJoyCoastalDiary: UITableViewCell {
     private func renderShoreMediaTiles(_ mediaItems: [SuliJoyReefMedia]) {
         mediaStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
         let shownMedia = mediaItems.prefix(3)
+        let isChosen = reefConsentJoinNote && (1...2).contains(shownMedia.count)
+        if isChosen != heroHeight.isActive {
+            NSLayoutConstraint.deactivate([reefHeight, heroHeight])
+            (isChosen ? heroHeight : reefHeight).isActive = true
+        }
         mediaStack.isHidden = shownMedia.isEmpty
         for reefMedia in shownMedia {
             let reefSnapshotView = UIImageView()

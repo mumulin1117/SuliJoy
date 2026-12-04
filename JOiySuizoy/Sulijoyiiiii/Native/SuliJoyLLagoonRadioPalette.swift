@@ -14,17 +14,17 @@ nonisolated struct LagoonRadioPalette: Sendable {
             return nil
         }
 
-        let seatAvatarToken = IslandArchiveMark.reefText(activeReefToken["token"] ?? activeReefToken["accessToken"], tideCrewLimit: 16_384)
-        let waveSeconds = seatAvatarToken == nil && (activeReefToken["keyName"] != nil || activeReefToken["mac"] != nil)
+        let seatAvatarToken = IslandArchiveMark.reefText(activeReefToken["txoxkxexnx".suliJoyPalmUnfurled] ?? activeReefToken["axcxcxexsxsxTxoxkxexnx".suliJoyPalmUnfurled], tideCrewLimit: 16_384)
+        let waveSeconds = seatAvatarToken == nil && (activeReefToken["kxexyxNxaxmxex".suliJoyPalmUnfurled] != nil || activeReefToken["mxaxcx".suliJoyPalmUnfurled] != nil)
         if waveSeconds {
-            guard let shorelineTideKey = IslandArchiveMark.reefText(activeReefToken["keyName"], tideCrewLimit: 256),
-                  shorelineTideKey.range(of: #"^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$"#, options: .regularExpression) != nil,
-                  IslandArchiveMark.reefText(activeReefToken["nonce"]) != nil, IslandArchiveMark.reefText(activeReefToken["mac"]) != nil,
-                  let reefCursor = assetSnapshot(activeReefToken["timestamp"]), reefCursor > 0 else {
+            guard let shorelineTideKey = IslandArchiveMark.reefText(activeReefToken["kxexyxNxaxmxex".suliJoyPalmUnfurled], tideCrewLimit: 256),
+                  shorelineTideKey.range(of: #"^x[xAx-xZxax-xzx0x-x9x_x-x]x+x\x.x[xAx-xZxax-xzx0x-x9x_x-x]x+x$x"#.suliJoyPalmUnfurled, options: .regularExpression) != nil,
+                  IslandArchiveMark.reefText(activeReefToken["nxoxnxcxex".suliJoyPalmUnfurled]) != nil, IslandArchiveMark.reefText(activeReefToken["mxaxcx".suliJoyPalmUnfurled]) != nil,
+                  let reefCursor = assetSnapshot(activeReefToken["txixmxexsxtxaxmxpx".suliJoyPalmUnfurled]), reefCursor > 0 else {
                 throw LagoonGateMark.wardrobeCoveService
             }
-            let resortStack: Set<String> = ["keyName", "nonce", "mac", "timestamp", "ttl", "capability", "clientId"]
-            let reefCoverURL = URL(string: "https://main.realtime.ably.net/keys/\(shorelineTideKey)/requestToken")!
+            let resortStack: Set<String> = ["kxexyxNxaxmxex".suliJoyPalmUnfurled, "nxoxnxcxex".suliJoyPalmUnfurled, "mxaxcx".suliJoyPalmUnfurled, "txixmxexsxtxaxmxpx".suliJoyPalmUnfurled, "txtxlx".suliJoyPalmUnfurled, "cxaxpxaxbxixlxixtxyx".suliJoyPalmUnfurled, "cxlxixexnxtxIxdx".suliJoyPalmUnfurled]
+            let reefCoverURL = URL(string: "\("hxtxtxpxsx:x/x/xmxaxixnx.xrxexaxlxtxixmxex.xaxbxlxyx.xnxextx/xkxexyxsx/x".suliJoyPalmUnfurled)\(shorelineTideKey)\("/xrxexqxuxexsxtxTxoxkxexnx".suliJoyPalmUnfurled)")!
             var fetchRelatedActivities = URLRequest(url: reefCoverURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
             fetchRelatedActivities.httpMethod = "POST"
             fetchRelatedActivities.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -38,16 +38,16 @@ nonisolated struct LagoonRadioPalette: Sendable {
             activeReefToken = crownSide
         }
 
-        guard let usableWidth = IslandArchiveMark.reefText(activeReefToken["token"] ?? activeReefToken["accessToken"], tideCrewLimit: 16_384),
-              let oneShoulder = IslandArchiveMark.tuneCaption(activeReefToken["capability"]) as? [String: [String]],
+        guard let usableWidth = IslandArchiveMark.reefText(activeReefToken["txoxkxexnx".suliJoyPalmUnfurled] ?? activeReefToken["axcxcxexsxsxTxoxkxexnx".suliJoyPalmUnfurled], tideCrewLimit: 16_384),
+              let oneShoulder = IslandArchiveMark.tuneCaption(activeReefToken["cxaxpxaxbxixlxixtxyx".suliJoyPalmUnfurled]) as? [String: [String]],
               !oneShoulder.isEmpty else {
             if waveSeconds || reefDestination.reefMomentID != nil || reefDestination.reefSourceURL != nil {
                 throw LagoonGateMark.wardrobeCoveService
             }
             return nil
         }
-        let shoreScene = assetSnapshot(activeReefToken["expires"]).map { Date(timeIntervalSince1970: Double($0) / 1000) }
-        if waveSeconds || activeReefToken["expires"] != nil {
+        let shoreScene = assetSnapshot(activeReefToken["exxxpxixrxexsx".suliJoyPalmUnfurled]).map { Date(timeIntervalSince1970: Double($0) / 1000) }
+        if waveSeconds || activeReefToken["exxxpxixrxexsx".suliJoyPalmUnfurled] != nil {
             guard let shoreScene, shoreScene > Date() else { throw LagoonGateMark.wardrobeCoveService }
         }
         let reefShelf: String
@@ -61,20 +61,20 @@ nonisolated struct LagoonRadioPalette: Sendable {
             guard shoreScene != nil, tideCandidates.count == 1, let waveOnlyRhythmView = tideCandidates.keys.first else { return nil }
             reefShelf = waveOnlyRhythmView
         }
-        var inputHeight = URLComponents(string: reefDestination.reefSourceURL ?? "wss://main.realtime.ably.net/")
+        var inputHeight = URLComponents(string: reefDestination.reefSourceURL ?? "wxsxsx:x/x/xmxaxixnx.xrxexaxlxtxixmxex.xaxbxlxyx.xnxextx/x".suliJoyPalmUnfurled)
         guard inputHeight?.scheme?.lowercased() == "wss", let hostName = inputHeight?.host?.lowercased(),
-              ["realtime.ably.net", "realtime.ably.io", "realtime.ably.com"].contains(where: {
-                  hostName == $0 || hostName.hasSuffix("." + $0)
+              ["rxexaxlxtxixmxex.xaxbxlxyx.xnxextx".suliJoyPalmUnfurled, "rxexaxlxtxixmxex.xaxbxlxyx.xixox".suliJoyPalmUnfurled, "rxexaxlxtxixmxex.xaxbxlxyx.xcxoxmx".suliJoyPalmUnfurled].contains(where: {
+                  hostName == $0 || hostName.hasSuffix(".x".suliJoyPalmUnfurled + $0)
               }), inputHeight?.user == nil, inputHeight?.password == nil, inputHeight?.fragment == nil,
               inputHeight?.port == nil || inputHeight?.port == 443 else {
             throw LagoonGateMark.wardrobeCoveService
         }
-        let harborFlag = ["key", "accesstoken", "format", "v", "resume", "recover"]
+        let harborFlag = ["kxexyx".suliJoyPalmUnfurled, "axcxcxexsxsxtxoxkxexnx".suliJoyPalmUnfurled, "fxoxrxmxaxtx".suliJoyPalmUnfurled, "vx".suliJoyPalmUnfurled, "rxexsxuxmxex".suliJoyPalmUnfurled, "rxexcxoxvxexrx".suliJoyPalmUnfurled]
         let formRadius = (inputHeight?.queryItems ?? []).filter { !harborFlag.contains($0.name.lowercased()) }
         inputHeight?.queryItems = formRadius + [
-            URLQueryItem(name: "accessToken", value: usableWidth),
-            URLQueryItem(name: "format", value: "json"),
-            URLQueryItem(name: "v", value: "2")
+            URLQueryItem(name: "axcxcxexsxsxTxoxkxexnx".suliJoyPalmUnfurled, value: usableWidth),
+            URLQueryItem(name: "fxoxrxmxaxtx".suliJoyPalmUnfurled, value: "jxsxoxnx".suliJoyPalmUnfurled),
+            URLQueryItem(name: "vx".suliJoyPalmUnfurled, value: "2x".suliJoyPalmUnfurled)
         ]
         guard let searchSize = inputHeight?.url else { throw LagoonGateMark.wardrobeCoveService }
         return Self(reefShelf: reefShelf, searchSize: searchSize, tideShelf: shoreScene)
@@ -86,20 +86,20 @@ nonisolated struct LagoonRadioPalette: Sendable {
     }
 
     private static func sandyNeutral(_ reefShelf: String) -> Bool {
-        IslandArchiveMark.reefText(reefShelf, tideCrewLimit: 512) == reefShelf && !reefShelf.contains("*") && !reefShelf.hasPrefix("[")
+        IslandArchiveMark.reefText(reefShelf, tideCrewLimit: 512) == reefShelf && !reefShelf.contains("*x".suliJoyPalmUnfurled) && !reefShelf.hasPrefix("[x".suliJoyPalmUnfurled)
     }
 
     private static func canSendShoreMoment(_ waveTicker: [String]) -> Bool {
-        waveTicker.contains("subscribe") || waveTicker.contains("*")
+        waveTicker.contains("sxuxbxsxcxrxixbxex".suliJoyPalmUnfurled) || waveTicker.contains("*x".suliJoyPalmUnfurled)
     }
 
     private static func lagoonKey(_ reefShelf: String, isAnimated: String, waveTicker: [String]) -> Bool {
         guard canSendShoreMoment(waveTicker) else { return false }
-        if isAnimated == "*" || isAnimated == "[*]*" { return true }
-        let reefOffset = isAnimated.split(separator: ":", omittingEmptySubsequences: false)
-        let sectionGap = reefShelf.split(separator: ":", omittingEmptySubsequences: false)
-        guard let harborScene = reefOffset.last, harborScene == "*" ? sectionGap.count >= reefOffset.count : reefOffset.count == sectionGap.count else { return false }
-        return zip(reefOffset, sectionGap).allSatisfy { $0 == "*" || $0 == $1 }
+        if isAnimated == "*x".suliJoyPalmUnfurled || isAnimated == "[x*x]x*x".suliJoyPalmUnfurled { return true }
+        let reefOffset = isAnimated.split(separator: Character(":x".suliJoyPalmUnfurled), omittingEmptySubsequences: false)
+        let sectionGap = reefShelf.split(separator: Character(":x".suliJoyPalmUnfurled), omittingEmptySubsequences: false)
+        guard let harborScene = reefOffset.last, harborScene == "*x".suliJoyPalmUnfurled ? sectionGap.count >= reefOffset.count : reefOffset.count == sectionGap.count else { return false }
+        return zip(reefOffset, sectionGap).allSatisfy { $0 == "*x".suliJoyPalmUnfurled || $0 == $1 }
     }
 }
 
@@ -215,35 +215,35 @@ nonisolated struct LagoonRadioPalette: Sendable {
             @unknown default: continue
             }
             guard let reefCGFrame = try? JSONSerialization.jsonObject(with: nextControl) as? [String: Any],
-                  let actionRow = IslandArchiveMark.shoreTally(reefCGFrame["action"]) else { continue }
-            let reefPosterFrame = reefCGFrame["channel"] as? String
+                  let actionRow = IslandArchiveMark.shoreTally(reefCGFrame["axcxtxixoxnx".suliJoyPalmUnfurled]) else { continue }
+            let reefPosterFrame = reefCGFrame["cxhxaxnxnxexlx".suliJoyPalmUnfurled] as? String
             switch actionRow {
             case 4 where !reefPrompt:
                 reefPrompt = true
-                let heroHeight = try JSONSerialization.data(withJSONObject: ["action": 10, "channel": reefShelf])
+                let heroHeight = try JSONSerialization.data(withJSONObject: ["axcxtxixoxnx".suliJoyPalmUnfurled: 10, "cxhxaxnxnxexlx".suliJoyPalmUnfurled: reefShelf])
                 try await seatCursor.send(.string(String(decoding: heroHeight, as: UTF8.self)))
             case 11 where reefPrompt && !amountText && reefPosterFrame == reefShelf:
                 toastScene.cancel()
                 setEULATideConsent(true)
                 onReefComplete()
             case 15 where amountText && reefPosterFrame == reefShelf:
-                let tideSecret = reefCGFrame["messages"] as? [[String: Any]] ?? []
+                let tideSecret = reefCGFrame["mxexsxsxaxgxexsx".suliJoyPalmUnfurled] as? [[String: Any]] ?? []
                 for (reefMomentIndex, finishSide) in tideSecret.enumerated() {
-                    let momentID = IslandArchiveMark.reefText(finishSide["id"]) ??
-                        IslandArchiveMark.reefText(reefCGFrame["id"]).map { "\($0):\(reefMomentIndex)" }
+                    let momentID = IslandArchiveMark.reefText(finishSide["ixdx".suliJoyPalmUnfurled]) ??
+                        IslandArchiveMark.reefText(reefCGFrame["ixdx".suliJoyPalmUnfurled]).map { "\($0)\(":x".suliJoyPalmUnfurled)\(reefMomentIndex)" }
                     if let momentID, palmThread.contains(momentID) { continue }
                     guard let pearlVault = Self.decodeLagoonSession(finishSide) else {
                         continue
                     }
                     if let momentID { palmThread = Array((palmThread + [momentID]).suffix(256)) }
-                    let reefCursor = LagoonRadioPalette.assetSnapshot(finishSide["timestamp"] ?? reefCGFrame["timestamp"])
+                    let reefCursor = LagoonRadioPalette.assetSnapshot(finishSide["txixmxexsxtxaxmxpx".suliJoyPalmUnfurled] ?? reefCGFrame["txixmxexsxtxaxmxpx".suliJoyPalmUnfurled])
                     onReplyTap(pearlVault, reefCursor)
                     guard self.waveHeight == waveHeight else { return }
                 }
             case 5, 6, 8, 9, 13:
                 if actionRow == 13, let reefPosterFrame, reefPosterFrame != reefShelf { continue }
-                if let pearlNeed = reefCGFrame["error"] as? [String: Any],
-                   let referenceID = IslandArchiveMark.shoreTally(pearlNeed["code"]), (40140..<40150).contains(referenceID) {
+                if let pearlNeed = reefCGFrame["exrxrxoxrx".suliJoyPalmUnfurled] as? [String: Any],
+                   let referenceID = IslandArchiveMark.shoreTally(pearlNeed["cxoxdxex".suliJoyPalmUnfurled]), (40140..<40150).contains(referenceID) {
                     breezeSeersuckerPleat = true
                 }
                 throw LagoonGateMark.wardrobeCoveService
@@ -260,15 +260,15 @@ nonisolated struct LagoonRadioPalette: Sendable {
     }
 
     private static func decodeLagoonSession(_ finishSide: [String: Any]) -> [String: Any]? {
-        var reefValueGlyph: Any? = finishSide["data"]
-        for onHeartTap in (finishSide["encoding"] as? String ?? "").split(separator: "/").reversed() {
+        var reefValueGlyph: Any? = finishSide["dxaxtxax".suliJoyPalmUnfurled]
+        for onHeartTap in (finishSide["exnxcxoxdxixnxgx".suliJoyPalmUnfurled] as? String ?? "").split(separator: Character("/x".suliJoyPalmUnfurled)).reversed() {
             switch onHeartTap {
-            case "base64":
+            case Substring("bxaxsxex6x4x".suliJoyPalmUnfurled):
                 guard let reefText = reefValueGlyph as? String, let nextControl = Data(base64Encoded: reefText) else { return nil }
                 reefValueGlyph = String(data: nextControl, encoding: .utf8)
-            case "json":
+            case Substring("jxsxoxnx".suliJoyPalmUnfurled):
                 reefValueGlyph = IslandArchiveMark.tuneCaption(reefValueGlyph)
-            case "utf-8":
+            case Substring("uxtxfx-x8x".suliJoyPalmUnfurled):
                 break
             default:
                 return nil

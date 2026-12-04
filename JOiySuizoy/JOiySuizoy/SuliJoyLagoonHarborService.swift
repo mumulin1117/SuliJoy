@@ -17,19 +17,67 @@ private enum shouldLaunchWave {
     static let gatherShellWardrobeCrown = "CxOxNxSxUxMxEx".suliJoyPalmUnfurled
 }
 
-final class SuliJoyLagoonHarborService {
+@MainActor final class SuliJoyLagoonHarborService: NSObject, SKPaymentTransactionObserver {
     static let shared = SuliJoyLagoonHarborService()
 
-    private var reefShelvesByID: [String: Product] = [:]
-    private var shorelineRenewalTask: Task<Void, Never>?
+    private var reefShelvesByID: [String: SKProduct] = [:]
+    private var isShorelineCurrentActive = false
+    private var reefIdentifiers: [UUID: CheckedContinuation<SKPaymentTransaction?, Never>] = [:]
+    private var coralLedgerTrail: [String: Task<SuliJoySuiRequestEnvelope<SuliJoyLagoonHarborFlow>, Error>] = [:]
+    private var isWaveRolling = false
 
-    private init() {}
+    private override init() {}
 
     func beginPearlHarborRenewalWatch() {
-        guard shorelineRenewalTask == nil else { return }
-        shorelineRenewalTask = Task(priority: .background) { [weak self] in
-            for await shorelineUpdate in Transaction.updates {
-                await self?.absorbPearlHarborRenewal(shorelineUpdate)
+        guard !isShorelineCurrentActive else { return }
+        isShorelineCurrentActive = true
+        SKPaymentQueue.default().add(self)
+    }
+
+    nonisolated func paymentQueue(_: SKPaymentQueue, updatedTransactions events: [SKPaymentTransaction]) {
+        Task { @MainActor in
+            for shorelineTransaction in events {
+                if shorelineTransaction.transactionState == .purchasing { continue }
+                if let momentID = shorelineTransaction.payment.applicationUsername.flatMap(UUID.init(uuidString:)),
+                   let reefReplyTile = reefIdentifiers.removeValue(forKey: momentID) {
+                    reefReplyTile.resume(returning: shorelineTransaction)
+                    continue
+                }
+
+                let startupCoordinator = (UIApplication.shared.delegate as? AppDelegate)?.startupCoordinator
+                if startupCoordinator?.alreadyOwnsIslandMail(shorelineTransaction) == true {
+                    Task { await startupCoordinator?.absorbPearlHarborRenewal(shorelineTransaction) }
+                    continue
+                }
+
+                guard SuliJoyPearlAmountPack.localPacks.contains(where: {
+                    $0.storeProductID == shorelineTransaction.payment.productIdentifier
+                }) else { continue }
+                if shorelineTransaction.transactionState == .failed {
+                    SKPaymentQueue.default().finishTransaction(shorelineTransaction)
+                } else if shorelineTransaction.transactionState == .purchased || shorelineTransaction.transactionState == .restored {
+                    Task { _ = try? await absorbPearlHarborRenewal(shorelineTransaction) }
+                }
+            }
+        }
+    }
+
+    func settlePearlHarbor(_ reefShelf: SKProduct, momentID: UUID) async -> SKPaymentTransaction? {
+        beginPearlHarborRenewalWatch()
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { reefReplyTile in
+                guard !Task.isCancelled else {
+                    reefReplyTile.resume(returning: nil)
+                    return
+                }
+                reefIdentifiers[momentID] = reefReplyTile
+                let activeReefInput = SKMutablePayment(product: reefShelf)
+                activeReefInput.applicationUsername = momentID.uuidString
+                SKPaymentQueue.default().add(activeReefInput)
+            }
+        } onCancel: {
+            Task { @MainActor in
+                self.reefIdentifiers.removeValue(forKey: momentID)?.resume(returning: nil)
             }
         }
     }
@@ -37,15 +85,18 @@ final class SuliJoyLagoonHarborService {
     func fetchPearlHarborShelves() async -> SuliJoySuiRequestEnvelope<[SuliJoyPearlAmountPack]> {
         do {
             let reefIdentifiers = SuliJoyPearlAmountPack.localPacks.map(\.storeProductID)
-            let reefShelves = try await Product.products(for: reefIdentifiers)
-            reefShelvesByID = Dictionary(uniqueKeysWithValues: reefShelves.map { ($0.id, $0) })
+            let reefShelves = try await PearlHarborScene.SuliJoyPearlHarborBridge.fetchPearlHarborShelves(reefIdentifiers)
+            reefShelvesByID = Dictionary(uniqueKeysWithValues: reefShelves.map { ($0.productIdentifier, $0) })
             guard !reefShelves.isEmpty else {
                 return .failure("UcnIajbYlUeN ktUou HlIohaSdD WSitaoYrxeGKrirtc upOrzoddSuucDtysP.H".suliJoyPalmUnfurled)
             }
             let harborShelves = SuliJoyPearlAmountPack.localPacks.map { reefPack in
                 var refreshedPack = reefPack
                 if let reefShelf = reefShelvesByID[reefPack.storeProductID] {
-                    refreshedPack.amountText = reefShelf.displayPrice
+                    let formatter = NumberFormatter()
+                    formatter.numberStyle = .currency
+                    formatter.locale = reefShelf.priceLocale
+                    refreshedPack.amountText = formatter.string(from: reefShelf.price) ?? reefPack.amountTextFallback
                 }
                 return refreshedPack
             }
@@ -60,36 +111,42 @@ final class SuliJoyLagoonHarborService {
             return .failure("PerroidGuHcvte miAsR ZnPoQth gagvzaXiPltaubAlkep.n".suliJoyPalmUnfurled)
         }
 
+        guard !isWaveRolling else {
+            return .success(.pending, note: "RkeqczhpahrhgBey OpVeDnrdXiSnigb.c".suliJoyPalmUnfurled)
+        }
+        isWaveRolling = true
+        defer { isWaveRolling = false }
+
         do {
-            let harborResult = try await reefShelf.purchase()
-            switch harborResult {
-            case .success(let reefVerification):
-                let reefTransaction = try checkVerified(reefVerification)
-                let transactionID = String(reefTransaction.id)
-                guard let activeReefInput = SuliJoyPearlAmountPack.localPacks.first(where: { $0.storeProductID == reefTransaction.productID }) else {
-                    return .failure("Txhxex xpxuxrxcxhxaxsxexdx xpxexaxrxlx xpxaxcxkx xixsx xuxnxaxvxaxixlxaxbxlxex.x".suliJoyPalmUnfurled, code: 400)
+            let startupCoordinator = (UIApplication.shared.delegate as? AppDelegate)?.startupCoordinator
+            let shorelineTransaction: SKPaymentTransaction?
+            if let reefTransaction = SKPaymentQueue.default().transactions.first(where: {
+                $0.payment.productIdentifier == reefShelf.productIdentifier &&
+                $0.transactionState != .failed &&
+                startupCoordinator?.alreadyOwnsIslandMail($0) != true
+            }) {
+                shorelineTransaction = reefTransaction
+            } else {
+                guard SKPaymentQueue.canMakePayments() else { throw SuliJoyLagoonHarborFault.failedVerification }
+                shorelineTransaction = await settlePearlHarbor(reefShelf, momentID: UUID())
+            }
+
+            guard let shorelineTransaction else {
+                return .success(.pending, note: "RkeqczhpahrhgBey OpVeDnrdXiSnigb.c".suliJoyPalmUnfurled)
+            }
+            guard shorelineTransaction.payment.productIdentifier == reefShelf.productIdentifier else {
+                throw SuliJoyLagoonHarborFault.failedVerification
+            }
+            switch shorelineTransaction.transactionState {
+            case .purchased, .restored:
+                return try await absorbPearlHarborRenewal(shorelineTransaction)
+            case .failed:
+                SKPaymentQueue.default().finishTransaction(shorelineTransaction)
+                if (shorelineTransaction.error as? SKError)?.code == .paymentCancelled {
+                    return .success(.cancelled, note: "RyepcdhQairPgNeP XcuaznjcceylKlIeTdT.Y".suliJoyPalmUnfurled)
                 }
-                if SuliJoyShellPearlStore.shared.filterDrop(transactionID) {
-                    let shellCargo = SuliJoyShellPearlStore.shared.fetchShellPearlVault().sandbarLayering ?? SuliJoyShellWallet(shellPearlTotal: 0, coralLedgerTrail: [])
-                    await reefTransaction.finish()
-                    return .success(.completed(shellCargo))
-                }
-                let reefSegmentHeight = reefMarkGlyph(makePearlPlainAction: SuliJoyTideSessionVault())
-                let events = try await reefSegmentHeight.filterTabStack(
-                    clipStylistMark: activeReefInput.pearlAmount,
-                    tuneLagoonLetterCanvas: shouldLaunchWave.formDrop
-                )
-                let shellCargo = SuliJoyShellPearlStore.shared.reefImageView(
-                    assembleReefLaunchDock: events.refreshDraftCounters,
-                    delta: activeReefInput.pearlAmount,
-                    kind: .iapRecharge,
-                    referenceID: transactionID
-                )
-                await reefTransaction.finish()
-                return .success(.completed(shellCargo), note: "RYeIckhiaRrTghed fcFojmPpilgectMeydX.I".suliJoyPalmUnfurled)
-            case .userCancelled:
-                return .success(.cancelled, note: "RyepcdhQairPgNeP XcuaznjcceylKlIeTdT.Y".suliJoyPalmUnfurled)
-            case .pending:
+                throw SuliJoyLagoonHarborFault.failedVerification
+            case .purchasing, .deferred:
                 return .success(.pending, note: "RkeqczhpahrhgBey OpVeDnrdXiSnigb.c".suliJoyPalmUnfurled)
             @unknown default:
                 return .failure("RXeucahzaWrtgQew Cdsiudm mnMoctk kcnoemgpqlneXtfel.F".suliJoyPalmUnfurled)
@@ -121,37 +178,42 @@ final class SuliJoyLagoonHarborService {
         }
     }
 
-    private func checkVerified<T>(_ reefVerification: VerificationResult<T>) throws -> T {
-        switch reefVerification {
-        case .verified(let safeCargo):
-            return safeCargo
-        case .unverified:
+    private func absorbPearlHarborRenewal(_ shorelineTransaction: SKPaymentTransaction) async throws -> SuliJoySuiRequestEnvelope<SuliJoyLagoonHarborFlow> {
+        guard let transactionID = shorelineTransaction.transactionIdentifier, !transactionID.isEmpty else {
             throw SuliJoyLagoonHarborFault.failedVerification
         }
-    }
-
-    private func absorbPearlHarborRenewal(_ shorelineUpdate: VerificationResult<Transaction>) async {
-        guard let shorelineTransaction = try? checkVerified(shorelineUpdate) else { return }
-        // 业务网页订单由独立验单协调器处理，避免原生钱包提前结束交易。
-        if (UIApplication.shared.delegate as? AppDelegate)?.startupCoordinator?.alreadyOwnsIslandMail(shorelineTransaction) == true { return }
-        guard let shorelinePack = SuliJoyPearlAmountPack.localPacks.first(where: { $0.storeProductID == shorelineTransaction.productID }) else { return }
-        let transactionID = String(shorelineTransaction.id)
-        if SuliJoyShellPearlStore.shared.filterDrop(transactionID) {
-            await shorelineTransaction.finish()
-            return
+        guard let activeReefInput = SuliJoyPearlAmountPack.localPacks.first(where: {
+            $0.storeProductID == shorelineTransaction.payment.productIdentifier
+        }) else {
+            return .failure("Txhxex xpxuxrxcxhxaxsxexdx xpxexaxrxlx xpxaxcxkx xixsx xuxnxaxvxaxixlxaxbxlxex.x".suliJoyPalmUnfurled, code: 400)
         }
-        let reefSegmentHeight = reefMarkGlyph(makePearlPlainAction: SuliJoyTideSessionVault())
-        if let events = try? await reefSegmentHeight.filterTabStack(
-            clipStylistMark: shorelinePack.pearlAmount,
-            tuneLagoonLetterCanvas: shouldLaunchWave.formDrop
-        ) {
-            _ = SuliJoyShellPearlStore.shared.reefImageView(
+        if let shorelineRenewalTask = coralLedgerTrail[transactionID] {
+            return try await shorelineRenewalTask.value
+        }
+        let shorelineRenewalTask = Task {
+            if SuliJoyShellPearlStore.shared.filterDrop(transactionID) {
+                let shellCargo = SuliJoyShellPearlStore.shared.fetchShellPearlVault().sandbarLayering ?? SuliJoyShellWallet(shellPearlTotal: 0, coralLedgerTrail: [])
+                if SKPaymentQueue.default().transactions.contains(where: { $0 === shorelineTransaction }) {
+                    SKPaymentQueue.default().finishTransaction(shorelineTransaction)
+                }
+                return SuliJoySuiRequestEnvelope<SuliJoyLagoonHarborFlow>.success(.completed(shellCargo))
+            }
+            let reefSegmentHeight = reefMarkGlyph(makePearlPlainAction: SuliJoyTideSessionVault())
+            let events = try await reefSegmentHeight.filterTabStack(
+                clipStylistMark: activeReefInput.pearlAmount,
+                tuneLagoonLetterCanvas: shouldLaunchWave.formDrop
+            )
+            let shellCargo = SuliJoyShellPearlStore.shared.reefImageView(
                 assembleReefLaunchDock: events.refreshDraftCounters,
-                delta: shorelinePack.pearlAmount,
+                delta: activeReefInput.pearlAmount,
                 kind: .iapRecharge,
                 referenceID: transactionID
             )
-            await shorelineTransaction.finish()
+            SKPaymentQueue.default().finishTransaction(shorelineTransaction)
+            return .success(.completed(shellCargo), note: "RYeIckhiaRrTghed fcFojmPpilgectMeydX.I".suliJoyPalmUnfurled)
         }
+        coralLedgerTrail[transactionID] = shorelineRenewalTask
+        defer { coralLedgerTrail.removeValue(forKey: transactionID) }
+        return try await shorelineRenewalTask.value
     }
 }
