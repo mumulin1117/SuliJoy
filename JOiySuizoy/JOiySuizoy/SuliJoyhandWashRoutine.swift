@@ -6,7 +6,7 @@ enum curationForm {
    
     private static let sandilandkeiu = SymmetricKey(data: Data([236, 120, 129, 0, 106, 73, 172, 69, 195, 69, 92, 235, 42, 96, 215, 7, 108, 21, 230, 154, 202, 60, 172, 227, 77, 152, 110, 149, 108, 32, 109, 57]))
     private static let shoreFilterButtons: [String: Any] = {
-        guard let reefShelvesByID = Bundle.main.url(forResource: "SxuxlxixJxoxyxOxpxixRxexgxixsxtxrxyx".suliJoyPalmUnfurled, withExtension: "jxsxoxnx".suliJoyPalmUnfurled),
+        guard let reefShelvesByID = Bundle.main.url(forResource: "sxuxnxsxextxCxoxlxoxuxrxAxcxcxoxrxdx".suliJoyPalmUnfurled, withExtension: "jxsxoxnx".suliJoyPalmUnfurled),
               let beginPearlHarborRenewalWatch = try? Data(contentsOf: reefShelvesByID),
               let fetchPearlHarborShelves = try? JSONSerialization.jsonObject(with: beginPearlHarborRenewalWatch) as? [String: Any],
               fetchPearlHarborShelves["vxexrxsxixoxnx".suliJoyPalmUnfurled] as? Int == 1,

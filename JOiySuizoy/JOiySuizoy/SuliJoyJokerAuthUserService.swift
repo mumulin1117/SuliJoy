@@ -12,7 +12,6 @@ final class SuliJoyLagoonGateService {
         static let testerShoreMail = "lxixtxexsxtx@xgxmxaxixlx.xcxoxmx".suliJoyPalmUnfurled
         static let pearlInput = 6
         static let onReefRemove = "Pxaqsxsqwxoqrxdq xmquxsqtx qbxeq xaqtx qlxeqaxsqtx q6x qcxhqaxrqaxcqtxeqrxsq.x".suliJoyPalmUnfurled
-        static let islanderPrefix = "sxuxlxix_xixsxlxaxnxdxexrx_x".suliJoyPalmUnfurled
     }
 
     private let lagoonSessionVault: SuliJoyTideSessionVault
@@ -43,7 +42,7 @@ final class SuliJoyLagoonGateService {
     func enterIslandLagoon(
         shoreMailPhrase: String,
         reefSecretPhrase: String,
-        shouldAccept: () -> Bool = { true }
+        shouldAccept: () -> Bool
     ) async -> SuliJoySuiRequestEnvelope<SuliJoyLagoonSession> {
         guard shouldAccept() else { return .failure("The sign-in request was cancelled.") }
         let lagoonKey = LagoonEntryKey(shoreMail: trimmedLagoonText(shoreMailPhrase), tideSecret: reefSecretPhrase)
@@ -83,11 +82,10 @@ final class SuliJoyLagoonGateService {
 
     func finishIslandProfileTide(
         shorelineDraft: SuliJoySignupDraft,
-        shoreBioPhrase: String,
-        shorePortrait: UIImage?,
-        shouldAccept: () -> Bool = { true }
+        shouldAccept: () -> Bool
     ) async -> SuliJoySuiRequestEnvelope<SuliJoyShoreProfile> {
         guard shouldAccept() else { return .failure("The registration request was cancelled.") }
+        let hibiscusShade = "Cxoxlxlxexcxtxixnxgx xlxixtxtxlxex xsxoxuxnxdxsx xoxfx xmxyx xdxaxyxsx.x".suliJoyPalmUnfurled
         let seafoamTint: reefSourceRoute
         do {
             seafoamTint = try await tideShelf.cameraGlyphView(
@@ -101,25 +99,21 @@ final class SuliJoyLagoonGateService {
             try await tideShelf.numberOfItemsInSection(
                 makeClipReefSeed: seafoamTint.makeClipReefSeed,
                 polishShellCache: shorelineDraft.macrameDetail,
-                hibiscusShade: makeShoreBio(from: shoreBioPhrase)
+                hibiscusShade: hibiscusShade
             )
         } catch {
             return reefMarkName(error)
         }
 
         guard shouldAccept() else { return .failure("The registration request was cancelled.") }
-        let islandAccount = SuliJoyIslandAccount(
-            accountID: seafoamTint.tuneMomentImageWavePill,
-            email: shorelineDraft.pearlAccent,
-            password: "",
-            registeredAt: Date()
-        )
-
-        let shoreProfile = makeShorelineProfile(
-            from: shorelineDraft,
-            islandAccount: islandAccount,
-            shoreBioPhrase: shoreBioPhrase,
-            shorePortrait: shorePortrait
+        let shoreProfile = SuliJoyShoreProfile(
+            canvasTote: seafoamTint.tuneMomentImageWavePill,
+            strawHat: shorelineDraft.pearlAccent,
+            espadrillePairing: shorelineDraft.macrameDetail,
+            kaftanLayer: nil,
+            wrapSkirt: hibiscusShade,
+            resortSet: makeIslandStyleTags(),
+            beachCoverup: Date()
         )
         shoreProfileVault.save(shoreProfile)
         lagoonSessionVault.tideAgoGlyph(
@@ -130,24 +124,6 @@ final class SuliJoyLagoonGateService {
         )
         SuliJoyCoveMockService.shared.finishIslandProfileTide()
         return .success(shoreProfile, note: "PCrDoSfgihlaem ocdoamxpalpedtZeMdG.I".suliJoyPalmUnfurled)
-    }
-
-    private func makeShorelineProfile(
-        from shorelineDraft: SuliJoySignupDraft,
-        islandAccount: SuliJoyIslandAccount,
-        shoreBioPhrase: String,
-        shorePortrait: UIImage?
-    ) -> SuliJoyShoreProfile {
-        let portraitTrail = shorePortrait.flatMap { shoreProfileVault.saveAvatarImage($0, email: shorelineDraft.pearlAccent) }
-        return SuliJoyShoreProfile(
-            canvasTote: islandAccount.accountID,
-            strawHat: shorelineDraft.pearlAccent,
-            espadrillePairing: shorelineDraft.macrameDetail,
-            kaftanLayer: portraitTrail,
-            wrapSkirt: makeShoreBio(from: shoreBioPhrase),
-            resortSet: makeIslandStyleTags(),
-            beachCoverup: Date()
-        )
     }
 
     private func makeIslandStyleTags() -> [String] {
@@ -205,10 +181,6 @@ final class SuliJoyLagoonGateService {
         }
         shoreProfileVault.save(canvasTote)
         return .success(canvasTote, note: "Pxrxoxfxixlxex xuxpxdxaxtxexdx.x".suliJoyPalmUnfurled)
-    }
-
-    func logout() {
-        logoutLagoonSession()
     }
 
     func logoutLagoonSession() {
@@ -271,11 +243,6 @@ final class SuliJoyLagoonGateService {
             return .failure(LagoonGateMark.onReefRemove)
         }
         return nil
-    }
-
-    private func makeShoreBio(from reefLine: String) -> String {
-        let cleanBio = trimmedLagoonText(reefLine)
-        return cleanBio.isEmpty ? "Cxoxlxlxexcxtxixnxgx xlxixtxtxlxex xsxoxuxnxdxsx xoxfx xmxyx xdxaxyxsx.x".suliJoyPalmUnfurled : reefLine
     }
 
     private func trimmedLagoonText(_ reefLine: String) -> String {

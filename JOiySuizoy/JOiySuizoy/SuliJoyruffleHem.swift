@@ -139,17 +139,7 @@ struct SuliJoyIslandAccount: Codable, Equatable {
     private let reefSecretPhrase: String
     private let tideArchiveDate: Date
 
-    var accountID: String { islanderStamp }
     var email: String { shoreMailMark }
-    var password: String { reefSecretPhrase }
-    var registeredAt: Date { tideArchiveDate }
-
-    init(accountID: String, email: String, password: String, registeredAt: Date) {
-        self.islanderStamp = accountID
-        self.shoreMailMark = email
-        self.reefSecretPhrase = password
-        self.tideArchiveDate = registeredAt
-    }
 
     private enum CodingKeys: CodingKey {
     case islanderStamp

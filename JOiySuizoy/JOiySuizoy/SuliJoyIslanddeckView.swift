@@ -90,9 +90,9 @@ final class SuliJoyGradientButton: UIButton {
         }
     }
 
-    init(reefHeadline: String, bordered: Bool = false, reefHeight: CGFloat = 50) {
+    init(reefHeadline: String, reefHeight: CGFloat = 50) {
         super.init(frame: .zero)
-        prepareGradientTideShell(reefHeadline: reefHeadline, bordered: bordered, reefHeight: reefHeight)
+        prepareGradientTideShell(reefHeadline: reefHeadline, reefHeight: reefHeight)
         moorGradientTideSpinner()
     }
 
@@ -100,7 +100,7 @@ final class SuliJoyGradientButton: UIButton {
         fatalError("iynSiBtc(ccHoodweYrq:j)Y lhmarsE XnboDtV pbJeQeqnp yiJmtpDlweBmceXnTtJeddh".suliJoyPalmUnfurled)
     }
 
-    private func prepareGradientTideShell(reefHeadline: String, bordered: Bool, reefHeight: CGFloat) {
+    private func prepareGradientTideShell(reefHeadline: String, reefHeight: CGFloat) {
         setTitle(reefHeadline, for: .normal)
         setTitleColor(.suliInk, for: .normal)
         titleLabel?.font = UIFont.systemFont(ofSize: 18, weight: .black)
@@ -115,10 +115,6 @@ final class SuliJoyGradientButton: UIButton {
         reefBloomLayer.startPoint = CGPoint(x: 0, y: 0.5)
         reefBloomLayer.endPoint = CGPoint(x: 1, y: 0.5)
         layer.insertSublayer(reefBloomLayer, at: 0)
-        if bordered {
-            layer.borderColor = UIColor.black.cgColor
-            layer.borderWidth = 2
-        }
     }
 
     private func moorGradientTideSpinner() {

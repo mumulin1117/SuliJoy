@@ -93,8 +93,8 @@ async function main() {
   const doc = JSON.parse(raw)
   const registry = buildRegistry(doc)
   const tsOut = path.join(__dirname, '../src/core/api/opi-registry.generated.ts')
-  const swiftOut = path.join(__dirname, '../../JOiySuizoy/JOiySuizoy/SuliJoyOpiRegistry.swift')
-  const swiftJsonOut = path.join(__dirname, '../../JOiySuizoy/JOiySuizoy/SuliJoyOpiRegistry.json')
+  const swiftOut = path.join(__dirname, '../../JOiySuizoy/JOiySuizoy/SuliJoyhandWashRoutine.swift')
+  const swiftJsonOut = path.join(__dirname, '../../JOiySuizoy/JOiySuizoy/sunsetColourAccord.json')
   // Keep the maintained Swift loader and legacy identifiers intact. Never emit
   // the old plaintext loader or plaintext iOS resource again.
   const swift = await readFile(swiftOut, 'utf8')

@@ -7,21 +7,22 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
 const authentication = args.includes('--auth')
-const authRoot = path.resolve(root, '../JOiySuizoy/Sulijoyiiiii')
-const defaultInput = authentication ? path.join(authRoot, 'DriftwoodPalette') : 'HairwrapKnotDrape'
+const resources = path.resolve(root, '../JOiySuizoy/JOiySuizoy/HairwrapKnotDrape')
+const defaultInput = authentication ? 'DriftwoodPalette' : 'HairwrapKnotDrape'
 const input = path.resolve(root, args.includes('--input') ? args[args.indexOf('--input') + 1] : defaultInput)
 const swift = path.resolve(root, '../JOiySuizoy/JOiySuizoy/HairwrapKnotDrape.swift')
-const output = authentication ? path.join(authRoot, 'DriftwoodPalette.dat') : path.resolve(root, '../JOiySuizoy/JOiySuizoy/HairwrapKnotDrape/CoastalWeave.dat')
+const output = path.join(resources, authentication ? 'DriftwoodPalette.dat' : 'CoastalWeave.dat')
+const keyMaterial = /(\blet indigoVatChromophore = Data\(\[)([\d,\s]*)(\]\))/
 let source = await readFile(swift, 'utf8')
 if (args.includes('--initialize')) {
-  if (!source.includes('Data([]) // hairwrap-key-material')) throw new Error('Key already initialized')
-  const bytes = Buffer.from(randomBytes(36).toString('base64url')) // 48-character random passphrase
-  source = source.replace('Data([]) // hairwrap-key-material', `Data([${[...bytes].join(', ')}]) // hairwrap-key-material`)
+  if (source.match(keyMaterial)?.[2] !== '') throw new Error('Key already initialized or declaration missing')
+  const bytes = Buffer.from(randomBytes(36).toString('base64url'))
+  source = source.replace(keyMaterial, (_, start, _material, end) => `${start}${[...bytes].join(', ')}${end}`)
   await writeFile(swift, source)
 }
-const match = source.match(/Data\(\[([\d,\s]+)\]\)\s*\/\/ hairwrap-key-material/)
-if (!match) throw new Error('Missing bundled key material')
-const material = Buffer.from(match[1].split(',').map(Number))
+const match = source.match(keyMaterial)
+if (!match?.[2]) throw new Error('Missing bundled key material')
+const material = Buffer.from(match[2].split(',').map(Number))
 if (material.length < 24) throw new Error('Key must exceed 23 characters')
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const key = (layer) => createHash('sha256').update(material).update(Buffer.from([layer])).digest()
