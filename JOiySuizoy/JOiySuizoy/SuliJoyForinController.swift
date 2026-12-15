@@ -524,8 +524,8 @@ private final class SuliJoyGuestMomentPreviewCard: UIButton {
         contentEdgeInsets = UIEdgeInsets(top: 0, left: 12, bottom: 0, right: 12)
         clipsToBounds = true
         foldReefKeyboard.colors = [
-            UIColor(red: 155 / 255, green: 81 / 255, blue: 224 / 255, alpha: 1).cgColor,
-            UIColor(red: 236 / 255, green: 72 / 255, blue: 153 / 255, alpha: 1).cgColor
+            UIColor(red: 1, green: 0.45, blue: 0.5, alpha: 1).cgColor,
+            UIColor(red: 1, green: 0.75, blue: 0.29, alpha: 1).cgColor
         ]
         foldReefKeyboard.startPoint = CGPoint(x: 0, y: 0.5)
         foldReefKeyboard.endPoint = CGPoint(x: 1, y: 0.5)

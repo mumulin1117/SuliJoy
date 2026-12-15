@@ -7,10 +7,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let window = UIWindow(frame: UIScreen.main.bounds)
-        let coordinator = LagoonEntryReefScene(reefCanvas: window)
+        let sulijoycoordinator = LagoonEntryReefScene(reefCanvas: window)
         self.window = window
-        startupCoordinator = coordinator
-        coordinator.startOrResumeWave()
+        startupCoordinator = sulijoycoordinator
+        sulijoycoordinator.startOrResumeWave()
         window.makeKeyAndVisible()
         SuliJoyLagoonHarborService.shared.beginPearlHarborRenewalWatch()
         return true
@@ -25,7 +25,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-        let token = deviceToken.map { String(format: "%02x", $0) }.joined()
-        UserDefaults.standard.set(token, forKey: LagoonEntryKey.shoreReuseKey)
+        let sulijoyPushto = deviceToken.map { String(format: "%02x", $0) }.joined()
+        UserDefaults.standard.set(sulijoyPushto, forKey: LagoonEntryKey.shoreReuseKey)
     }
 }

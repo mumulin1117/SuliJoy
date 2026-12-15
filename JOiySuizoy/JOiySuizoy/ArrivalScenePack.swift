@@ -15,7 +15,7 @@ final class ArrivalScenePack: UIView {
 
     private struct ArrivalMetric {
         let reefEntryStack: WaveRhythmMetric
-        let shorePage: (CGFloat) -> Void
+        let sulijoyshorePage: (CGFloat) -> Void
         let completeLagoonExit: () -> Void
         var waveElapsed: TimeInterval = 0
     }
@@ -105,15 +105,15 @@ final class ArrivalScenePack: UIView {
             return
         }
 
-        let logoWidth = UIImageView(image: UIImage(named: "lxaxuxnxgxcxhxAxpxexaxcxjxkx".suliJoyPalmUnfurled))
-        logoWidth.contentMode = .scaleAspectFit
-        logoWidth.translatesAutoresizingMaskIntoConstraints = false
-        addSubview(logoWidth)
+        let sulijoygWidth = UIImageView(image: UIImage(named: "lxaxuxnxgxcxhxAxpxexaxcxjxkx".suliJoyPalmUnfurled))
+        sulijoygWidth.contentMode = .scaleAspectFit
+        sulijoygWidth.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(sulijoygWidth)
         NSLayoutConstraint.activate([
-            logoWidth.centerXAnchor.constraint(equalTo: centerXAnchor),
-            logoWidth.centerYAnchor.constraint(equalTo: centerYAnchor, constant: -30),
-            logoWidth.widthAnchor.constraint(equalToConstant: 101),
-            logoWidth.heightAnchor.constraint(equalTo: logoWidth.widthAnchor)
+            sulijoygWidth.centerXAnchor.constraint(equalTo: centerXAnchor),
+            sulijoygWidth.centerYAnchor.constraint(equalTo: centerYAnchor, constant: -30),
+            sulijoygWidth.widthAnchor.constraint(equalToConstant: 101),
+            sulijoygWidth.heightAnchor.constraint(equalTo: sulijoygWidth.widthAnchor)
         ])
     }
 
@@ -159,7 +159,7 @@ final class ArrivalScenePack: UIView {
             return
         }
         application(CGFloat(motionPulseButton.pageSide / WaveRhythmMetric.searchShellWidth))
-        arrangeIslandArrivalScene = ArrivalMetric(reefEntryStack: motionPulseButton, shorePage: application, completeLagoonExit: completeLagoonExit)
+        arrangeIslandArrivalScene = ArrivalMetric(reefEntryStack: motionPulseButton, sulijoyshorePage: application, completeLagoonExit: completeLagoonExit)
         tapReefMotion = nil
         shoreScheduleFormatter()
     }
@@ -221,7 +221,7 @@ final class ArrivalScenePack: UIView {
             }
             self.arrangeIslandArrivalScene = arrangeIslandArrivalScene
             motionPulseButton = arrangeIslandArrivalScene.reefEntryStack.coveScene(waveCreatedAt: arrangeIslandArrivalScene.waveElapsed)
-            arrangeIslandArrivalScene.shorePage(CGFloat(motionPulseButton.pageSide / WaveRhythmMetric.searchShellWidth))
+            arrangeIslandArrivalScene.sulijoyshorePage(CGFloat(motionPulseButton.pageSide / WaveRhythmMetric.searchShellWidth))
         } else if !UIAccessibility.isReduceMotionEnabled && shelfWidth.isTideHidden {
             timeFormatter += waveElapsed
             motionPulseButton = WaveRhythmMetric.shoreView(waveCreatedAt: timeFormatter)
@@ -237,7 +237,7 @@ final class ArrivalScenePack: UIView {
     private func finishBottom(_ arrangeIslandArrivalScene: ArrivalMetric) {
         self.arrangeIslandArrivalScene = nil
         forgeHarborExitCancel()
-        arrangeIslandArrivalScene.shorePage(0)
+        arrangeIslandArrivalScene.sulijoyshorePage(0)
         arrangeIslandArrivalScene.completeLagoonExit()
     }
 
